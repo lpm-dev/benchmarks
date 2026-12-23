@@ -1,0 +1,33 @@
+{
+  "cell_id": "create-t3-turbo-mra-7d",
+  "fixture": "create-t3-turbo",
+  "policy": "mra-7d",
+  "harness_exit_code": 1,
+  "elapsed_minutes": 180.9,
+  "preflight": {
+    "probed_at": "2026-12-23T07:06:04.770Z",
+    "hostname": "runnervm0bzw9",
+    "platform": "linux-arm64",
+    "cpu": "unknown",
+    "cpus": 4,
+    "total_memory_bytes": 16715812864,
+    "probes": [
+      {
+        "url": "https://registry.npmjs.org/next/-/next-16.1.0.tgz",
+        "ok": true,
+        "http_code": 200,
+        "size_bytes": 30651693,
+        "time_total_s": 0.156171,
+        "speed_mbps": 1570.2
+      },
+      {
+        "url": "https://registry.npmjs.org/drizzle-orm/-/drizzle-orm-0.41.0.tgz",
+        "ok": true,
+        "http_code": 200,
+        "size_bytes": 1137098,
+        "time_total_s": 0.069338,
+        "speed_mbps": 131.2
+      }
+    ]
+  }
+}

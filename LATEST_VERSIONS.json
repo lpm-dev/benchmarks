@@ -1,5 +1,5 @@
 {
-  "resolved_at": "2026-12-23T03:26:03.163Z",
+  "resolved_at": "2026-12-23T04:18:16.405Z",
   "arch": "linux-arm64",
   "managers": {
     "lpm": {
@@ -122,21 +122,8 @@
     }
   },
   "diff_from_previous": {
-    "has_changes": true,
-    "changed_managers": [
-      "lpm",
-      "lpm-stable",
-      "bun",
-      "pnpm",
-      "pnpm13",
-      "npm",
-      "nub",
-      "deno",
-      "vlt",
-      "upm",
-      "yarn",
-      "aube"
-    ],
-    "reason": "no previous baseline"
+    "has_changes": false,
+    "changed_managers": [],
+    "reason": "no manager version changes"
   }
 }

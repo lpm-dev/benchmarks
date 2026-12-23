@@ -1,0 +1,33 @@
+{
+  "cell_id": "peer-heavy-storybook-mra-3d",
+  "fixture": "peer-heavy-storybook",
+  "policy": "mra-3d",
+  "harness_exit_code": 0,
+  "elapsed_minutes": 66.8,
+  "preflight": {
+    "probed_at": "2026-12-23T05:24:53.030Z",
+    "hostname": "runnervm0bzw9",
+    "platform": "linux-arm64",
+    "cpu": "unknown",
+    "cpus": 4,
+    "total_memory_bytes": 16715857920,
+    "probes": [
+      {
+        "url": "https://registry.npmjs.org/next/-/next-16.1.0.tgz",
+        "ok": true,
+        "http_code": 200,
+        "size_bytes": 30651693,
+        "time_total_s": 0.131125,
+        "speed_mbps": 1870.1
+      },
+      {
+        "url": "https://registry.npmjs.org/drizzle-orm/-/drizzle-orm-0.41.0.tgz",
+        "ok": true,
+        "http_code": 200,
+        "size_bytes": 1137098,
+        "time_total_s": 0.066065,
+        "speed_mbps": 137.7
+      }
+    ]
+  }
+}
