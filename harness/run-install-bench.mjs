@@ -368,7 +368,7 @@ const metadata = {
     upm_cache: 'explicit isolated --store; runtime compile cache retained',
     yarn_cache: 'YARN_GLOBAL_FOLDER; node-modules linker',
     installed_cache_gone:
-      'clear each manager dependency cache; preserve LPM_HOME/store and pnpm13 .pnpm-store/links because global virtual store node_modules symlinks target them',
+      'clear each manager dependency cache; preserve LPM_HOME/store and pnpm13 .pnpm-store/v*/links because global virtual store node_modules symlinks target them',
     stale_cache_warm:
       'preserve warm cache/store, remove lockfiles and all node_modules, and move every cache timestamp back by --stale-age-secs, as if the cache had been written that long ago: file times, LPM metadata expiry mtimes, monitor verdict expiries and store link use times, Bun manifest expiry fields, pnpm metadata mirror mtimes, npm cache entry times with Date and Expires; each manager then applies its own freshness rules; managers whose clocks the harness does not model are recorded as unsupported without being seeded',
     expired_metadata_warm:
@@ -1370,14 +1370,22 @@ function removeLockfiles(manager, project) {
 
 function clearDependencyCache(manager, root) {
   if (manager === 'pnpm13') {
-    // Preserve <store-dir>/links (global virtual store backing node_modules symlinks)
-    // while removing metadata cache and all other store subdirs (exact parity with LPM V2).
+    // Preserve <store-dir>/v*/links (global virtual store backing node_modules symlinks)
+    // while removing metadata cache and all other store files/indexes (parity with LPM V2).
     fs.rmSync(path.join(homeDir(root), '.cache', 'pnpm'), { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     const storeDir = dependencyCacheDir(manager, root);
     if (fs.existsSync(storeDir)) {
-      for (const ent of fs.readdirSync(storeDir)) {
-        if (ent === 'links') continue;
-        fs.rmSync(path.join(storeDir, ent), { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+      for (const ent of fs.readdirSync(storeDir, { withFileTypes: true })) {
+        if (ent.name === 'links') continue;
+        const full = path.join(storeDir, ent.name);
+        if (ent.isDirectory() && fs.existsSync(path.join(full, 'links'))) {
+          for (const sub of fs.readdirSync(full)) {
+            if (sub === 'links') continue;
+            fs.rmSync(path.join(full, sub), { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+          }
+        } else {
+          fs.rmSync(full, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+        }
       }
     }
     return;
@@ -1456,7 +1464,16 @@ function dependencyCachePresent(manager, root) {
     if (hasEntries(path.join(homeDir(root), '.cache', 'pnpm'))) return true;
     const storeDir = dependencyCacheDir(manager, root);
     try {
-      return fs.readdirSync(storeDir).some((name) => name !== 'links');
+      for (const ent of fs.readdirSync(storeDir, { withFileTypes: true })) {
+        if (ent.name === 'links') continue;
+        const full = path.join(storeDir, ent.name);
+        if (ent.isDirectory() && fs.existsSync(path.join(full, 'links'))) {
+          if (fs.readdirSync(full).some((sub) => sub !== 'links')) return true;
+        } else {
+          return true;
+        }
+      }
+      return false;
     } catch {
       return false;
     }
@@ -3542,23 +3559,26 @@ function selfTest() {
     managerEnv('aube', '/tmp/lpm-bench-self-test', false, undefined, sevenDays).AUBE_MINIMUM_RELEASE_AGE,
     '10080',
   );
-  // pnpm13 global virtual store: installed-cache-gone keeps <store>/links, ci-cold-cache wipes everything.
+  // pnpm13 global virtual store: installed-cache-gone keeps <store>/v*/links, ci-cold-cache wipes everything.
   const pnpm13TestRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'lpm-bench-pnpm13-store-'));
   try {
     const storeDir = dependencyCacheDir('pnpm13', pnpm13TestRoot);
     const metaDir = path.join(homeDir(pnpm13TestRoot), '.cache', 'pnpm', 'v13', 'metadata');
-    fs.mkdirSync(path.join(storeDir, 'links', 'pkg@1'), { recursive: true });
-    fs.mkdirSync(path.join(storeDir, 'v10', 'files'), { recursive: true });
+    fs.mkdirSync(path.join(storeDir, 'v11', 'links', '@', 'ms', '2.1.3'), { recursive: true });
+    fs.mkdirSync(path.join(storeDir, 'v11', 'files'), { recursive: true });
     fs.mkdirSync(metaDir, { recursive: true });
-    fs.writeFileSync(path.join(storeDir, 'links', 'pkg@1', 'index.js'), '');
-    fs.writeFileSync(path.join(storeDir, 'v10', 'files', 'abc'), '');
+    fs.writeFileSync(path.join(storeDir, 'v11', 'links', '@', 'ms', '2.1.3', 'index.js'), '');
+    fs.writeFileSync(path.join(storeDir, 'v11', 'files', 'abc'), '');
+    fs.writeFileSync(path.join(storeDir, 'v11', 'index.db'), '');
     fs.writeFileSync(path.join(metaDir, 'react.jsonl'), '');
     assert.equal(dependencyCachePresent('pnpm13', pnpm13TestRoot), true);
     clearDependencyCache('pnpm13', pnpm13TestRoot);
     assert.equal(dependencyCachePresent('pnpm13', pnpm13TestRoot), false);
-    assert.equal(fs.existsSync(path.join(storeDir, 'links', 'pkg@1', 'index.js')), true);
+    assert.equal(fs.existsSync(path.join(storeDir, 'v11', 'links', '@', 'ms', '2.1.3', 'index.js')), true);
+    assert.equal(fs.existsSync(path.join(storeDir, 'v11', 'files')), false);
+    assert.equal(fs.existsSync(path.join(storeDir, 'v11', 'index.db')), false);
     clearAllDependencyState('pnpm13', pnpm13TestRoot);
-    assert.equal(fs.existsSync(path.join(storeDir, 'links')), false);
+    assert.equal(fs.existsSync(path.join(storeDir, 'v11', 'links')), false);
   } finally {
     fs.rmSync(pnpm13TestRoot, { recursive: true, force: true });
   }
