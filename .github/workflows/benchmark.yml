@@ -1,0 +1,330 @@
+name: Package Manager Benchmarks
+
+on:
+  schedule:
+    # Weekly full 12-cell matrix (3 fixtures x 4 policies): Sunday 03:17 UTC
+    - cron: '17 3 * * 0'
+    # Daily default-only 3-cell smoke (skipped automatically if no manager version changed): Mon-Sat 03:17 UTC
+    - cron: '17 3 * * 1-6'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Run scope: full (12 cells), default-only (3 cells), or single'
+        type: choice
+        default: full
+        options:
+          - full
+          - default-only
+          - single
+      fixture:
+        description: 'Fixture (used only when mode=single)'
+        type: choice
+        default: t3-install
+        options:
+          - t3-install
+          - peer-heavy-storybook
+          - create-t3-turbo
+      policy:
+        description: 'Policy (used only when mode=single)'
+        type: choice
+        default: default
+        options:
+          - default
+          - mra-1d
+          - mra-3d
+          - mra-7d
+      samples:
+        description: 'Samples per manager/state'
+        type: string
+        default: '5'
+      lpm_nightly_tag:
+        description: 'Optional lpm-dev/rust-client tag override for lpm (nightly)'
+        type: string
+        default: ''
+      lpm_stable_tag:
+        description: 'Optional lpm-dev/rust-client tag override for lpm-stable'
+        type: string
+        default: ''
+      force:
+        description: 'Force run even if no manager versions changed'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: benchmarks-${{ github.event_name }}-${{ github.event.schedule || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Prepare & detect version changes
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    outputs:
+      should_run: ${{ steps.plan.outputs.should_run }}
+      run_kind: ${{ steps.plan.outputs.run_kind }}
+      run_id: ${{ steps.plan.outputs.run_id }}
+      samples: ${{ steps.plan.outputs.samples }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      change_summary: ${{ steps.resolve.outputs.change_summary }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Fetch previous LATEST_VERSIONS.json from results branch
+        run: |
+          if git fetch origin results --depth=1 2>/dev/null; then
+            git show origin/results:LATEST_VERSIONS.json > /tmp/prev-versions.json 2>/dev/null || rm -f /tmp/prev-versions.json
+          fi
+
+      - name: Resolve pinned manager versions
+        id: resolve
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          args=(--output /tmp/versions.json --github-output "$GITHUB_OUTPUT")
+          if [ -f /tmp/prev-versions.json ]; then
+            args+=(--previous /tmp/prev-versions.json)
+          fi
+          if [ -n "${{ inputs.lpm_nightly_tag }}" ]; then
+            args+=(--lpm-nightly-tag "${{ inputs.lpm_nightly_tag }}")
+          fi
+          if [ -n "${{ inputs.lpm_stable_tag }}" ]; then
+            args+=(--lpm-stable-tag "${{ inputs.lpm_stable_tag }}")
+          fi
+          node scripts/resolve-versions.mjs "${args[@]}"
+
+      - name: Plan matrix and decide whether to run
+        id: plan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_FIXTURE: ${{ inputs.fixture }}
+          INPUT_POLICY: ${{ inputs.policy }}
+          INPUT_SAMPLES: ${{ inputs.samples }}
+          INPUT_FORCE: ${{ inputs.force }}
+          HAS_CHANGES: ${{ steps.resolve.outputs.has_changes }}
+        run: |
+          node <<'EOF'
+          const fs = require('node:fs');
+          const eventName = process.env.EVENT_NAME;
+          const schedule = process.env.SCHEDULE || '';
+          const hasChanges = process.env.HAS_CHANGES === 'true';
+
+          const allFixtures = ['t3-install', 'peer-heavy-storybook', 'create-t3-turbo'];
+          const allPolicies = ['default', 'mra-1d', 'mra-3d', 'mra-7d'];
+
+          let runKind = 'manual';
+          let shouldRun = true;
+          let fixtures = allFixtures;
+          let policies = allPolicies;
+          let samples = process.env.INPUT_SAMPLES || '5';
+
+          if (eventName === 'schedule') {
+            if (schedule === '17 3 * * 0') {
+              // Weekly Sunday baseline: always runs full 12-cell matrix
+              runKind = 'weekly';
+              shouldRun = true;
+              fixtures = allFixtures;
+              policies = allPolicies;
+              samples = '5';
+            } else {
+              // Daily Mon-Sat smoke: default-only 3 cells, only when at least one manager changed
+              runKind = 'daily';
+              shouldRun = hasChanges;
+              fixtures = allFixtures;
+              policies = ['default'];
+              samples = '5';
+            }
+          } else {
+            runKind = `manual-${process.env.INPUT_MODE || 'full'}`;
+            const force = process.env.INPUT_FORCE !== 'false';
+            shouldRun = force || hasChanges;
+            if (process.env.INPUT_MODE === 'default-only') {
+              policies = ['default'];
+            } else if (process.env.INPUT_MODE === 'single') {
+              fixtures = [process.env.INPUT_FIXTURE || 't3-install'];
+              policies = [process.env.INPUT_POLICY || 'default'];
+            }
+          }
+
+          const include = [];
+          for (const fixture of fixtures) {
+            for (const policy of policies) {
+              include.push({ fixture, policy, cell: `${fixture}-${policy}` });
+            }
+          }
+
+          const now = new Date();
+          const pad = (n) => String(n).padStart(2, '0');
+          const dateStr = `${now.getUTCFullYear()}-${pad(now.getUTCMonth() + 1)}-${pad(now.getUTCDate())}`;
+          const timeStr = `${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}`;
+          const runId = eventName === 'schedule' ? `${dateStr}-${runKind}` : `${dateStr}-${timeStr}-${runKind}`;
+
+          const out = [
+            `should_run=${shouldRun}`,
+            `run_kind=${runKind}`,
+            `run_id=${runId}`,
+            `samples=${samples}`,
+            `matrix=${JSON.stringify({ include })}`,
+          ].join('\n');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `${out}\n`);
+          console.log(`Planned: should_run=${shouldRun}, run_kind=${runKind}, run_id=${runId}, cells=${include.length}`);
+          EOF
+
+      - name: Upload pinned versions.json
+        if: steps.plan.outputs.should_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pinned-versions
+          path: /tmp/versions.json
+          retention-days: 90
+
+      - name: Record skip notice in summary
+        if: steps.plan.outputs.should_run != 'true'
+        run: |
+          echo "### Daily benchmark skipped" >> "$GITHUB_STEP_SUMMARY"
+          echo "No package manager or LPM release version changed since the last run (${{ steps.resolve.outputs.change_summary }})." >> "$GITHUB_STEP_SUMMARY"
+
+  benchmark:
+    name: ${{ matrix.cell }}
+    needs: prepare
+    if: needs.prepare.outputs.should_run == 'true'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install GNU time and verify ext4 + disk space
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq time unzip curl
+          df -hT /tmp
+
+      - name: Download pinned versions.json
+        uses: actions/download-artifact@v4
+        with:
+          name: pinned-versions
+          path: /tmp/pinned
+
+      - name: Install pinned package managers
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/install-managers.mjs \
+            --versions /tmp/pinned/versions.json \
+            --dest /tmp/bench-tools \
+            --bins-out /tmp/bench-tools/manager-bins.json
+
+      - name: Run benchmark cell (${{ matrix.cell }})
+        run: |
+          node scripts/run-cell.mjs \
+            --fixture "${{ matrix.fixture }}" \
+            --policy "${{ matrix.policy }}" \
+            --manager-bins /tmp/bench-tools/manager-bins.json \
+            --samples "${{ needs.prepare.outputs.samples }}" \
+            --timing-samples 3 \
+            --timeout-ms 300000 \
+            --allow-loaded \
+            --compact-out "/tmp/compact-${{ matrix.cell }}" \
+            --full-out "/tmp/full-${{ matrix.cell }}" \
+            --work-dir "/tmp/bench-work/${{ matrix.cell }}"
+
+      - name: Upload compact cell results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compact-${{ matrix.cell }}
+          path: /tmp/compact-${{ matrix.cell }}
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Upload full cell logs & rows (90-day archive)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-${{ matrix.cell }}
+          path: /tmp/full-${{ matrix.cell }}
+          if-no-files-found: ignore
+          retention-days: 90
+
+  aggregate:
+    name: Aggregate report & publish to results branch
+    needs: [prepare, benchmark]
+    if: always() && needs.prepare.outputs.should_run == 'true'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Download pinned versions and compact cell artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: 'compact-*'
+          path: /tmp/downloaded-cells
+
+      - name: Download pinned versions.json
+        uses: actions/download-artifact@v4
+        with:
+          name: pinned-versions
+          path: /tmp/pinned
+
+      - name: Checkout results branch (or create orphan)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin results --depth=1 2>/dev/null; then
+            git worktree add /tmp/results-branch origin/results
+            git -C /tmp/results-branch checkout -B results
+          else
+            mkdir -p /tmp/results-branch
+            git -C /tmp/results-branch init -b results
+            git -C /tmp/results-branch remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+            git -C /tmp/results-branch config user.name "github-actions[bot]"
+            git -C /tmp/results-branch config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          fi
+
+      - name: Generate report, timeseries & step summary
+        run: |
+          node scripts/generate-report.mjs \
+            --input /tmp/downloaded-cells \
+            --results-dir /tmp/results-branch \
+            --versions /tmp/pinned/versions.json \
+            --run-id "${{ needs.prepare.outputs.run_id }}" \
+            --run-kind "${{ needs.prepare.outputs.run_kind }}" \
+            --workflow-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --step-summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and push results branch
+        run: |
+          cd /tmp/results-branch
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git commit -m "chore(results): ${{ needs.prepare.outputs.run_id }} (${{ needs.prepare.outputs.run_kind }})"
+          git push origin results
