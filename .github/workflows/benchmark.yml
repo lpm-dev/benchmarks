@@ -45,6 +45,18 @@ on:
         description: 'Optional lpm-dev/rust-client tag override for lpm-stable'
         type: string
         default: ''
+      lpm_scratch_asset:
+        description: 'Optional experimental lpm binary in lpm-dev/benchmarks releases ("lpm-linux-arm64" on bench-exp, or "<tag>:<asset>"); disables results-branch publish'
+        type: string
+        default: ''
+      managers:
+        description: 'Optional comma-separated manager subset (must include lpm, e.g. "lpm,lpm-stable,bun")'
+        type: string
+        default: ''
+      publish_results:
+        description: 'Commit and push aggregated report to results branch (always false when lpm_scratch_asset is set)'
+        type: boolean
+        default: true
       force:
         description: 'Force run even if no manager versions changed'
         type: boolean
@@ -67,6 +79,8 @@ jobs:
       run_kind: ${{ steps.plan.outputs.run_kind }}
       run_id: ${{ steps.plan.outputs.run_id }}
       samples: ${{ steps.plan.outputs.samples }}
+      managers: ${{ steps.plan.outputs.managers }}
+      should_publish: ${{ steps.plan.outputs.should_publish }}
       matrix: ${{ steps.plan.outputs.matrix }}
       change_summary: ${{ steps.resolve.outputs.change_summary }}
     steps:
@@ -99,6 +113,9 @@ jobs:
           if [ -n "${{ inputs.lpm_stable_tag }}" ]; then
             args+=(--lpm-stable-tag "${{ inputs.lpm_stable_tag }}")
           fi
+          if [ -n "${{ inputs.lpm_scratch_asset }}" ]; then
+            args+=(--lpm-scratch-asset "${{ inputs.lpm_scratch_asset }}")
+          fi
           node scripts/resolve-versions.mjs "${args[@]}"
 
       - name: Plan matrix and decide whether to run
@@ -110,6 +127,9 @@ jobs:
           INPUT_FIXTURE: ${{ inputs.fixture }}
           INPUT_POLICY: ${{ inputs.policy }}
           INPUT_SAMPLES: ${{ inputs.samples }}
+          INPUT_MANAGERS: ${{ inputs.managers }}
+          INPUT_LPM_SCRATCH_ASSET: ${{ inputs.lpm_scratch_asset }}
+          INPUT_PUBLISH_RESULTS: ${{ inputs.publish_results }}
           INPUT_FORCE: ${{ inputs.force }}
           HAS_CHANGES: ${{ steps.resolve.outputs.has_changes }}
         run: |
@@ -167,17 +187,27 @@ jobs:
           const pad = (n) => String(n).padStart(2, '0');
           const dateStr = `${now.getUTCFullYear()}-${pad(now.getUTCMonth() + 1)}-${pad(now.getUTCDate())}`;
           const timeStr = `${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}`;
-          const runId = eventName === 'schedule' ? `${dateStr}-${runKind}` : `${dateStr}-${timeStr}-${runKind}`;
+          const isScratch = Boolean((process.env.INPUT_LPM_SCRATCH_ASSET || '').trim());
+          const managers = (process.env.INPUT_MANAGERS || '').trim();
+          const shouldPublish =
+            eventName === 'schedule'
+              ? true
+              : !isScratch && process.env.INPUT_PUBLISH_RESULTS !== 'false';
+          const runId = eventName === 'schedule'
+            ? `${dateStr}-${runKind}`
+            : `${dateStr}-${timeStr}-${isScratch ? 'exp' : runKind}`;
 
           const out = [
             `should_run=${shouldRun}`,
-            `run_kind=${runKind}`,
+            `run_kind=${isScratch ? 'experiment' : runKind}`,
             `run_id=${runId}`,
             `samples=${samples}`,
+            `managers=${managers}`,
+            `should_publish=${shouldPublish}`,
             `matrix=${JSON.stringify({ include })}`,
           ].join('\n');
           fs.appendFileSync(process.env.GITHUB_OUTPUT, `${out}\n`);
-          console.log(`Planned: should_run=${shouldRun}, run_kind=${runKind}, run_id=${runId}, cells=${include.length}`);
+          console.log(`Planned: should_run=${shouldRun}, run_kind=${isScratch ? 'experiment' : runKind}, run_id=${runId}, cells=${include.length}, managers=${managers || 'all'}, publish=${shouldPublish}`);
           EOF
 
       - name: Upload pinned versions.json
@@ -228,25 +258,38 @@ jobs:
       - name: Install pinned package managers
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          BENCH_MANAGERS: ${{ needs.prepare.outputs.managers }}
         run: |
-          node scripts/install-managers.mjs \
-            --versions /tmp/pinned/versions.json \
-            --dest /tmp/bench-tools \
+          args=(
+            --versions /tmp/pinned/versions.json
+            --dest /tmp/bench-tools
             --bins-out /tmp/bench-tools/manager-bins.json
+          )
+          if [ -n "$BENCH_MANAGERS" ]; then
+            args+=(--only "$BENCH_MANAGERS")
+          fi
+          node scripts/install-managers.mjs "${args[@]}"
 
       - name: Run benchmark cell (${{ matrix.cell }})
+        env:
+          BENCH_MANAGERS: ${{ needs.prepare.outputs.managers }}
         run: |
-          node scripts/run-cell.mjs \
-            --fixture "${{ matrix.fixture }}" \
-            --policy "${{ matrix.policy }}" \
-            --manager-bins /tmp/bench-tools/manager-bins.json \
-            --samples "${{ needs.prepare.outputs.samples }}" \
-            --timing-samples 3 \
-            --timeout-ms 300000 \
-            --allow-loaded \
-            --compact-out "/tmp/compact-${{ matrix.cell }}" \
-            --full-out "/tmp/full-${{ matrix.cell }}" \
+          args=(
+            --fixture "${{ matrix.fixture }}"
+            --policy "${{ matrix.policy }}"
+            --manager-bins /tmp/bench-tools/manager-bins.json
+            --samples "${{ needs.prepare.outputs.samples }}"
+            --timing-samples 3
+            --timeout-ms 300000
+            --allow-loaded
+            --compact-out "/tmp/compact-${{ matrix.cell }}"
+            --full-out "/tmp/full-${{ matrix.cell }}"
             --work-dir "/tmp/bench-work/${{ matrix.cell }}"
+          )
+          if [ -n "$BENCH_MANAGERS" ]; then
+            args+=(--managers "$BENCH_MANAGERS")
+          fi
+          node scripts/run-cell.mjs "${args[@]}"
 
       - name: Upload compact cell results
         if: always()
@@ -320,6 +363,7 @@ jobs:
             --step-summary "$GITHUB_STEP_SUMMARY"
 
       - name: Commit and push results branch
+        if: needs.prepare.outputs.should_publish == 'true'
         run: |
           cd /tmp/results-branch
           git add -A
@@ -329,3 +373,11 @@ jobs:
           fi
           git commit -m "chore(results): ${{ needs.prepare.outputs.run_id }} (${{ needs.prepare.outputs.run_kind }})"
           git push origin results
+
+      - name: Skip publish notice
+        if: needs.prepare.outputs.should_publish != 'true'
+        run: |
+          cat <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+
+          > _Experimental / dry run (`publish_results=false` or `lpm_scratch_asset` set): skipped pushing to `results` branch._
+          EOF

@@ -39,3 +39,20 @@ node harness/run-install-bench.mjs --self-test
 # Preview latest resolved Linux arm64 manager versions
 node scripts/resolve-versions.mjs --output /tmp/versions.json
 ```
+
+## Fast Experimental CI Runs (No PR / Nightly Wait)
+
+To validate a locally built Linux arm64 `lpm` binary directly on `ubuntu-24.04-arm` without polluting the `results` branch:
+
+```bash
+# 1. Upload your locally built lpm-linux-arm64 to the rolling bench-exp pre-release
+gh release upload bench-exp ./lpm-linux-arm64 --clobber -R lpm-dev/benchmarks
+
+# 2. Run a ~5-minute 3-manager comparison across all 3 default fixtures (summary only, no results push)
+gh workflow run benchmark.yml -R lpm-dev/benchmarks \
+  -f mode=default-only \
+  -f lpm_scratch_asset=lpm-linux-arm64 \
+  -f managers=lpm,lpm-stable,bun \
+  -f samples=5 \
+  -f publish_results=false
+```

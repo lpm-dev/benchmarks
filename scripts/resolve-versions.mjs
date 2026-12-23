@@ -24,6 +24,7 @@ function parseArgs(argv) {
       '--previous': 'previous',
       '--lpm-nightly-tag': 'lpmNightlyTag',
       '--lpm-stable-tag': 'lpmStableTag',
+      '--lpm-scratch-asset': 'lpmScratchAsset',
       '--github-output': 'githubOutput',
     };
     const key = map[arg];
@@ -95,7 +96,19 @@ async function resolveNpmDistTag(pkg, distTag = 'latest') {
   return version;
 }
 
-async function resolveAll({ lpmNightlyTag = null, lpmStableTag = null } = {}) {
+async function resolveAll({ lpmNightlyTag = null, lpmStableTag = null, lpmScratchAsset = null } = {}) {
+  let lpmScratchSpec = null;
+  if (lpmScratchAsset) {
+    const trimmed = lpmScratchAsset.trim();
+    const colonIdx = trimmed.indexOf(':');
+    const tag = colonIdx === -1 ? 'bench-exp' : trimmed.slice(0, colonIdx);
+    const assetName = colonIdx === -1 ? trimmed : trimmed.slice(colonIdx + 1);
+    if (!tag || !assetName || /[^\w.-]/.test(tag) || /[^\w.-]/.test(assetName)) {
+      throw new Error(`Invalid --lpm-scratch-asset "${lpmScratchAsset}" (expected "<asset>" or "<tag>:<asset>")`);
+    }
+    lpmScratchSpec = { repo: 'lpm-dev/benchmarks', tag, assetName };
+  }
+
   const [
     lpmNightlyRel,
     lpmStableRel,
@@ -110,11 +123,13 @@ async function resolveAll({ lpmNightlyTag = null, lpmStableTag = null } = {}) {
     yarnRel,
     aubeRel,
   ] = await Promise.all([
-    resolveGitHubRelease('lpm-dev/rust-client', {
-      tag: lpmNightlyTag || null,
-      latestEndpoint: false,
-      predicate: (r) => r.prerelease && r.tag_name.includes('nightly'),
-    }),
+    lpmScratchSpec
+      ? resolveGitHubRelease(lpmScratchSpec.repo, { tag: lpmScratchSpec.tag })
+      : resolveGitHubRelease('lpm-dev/rust-client', {
+          tag: lpmNightlyTag || null,
+          latestEndpoint: false,
+          predicate: (r) => r.prerelease && r.tag_name.includes('nightly'),
+        }),
     resolveGitHubRelease('lpm-dev/rust-client', {
       tag: lpmStableTag || null,
       latestEndpoint: true,
@@ -140,7 +155,9 @@ async function resolveAll({ lpmNightlyTag = null, lpmStableTag = null } = {}) {
     resolveGitHubRelease('pnpm/pnpm', { tag: `v${pnpm13Ver}` }).catch(() => null),
   ]);
 
-  const lpmNightlyAsset = pickAsset(lpmNightlyRel, 'lpm-linux-arm64', 'lpm (nightly)');
+  const lpmNightlyAsset = lpmScratchSpec
+    ? pickAsset(lpmNightlyRel, lpmScratchSpec.assetName, `lpm (scratch ${lpmScratchSpec.tag}:${lpmScratchSpec.assetName})`)
+    : pickAsset(lpmNightlyRel, 'lpm-linux-arm64', 'lpm (nightly)');
   const lpmStableAsset = pickAsset(lpmStableRel, 'lpm-linux-arm64', 'lpm-stable');
   const bunAsset = pickAsset(bunRel, 'bun-linux-aarch64.zip', 'bun');
   const nubAsset = pickAsset(nubRel, 'nub-linux-arm64.tar.gz', 'nub');
@@ -165,9 +182,9 @@ async function resolveAll({ lpmNightlyTag = null, lpmStableTag = null } = {}) {
     managers: {
       lpm: {
         source: 'github-release',
-        repo: 'lpm-dev/rust-client',
-        channel: 'nightly',
-        version: lpmNightlyRel.tag_name,
+        repo: lpmScratchSpec ? lpmScratchSpec.repo : 'lpm-dev/rust-client',
+        channel: lpmScratchSpec ? 'scratch' : 'nightly',
+        version: lpmScratchSpec ? `${lpmScratchSpec.tag}/${lpmScratchSpec.assetName}` : lpmNightlyRel.tag_name,
         published_at: lpmNightlyRel.published_at,
         asset: lpmNightlyAsset,
       },
@@ -300,6 +317,7 @@ async function main() {
   const resolved = await resolveAll({
     lpmNightlyTag: args.lpmNightlyTag || null,
     lpmStableTag: args.lpmStableTag || null,
+    lpmScratchAsset: args.lpmScratchAsset || null,
   });
 
   let previous = null;
