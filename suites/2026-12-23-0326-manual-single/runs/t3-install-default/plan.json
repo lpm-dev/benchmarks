@@ -1,0 +1,283 @@
+{
+  "created_at": "2026-12-23T03:27:08.388Z",
+  "samples": 2,
+  "timing_samples": 3,
+  "managers": [
+    "lpm",
+    "lpm-stable",
+    "bun",
+    "pnpm",
+    "pnpm13",
+    "npm",
+    "nub",
+    "deno",
+    "vlt",
+    "upm",
+    "yarn",
+    "aube"
+  ],
+  "work_directory": "/tmp/bench-work/t3-install-default",
+  "work_filesystem": "ext4",
+  "command_line": [
+    "--samples",
+    "2",
+    "--timing-samples",
+    "3",
+    "--managers",
+    "lpm,lpm-stable,bun,pnpm,pnpm13,npm,nub,deno,vlt,upm,yarn,aube",
+    "--manager-bins",
+    "/tmp/bench-tools/manager-bins.json",
+    "--lpm-bin",
+    "/tmp/bench-tools/lpm/lpm-linux-arm64",
+    "--lpm-stable-bin",
+    "/tmp/bench-tools/lpm-stable/lpm-linux-arm64",
+    "--lpm-firewall",
+    "off",
+    "--aube-trust-policy",
+    "off",
+    "--scenarios",
+    "all",
+    "--fixture",
+    "/home/runner/work/benchmarks/benchmarks/fixtures/t3-install",
+    "--output",
+    "/tmp/full-t3-install-default",
+    "--work-dir",
+    "/tmp/bench-work/t3-install-default",
+    "--timeout-ms",
+    "300000",
+    "--allow-loaded"
+  ],
+  "repository_commit": "d7b301bf244b3806b6e8a57cfc0e3e7c8acf6c29",
+  "harness_sha256": "411b1fb6ede35d160a43f5d9711cbd5961a763bdee8f2968787808a429203dc8",
+  "statistics": "Median averages the two middle samples for even counts. p95 uses nearest rank; with 10 samples it is the maximum.",
+  "policy": "Product security and release-age defaults. Lifecycle scripts disabled. Direct npm registry. Yarn node-modules linker. pnpm runs the selected binary (manage-package-manager-versions=false). pnpm13 uses global virtual store (virtual-store-type=global). aube trust policy override: off. LPM firewall override: off. lpm-stable benchmarks the latest stable LPM release alongside lpm (nightly).",
+  "lpm_firewall_override": "off",
+  "aube_trust_policy_override": "off",
+  "stale_age_secs": 7200,
+  "load_average_at_start": [
+    0.75,
+    0.28,
+    0.15
+  ],
+  "load_guard": {
+    "max_load": 1,
+    "load_wait_secs": 180,
+    "allow_loaded": true,
+    "status": "allowed",
+    "load1": 0.75,
+    "waited_ms": 0
+  },
+  "staging": "per manager: stage, sync, settle 500 ms, measure, remove",
+  "manager_order": "shuffle-reverse-pairs-v1",
+  "order_seed": "54d6468b43ea92d9de2712391573b82c",
+  "scenarios": [
+    {
+      "id": "first-install",
+      "title": "First install, ever",
+      "state": "no cache · no lockfile · no node_modules"
+    },
+    {
+      "id": "fresh-checkout-warm-cache",
+      "title": "Fresh checkout, warm cache",
+      "state": "no lockfile · warm dependency cache · no node_modules"
+    },
+    {
+      "id": "stale-cache-warm",
+      "title": "Cache two hours old",
+      "state": "no lockfile · warm cache written --stale-age-secs ago, by each manager’s own clocks · no node_modules"
+    },
+    {
+      "id": "expired-metadata-warm",
+      "title": "Expired metadata, warm store",
+      "state": "no lockfile · registry metadata expired by each manager’s own clock · warm package store · no node_modules"
+    },
+    {
+      "id": "ci-cold-cache",
+      "title": "CI without a cache",
+      "state": "lockfile · cold dependency cache · no node_modules"
+    },
+    {
+      "id": "ci-warm-cache",
+      "title": "CI with a warm cache",
+      "state": "lockfile · warm dependency cache · no node_modules"
+    },
+    {
+      "id": "installed-cache-gone",
+      "title": "node_modules there, cache gone",
+      "state": "lockfile · node_modules present · cold dependency cache"
+    },
+    {
+      "id": "up-to-date",
+      "title": "Everything already up to date",
+      "state": "lockfile · warm dependency cache · node_modules present"
+    }
+  ],
+  "fixture": {
+    "directory": "/home/runner/work/benchmarks/benchmarks/fixtures/t3-install",
+    "upstream_url": "https://github.com/oven-sh/bun/tree/main/bench/install",
+    "upstream_commit": "9dd73746c7b51b6450bb675ce2abcf86a0ae076f",
+    "package_json_sha256": "fa994042232e39e73fd1c4436c5e90974b47c4656e9c4a742c3988c6097b9871",
+    "fixture_tree_sha256": "f6b4bd260297c11344d1938eb94dab64d8e00528a509fdb274a3313666943a99",
+    "workspace_packages": [],
+    "stripped_project_scripts": [],
+    "package_json": {
+      "name": "installbench",
+      "version": "0.1.0",
+      "private": true,
+      "type": "module",
+      "scripts": {
+        "build": "next build",
+        "check": "biome check .",
+        "check:unsafe": "biome check --write --unsafe .",
+        "check:write": "biome check --write .",
+        "db:generate": "drizzle-kit generate",
+        "db:migrate": "drizzle-kit migrate",
+        "db:push": "drizzle-kit push",
+        "db:studio": "drizzle-kit studio",
+        "dev": "next dev --turbo",
+        "preview": "next build && next start",
+        "start": "next start",
+        "typecheck": "tsc --noEmit"
+      },
+      "dependencies": {
+        "@auth/drizzle-adapter": "^1.7.2",
+        "@t3-oss/env-nextjs": "^0.12.0",
+        "@tanstack/react-query": "^5.69.0",
+        "@trpc/client": "^11.0.0",
+        "@trpc/react-query": "^11.0.0",
+        "@trpc/server": "^11.0.0",
+        "drizzle-orm": "^0.41.0",
+        "esbuild": "^0.25.11",
+        "next": "^16.1.0",
+        "next-auth": "5.0.0-beta.30",
+        "postgres": "^3.4.4",
+        "react": "^19.2.3",
+        "react-dom": "^19.2.3",
+        "server-only": "^0.0.1",
+        "superjson": "^2.2.1",
+        "zod": "^3.24.2"
+      },
+      "devDependencies": {
+        "@biomejs/biome": "1.9.4",
+        "@tailwindcss/postcss": "^4.0.15",
+        "@types/node": "^20.14.10",
+        "@types/react": "^19.0.0",
+        "@types/react-dom": "^19.0.0",
+        "drizzle-kit": "^0.30.5",
+        "postcss": "^8.5.3",
+        "tailwindcss": "^4.0.15",
+        "typescript": "^5.8.2"
+      },
+      "ct3aMetadata": {
+        "initVersion": "7.39.3"
+      }
+    }
+  },
+  "manager_info": {
+    "lpm": {
+      "binary": "/tmp/bench-tools/lpm/lpm-linux-arm64",
+      "binary_sha256": "9561a70a8f96173781f74541e30d963165ae0d5e3605f22a0136642ea9abd739",
+      "version": "lpm 0.91.0-nightly.20261222.318.d0036cb"
+    },
+    "lpm-stable": {
+      "binary": "/tmp/bench-tools/lpm-stable/lpm-linux-arm64",
+      "binary_sha256": "bde7f187994d84b5457a769b55a1e03e561566f50febae6fe3fd5f9a58d0de6d",
+      "version": "lpm 0.90.0"
+    },
+    "bun": {
+      "binary": "/tmp/bench-tools/bun/extracted/bun-linux-aarch64/bun",
+      "binary_sha256": "7f88e16aa5cf5a683d25b6896d10f1c9bd3d3c060055f668c309904da4d04a29",
+      "version": "1.5.0"
+    },
+    "pnpm": {
+      "binary": "/tmp/bench-tools/pnpm/extracted/pnpm",
+      "binary_sha256": "4b4d3a99be88789f7531abcac91e7585730e72e5cfdbcefba275069c4c20abbd",
+      "version": "12.30.1"
+    },
+    "pnpm13": {
+      "binary": "/tmp/bench-tools/pnpm13/extracted/pnpm",
+      "binary_sha256": "50f5500681ec5f09a914c854860986b968dcaa3f894a0b99b470b8a3d38becc2",
+      "version": "13.0.0-alpha.0"
+    },
+    "npm": {
+      "binary": "/tmp/bench-tools/node-pms/node_modules/.bin/npm",
+      "binary_sha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+      "version": "12.2.3"
+    },
+    "nub": {
+      "binary": "/tmp/bench-tools/nub/extracted/bin/nub",
+      "binary_sha256": "a5e010d27902a4eeaa8cf33a0001937e9302dbb42a22c01f10ae13ab501a00c0",
+      "version": "v0.11.7"
+    },
+    "deno": {
+      "binary": "/tmp/bench-tools/deno/extracted/deno",
+      "binary_sha256": "a72e11920836981a83b020911a006e95c6c61c68bbb5314f48a48c3312b9fba5",
+      "version": "deno 2.9.10 (stable, release, aarch64-unknown-linux-gnu)\nv8 15.8.62.23-rusty\ntypescript 6.0.3"
+    },
+    "vlt": {
+      "binary": "/tmp/bench-tools/node-pms/node_modules/.bin/vlt",
+      "binary_sha256": "d7af940e3d1cb87fb6843b21220e6d5e8243a752c6c1f07176c88c3912f11b35",
+      "version": "1.10.1"
+    },
+    "upm": {
+      "binary": "/tmp/bench-tools/node-pms/node_modules/.bin/upm",
+      "binary_sha256": "99f34e8e9ef7cde27d7c82fd7f741f91856f92e0a6b576cfd764ede56d9c6dea",
+      "version": "1.5.1"
+    },
+    "yarn": {
+      "binary": "/tmp/bench-tools/yarn/extracted/yarn-bin",
+      "binary_sha256": "2721bdc55d46879c2d691655f703a6de41067430351c592c3ae59c8ec0e6c6d8",
+      "version": "6.0.0-rc.25"
+    },
+    "aube": {
+      "binary": "/tmp/bench-tools/aube/extracted/aube",
+      "binary_sha256": "7b32fe235e7ba2201765c779d4d9c7a5cb7442378250dd29f44279d56d54680c",
+      "version": "2.13.0 linux-arm64 (2026-12-20)"
+    }
+  },
+  "lpm": {
+    "binary": "/tmp/bench-tools/lpm/lpm-linux-arm64",
+    "binary_sha256": "9561a70a8f96173781f74541e30d963165ae0d5e3605f22a0136642ea9abd739",
+    "version": "lpm 0.91.0-nightly.20261222.318.d0036cb"
+  },
+  "bun": {
+    "binary": "/tmp/bench-tools/bun/extracted/bun-linux-aarch64/bun",
+    "binary_sha256": "7f88e16aa5cf5a683d25b6896d10f1c9bd3d3c060055f668c309904da4d04a29",
+    "version": "1.5.0"
+  },
+  "pnpm": {
+    "binary": "/tmp/bench-tools/pnpm/extracted/pnpm",
+    "binary_sha256": "4b4d3a99be88789f7531abcac91e7585730e72e5cfdbcefba275069c4c20abbd",
+    "version": "12.30.1"
+  },
+  "npm": {
+    "binary": "/tmp/bench-tools/node-pms/node_modules/.bin/npm",
+    "binary_sha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+    "version": "12.2.3"
+  },
+  "node": "v26.15.0",
+  "platform": "linux-arm64",
+  "os_release": "7.0.0-1020-azure",
+  "cpu": "unknown",
+  "total_memory_bytes": 16715812864,
+  "timeout_ms": 300000,
+  "timing_scope": "scored wall/RSS samples omit timing instrumentation; separate LPM-only diagnostics use --timing with trace detail",
+  "script_policy": "install scripts disabled for every manager (LPM --policy=deny + staged project install lifecycle scripts stripped)",
+  "state_mapping": {
+    "lpm_cache": "LPM_HOME/cache (ephemeral metadata)",
+    "lpm_store": "LPM_HOME/store (content store backing V2 node_modules symlinks)",
+    "bun_cache": "BUN_INSTALL_CACHE_DIR",
+    "pnpm_cache": "isolated pnpm content-addressable store",
+    "npm_cache": "isolated npm _cacache",
+    "pnpm_metadata": "XDG_CACHE_HOME/pnpm, cleared together with the content store",
+    "aube_cache": "AUBE_CACHE_DIR and AUBE_STORE_DIR",
+    "nub_cache": "XDG_CACHE_HOME/nub/pm and XDG_DATA_HOME/nub/store; runtime cache retained",
+    "deno_cache": "DENO_DIR/npm",
+    "vlt_cache": "explicit isolated --cache",
+    "upm_cache": "explicit isolated --store; runtime compile cache retained",
+    "yarn_cache": "YARN_GLOBAL_FOLDER; node-modules linker",
+    "installed_cache_gone": "clear each manager dependency cache; preserve LPM_HOME/store and pnpm13 .pnpm-store/v*/links because global virtual store node_modules symlinks target them",
+    "stale_cache_warm": "preserve warm cache/store, remove lockfiles and all node_modules, and move every cache timestamp back by --stale-age-secs, as if the cache had been written that long ago: file times, LPM metadata expiry mtimes, monitor verdict expiries and store link use times, Bun manifest expiry fields, pnpm metadata mirror mtimes, npm cache entry times with Date and Expires; each manager then applies its own freshness rules; managers whose clocks the harness does not model are recorded as unsupported without being seeded",
+    "expired_metadata_warm": "preserve warm cache/store, remove lockfiles and all node_modules, and expire registry metadata by each manager’s own clock: LPM metadata file mtimes (its expiry instant, with a release-age safety margin) and monitor verdict expiries, Bun manifest expiry fields, pnpm metadata mirror mtimes (dated 1970, before any release-age cutoff), npm registry document times past the freshness lifetime npm computes; package tarballs keep their times; managers whose clocks the harness does not model are recorded as unsupported without being seeded"
+  }
+}

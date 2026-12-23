@@ -1,0 +1,142 @@
+{
+  "resolved_at": "2026-12-23T03:26:03.163Z",
+  "arch": "linux-arm64",
+  "managers": {
+    "lpm": {
+      "source": "github-release",
+      "repo": "lpm-dev/rust-client",
+      "channel": "nightly",
+      "version": "v0.91.0-nightly.20261222.318.d0036cb",
+      "published_at": "2026-12-22T20:06:44Z",
+      "asset": {
+        "name": "lpm-linux-arm64",
+        "url": "https://github.com/lpm-dev/rust-client/releases/download/v0.91.0-nightly.20261222.318.d0036cb/lpm-linux-arm64",
+        "size": 80912400
+      }
+    },
+    "lpm-stable": {
+      "source": "github-release",
+      "repo": "lpm-dev/rust-client",
+      "channel": "stable",
+      "version": "v0.90.0",
+      "published_at": "2026-12-04T01:41:15Z",
+      "asset": {
+        "name": "lpm-linux-arm64",
+        "url": "https://github.com/lpm-dev/rust-client/releases/download/v0.90.0/lpm-linux-arm64",
+        "size": 73237648
+      }
+    },
+    "bun": {
+      "source": "github-release",
+      "repo": "oven-sh/bun",
+      "version": "bun-v1.5.0",
+      "published_at": "2026-12-18T22:02:22Z",
+      "asset": {
+        "name": "bun-linux-aarch64.zip",
+        "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-aarch64.zip",
+        "size": 76281633
+      }
+    },
+    "pnpm": {
+      "source": "github-release",
+      "repo": "pnpm/pnpm",
+      "version": "12.30.1",
+      "published_at": "2026-12-17T08:34:33Z",
+      "asset": {
+        "name": "pnpm-linux-arm64.tar.gz",
+        "url": "https://github.com/pnpm/pnpm/releases/download/v12.30.1/pnpm-linux-arm64.tar.gz",
+        "size": 26077201
+      }
+    },
+    "pnpm13": {
+      "source": "github-release",
+      "repo": "pnpm/pnpm",
+      "version": "13.0.0-alpha.0",
+      "virtual_store_type": "global",
+      "published_at": "2026-12-11T15:00:26Z",
+      "asset": {
+        "name": "pnpm-linux-arm64.tar.gz",
+        "url": "https://github.com/pnpm/pnpm/releases/download/v13.0.0-alpha.0/pnpm-linux-arm64.tar.gz",
+        "size": 24232699
+      }
+    },
+    "npm": {
+      "source": "npm",
+      "package": "npm",
+      "version": "12.2.3"
+    },
+    "nub": {
+      "source": "github-release",
+      "repo": "nubjs/nub",
+      "version": "v0.11.7",
+      "published_at": "2026-12-23T01:42:04Z",
+      "asset": {
+        "name": "nub-linux-arm64.tar.gz",
+        "url": "https://github.com/nubjs/nub/releases/download/v0.11.7/nub-linux-arm64.tar.gz",
+        "size": 28844469
+      }
+    },
+    "deno": {
+      "source": "github-release",
+      "repo": "denoland/deno",
+      "version": "v2.9.10",
+      "published_at": "2026-12-22T15:00:04Z",
+      "asset": {
+        "name": "deno-aarch64-unknown-linux-gnu.zip",
+        "url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-unknown-linux-gnu.zip",
+        "size": 40843093
+      }
+    },
+    "vlt": {
+      "source": "npm",
+      "package": "vlt",
+      "version": "1.10.1"
+    },
+    "upm": {
+      "source": "npm",
+      "package": "upm",
+      "version": "1.5.1"
+    },
+    "yarn": {
+      "source": "github-release",
+      "repo": "yarnpkg/zpm",
+      "version": "v6.0.0-rc.25",
+      "published_at": "2026-12-18T00:46:39Z",
+      "asset": {
+        "name": "yarn-aarch64-unknown-linux-musl.zip",
+        "url": "https://github.com/yarnpkg/zpm/releases/download/v6.0.0-rc.25/yarn-aarch64-unknown-linux-musl.zip",
+        "size": 21119313
+      }
+    },
+    "aube": {
+      "source": "github-release",
+      "repo": "aubepkg/aube",
+      "version": "v2.13.0",
+      "trust_policy": "off",
+      "published_at": "2026-12-20T01:10:44Z",
+      "asset": {
+        "name": "aube-v2.13.0-aarch64-unknown-linux-gnu.tar.gz",
+        "url": "https://github.com/aubepkg/aube/releases/download/v2.13.0/aube-v2.13.0-aarch64-unknown-linux-gnu.tar.gz",
+        "size": 37817999
+      }
+    }
+  },
+  "diff_from_previous": {
+    "has_changes": true,
+    "changed_managers": [
+      "lpm",
+      "lpm-stable",
+      "bun",
+      "pnpm",
+      "pnpm13",
+      "npm",
+      "nub",
+      "deno",
+      "vlt",
+      "upm",
+      "yarn",
+      "aube"
+    ],
+    "reason": "no previous baseline"
+  }
+}
