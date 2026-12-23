@@ -27,7 +27,7 @@ Continuous, automated package manager install benchmarks on Linux ARM64 (`ubuntu
 The [GitHub Actions workflow](.github/workflows/benchmark.yml) runs in 3 stages on `ubuntu-24.04-arm`:
 
 1. **`prepare`** — Resolves exact pinned versions for all 12 managers and diffs them against `LATEST_VERSIONS.json` on the `results` branch.
-2. **`benchmark`** — Fans out into parallel jobs (12 cells on **weekly** Sunday runs; 3 `default`-only cells on **daily** Mon–Sat runs, automatically skipped when no manager version changed; plus manual `workflow_dispatch` overrides).
+2. **`benchmark`** — Fans out into parallel jobs capped at `max-parallel: 4` so other `lpm-dev` repos always keep org runner capacity (12 cells on **weekly** Sunday runs; 3 `default`-only cells on **daily** Mon–Sat runs, automatically skipped when no manager version changed; plus manual `workflow_dispatch` overrides).
 3. **`aggregate`** — Downloads compact results, compares against the previous run and rolling 5-run median, flags any **>15% LPM Nightly regressions**, appends to `history/timeseries.jsonl`, publishes `REPORT.md` + `LATEST.md` to the `results` branch, and posts the summary to `$GITHUB_STEP_SUMMARY`. Heavy `rows.json` and logs stay as 90-day Actions artifacts so git history stays lean.
 
 ## Local Usage
