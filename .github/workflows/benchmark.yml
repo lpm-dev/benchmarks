@@ -71,12 +71,12 @@ jobs:
       change_summary: ${{ steps.resolve.outputs.change_summary }}
     steps:
       - name: Checkout main
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '24'
+          node-version: 'lts/*'
 
       - name: Fetch previous LATEST_VERSIONS.json from results branch
         run: |
@@ -182,7 +182,7 @@ jobs:
 
       - name: Upload pinned versions.json
         if: steps.plan.outputs.should_run == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: pinned-versions
           path: /tmp/versions.json
@@ -206,12 +206,12 @@ jobs:
       matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
     steps:
       - name: Checkout main
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '24'
+          node-version: 'lts/*'
 
       - name: Install GNU time and verify ext4 + disk space
         run: |
@@ -220,7 +220,7 @@ jobs:
           df -hT /tmp
 
       - name: Download pinned versions.json
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: pinned-versions
           path: /tmp/pinned
@@ -250,7 +250,7 @@ jobs:
 
       - name: Upload compact cell results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: compact-${{ matrix.cell }}
           path: /tmp/compact-${{ matrix.cell }}
@@ -259,7 +259,7 @@ jobs:
 
       - name: Upload full cell logs & rows (90-day archive)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: full-${{ matrix.cell }}
           path: /tmp/full-${{ matrix.cell }}
@@ -274,21 +274,21 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Checkout main
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '24'
+          node-version: 'lts/*'
 
       - name: Download pinned versions and compact cell artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: 'compact-*'
           path: /tmp/downloaded-cells
 
       - name: Download pinned versions.json
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: pinned-versions
           path: /tmp/pinned
