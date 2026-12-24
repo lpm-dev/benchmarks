@@ -1,0 +1,342 @@
+name: Linux x64 BOLT A/B Benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      rust_client_ref:
+        description: "lpm-dev/rust-client git ref (branch, tag, or SHA)"
+        required: false
+        default: "main"
+        type: string
+      samples:
+        description: "Scored samples per scenario (paired interleaved)"
+        required: false
+        default: "5"
+        type: string
+      fixtures:
+        description: "Comma-separated fixtures to benchmark"
+        required: false
+        default: "t3-install,peer-heavy-storybook,create-t3-turbo"
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  RUST_TOOLCHAIN: "1.99.1"
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  bolt-ab-x64:
+    name: Linux x64 PGO-only vs PGO+BOLT
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout benchmarks repo
+        uses: actions/checkout@v7
+
+      - name: Checkout lpm-dev/rust-client
+        uses: actions/checkout@v7
+        with:
+          repository: lpm-dev/rust-client
+          ref: ${{ inputs.rust_client_ref }}
+          path: rust-client
+
+      - name: Add 12 GiB swap for fat-LTO link and BOLT
+        run: |
+          set -euo pipefail
+          swap=/lpm-release-swap
+          size_gb=12
+          if ! swapon --show=NAME --noheadings | grep -qxF "$swap"; then
+            sudo install -m 600 /dev/null "$swap"
+            sudo fallocate -l "${size_gb}G" "$swap"
+            sudo mkswap "$swap" > /dev/null
+            sudo swapon "$swap"
+          fi
+          swapon --show
+          df -hT / /tmp
+
+      - name: Install Rust toolchain with llvm-tools
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          targets: x86_64-unknown-linux-gnu
+          components: llvm-tools
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Install BOLT 20 and benchmark system packages
+        env:
+          LPM_CI_APT_INSTALL_TIMEOUT_SECONDS: "180"
+        run: |
+          set -euo pipefail
+          bash rust-client/scripts/ci/install-apt-packages.sh \
+            bolt-20 libbolt-20-dev pkg-config libdbus-1-dev time unzip curl
+          test -f /usr/lib/llvm-20/lib/libbolt_rt_instr.a
+          llvm-bolt-20 --version
+          merge-fdata-20 --version
+
+      - name: Build lpm-linux-x64 once with PGO and produce PGO-only + PGO+BOLT binaries
+        run: |
+          set -euo pipefail
+          cd rust-client
+          COMMIT_SHA="$(git rev-parse --short HEAD)"
+          echo "RUST_CLIENT_SHA=$COMMIT_SHA" >> "$GITHUB_ENV"
+
+          SYSROOT="$(rustc --print sysroot)"
+          HOST_TRIPLE="$(rustc -vV | awk '/^host:/ { print $2 }')"
+          LLVM_PROFDATA="$SYSROOT/lib/rustlib/$HOST_TRIPLE/bin/llvm-profdata"
+          LLVM_STRIP="$SYSROOT/lib/rustlib/$HOST_TRIPLE/bin/llvm-strip"
+          test -x "$LLVM_PROFDATA"
+          test -x "$LLVM_STRIP"
+
+          PGO_DIR="$RUNNER_TEMP/pgo"
+          rm -rf "$PGO_DIR"
+          mkdir -p "$PGO_DIR/profraw" "$PGO_DIR/build-profraw" "$PGO_DIR/train-work"
+
+          echo "=== PGO Pass 1 (thin LTO instrumented) ==="
+          t0=$(date +%s)
+          CARGO_TARGET_DIR="$PGO_DIR/pass1-target" \
+            LLVM_PROFILE_FILE="$PGO_DIR/build-profraw/build-%p-%m.profraw" \
+            RUSTFLAGS="-Cprofile-generate=$PGO_DIR/profraw" \
+            cargo rustc \
+              --locked \
+              --release \
+              --target x86_64-unknown-linux-gnu \
+              -p lpm-cli \
+              --bin lpm-rs \
+              --features portable-linux \
+              -- -Clto=thin
+          t1=$(date +%s)
+          echo "Pass 1 build: $((t1 - t0))s"
+
+          echo "=== PGO Training (pgo-train.mjs) ==="
+          node scripts/release/pgo-train.mjs \
+            --lpm-bin "$PGO_DIR/pass1-target/x86_64-unknown-linux-gnu/release/lpm-rs" \
+            --profraw-dir "$PGO_DIR/profraw" \
+            --work-dir "$PGO_DIR/train-work"
+
+          "$LLVM_PROFDATA" merge -o "$PGO_DIR/merged.profdata" "$PGO_DIR/profraw"/*.profraw
+          rm -rf "$PGO_DIR/pass1-target" "$PGO_DIR/build-profraw" "$PGO_DIR/profraw" "$PGO_DIR/train-work"
+          t2=$(date +%s)
+          echo "PGO training + merge: $((t2 - t1))s"
+
+          echo "=== PGO Pass 2 (fat LTO, unstripped with --emit-relocs) ==="
+          RUSTFLAGS="-Cprofile-use=$PGO_DIR/merged.profdata -Cstrip=none -C link-arg=-Wl,--emit-relocs" \
+            cargo build \
+              --locked \
+              --release \
+              --target x86_64-unknown-linux-gnu \
+              -p lpm-cli \
+              --bin lpm-rs \
+              --features portable-linux
+          t3=$(date +%s)
+          echo "Pass 2 build: $((t3 - t2))s"
+
+          UNSTRIPPED="$PWD/target/x86_64-unknown-linux-gnu/release/lpm-rs"
+          OUT_DIR="/tmp/bolt-ab"
+          rm -rf "$OUT_DIR"
+          mkdir -p "$OUT_DIR"
+
+          echo "=== Produce Binary A: PGO-only (stripped) ==="
+          cp "$UNSTRIPPED" "$OUT_DIR/lpm-pgo-only"
+          "$LLVM_STRIP" --strip-all "$OUT_DIR/lpm-pgo-only"
+          chmod +x "$OUT_DIR/lpm-pgo-only"
+          bash scripts/release/check-release-elf.sh "$OUT_DIR/lpm-pgo-only"
+          "$OUT_DIR/lpm-pgo-only" --version
+
+          echo "=== Produce Binary B: PGO+BOLT (stripped) ==="
+          t4=$(date +%s)
+          BOLT_DIR=$(mktemp -d "$RUNNER_TEMP/bolt.XXXXXX")
+          sudo systemd-run --wait --pipe --collect \
+            --uid="$(id -un)" --working-directory="$PWD" \
+            --property=MemoryMax=13G --property=MemorySwapMax=12G env \
+            LLVM_BOLT=llvm-bolt-20 \
+            MERGE_FDATA=merge-fdata-20 \
+            LLVM_STRIP="$LLVM_STRIP" \
+            bash scripts/release/bolt-optimize.sh \
+              --input "$UNSTRIPPED" \
+              --output "$OUT_DIR/lpm-pgo-bolt" \
+              --work-dir "$BOLT_DIR/bolt-work"
+          rm -rf "$BOLT_DIR" "$PGO_DIR"
+          t5=$(date +%s)
+          echo "BOLT optimize: $((t5 - t4))s"
+
+          # Free build target disk space before running benchmarks
+          rm -rf "$PWD/target"
+
+          PGO_RAW=$(wc -c < "$OUT_DIR/lpm-pgo-only" | tr -d ' ')
+          BOLT_RAW=$(wc -c < "$OUT_DIR/lpm-pgo-bolt" | tr -d ' ')
+          PGO_GZ=$(gzip -9 -c "$OUT_DIR/lpm-pgo-only" | wc -c | tr -d ' ')
+          BOLT_GZ=$(gzip -9 -c "$OUT_DIR/lpm-pgo-bolt" | wc -c | tr -d ' ')
+          PGO_SHA=$(sha256sum "$OUT_DIR/lpm-pgo-only" | awk '{print $1}')
+          BOLT_SHA=$(sha256sum "$OUT_DIR/lpm-pgo-bolt" | awk '{print $1}')
+
+          env \
+            COMMIT_SHA="$COMMIT_SHA" \
+            BOLT_SECS="$((t5 - t4))" \
+            PGO_RAW="$PGO_RAW" PGO_GZ="$PGO_GZ" PGO_SHA="$PGO_SHA" \
+            BOLT_RAW="$BOLT_RAW" BOLT_GZ="$BOLT_GZ" BOLT_SHA="$BOLT_SHA" \
+            node -e '
+            const fs = require("node:fs");
+            const data = {
+              commit: process.env.COMMIT_SHA,
+              arch: "x86_64-unknown-linux-gnu",
+              bolt_seconds: Number(process.env.BOLT_SECS),
+              pgo_only: {
+                raw_bytes: Number(process.env.PGO_RAW),
+                gzip9_bytes: Number(process.env.PGO_GZ),
+                sha256: process.env.PGO_SHA,
+              },
+              pgo_bolt: {
+                raw_bytes: Number(process.env.BOLT_RAW),
+                gzip9_bytes: Number(process.env.BOLT_GZ),
+                sha256: process.env.BOLT_SHA,
+              },
+            };
+            fs.writeFileSync("/tmp/bolt-ab/binary-sizes.json", JSON.stringify(data, null, 2) + "\n");
+            console.log(JSON.stringify(data, null, 2));
+          '
+
+          cat > /tmp/bolt-ab/manager-bins.json <<'EOF'
+          {
+            "lpm": "/tmp/bolt-ab/lpm-pgo-bolt",
+            "lpm-stable": "/tmp/bolt-ab/lpm-pgo-only"
+          }
+          EOF
+
+      - name: Run paired A/B benchmarks (lpm=PGO+BOLT vs lpm-stable=PGO-only)
+        run: |
+          set -euo pipefail
+          IFS=',' read -r -a FIXTURES <<< "${{ inputs.fixtures }}"
+          for fixture in "${FIXTURES[@]}"; do
+            fixture="$(echo "$fixture" | xargs)"
+            [ -z "$fixture" ] && continue
+            echo "=== Benchmarking fixture: $fixture (samples=${{ inputs.samples }}) ==="
+            node scripts/run-cell.mjs \
+              --fixture "$fixture" \
+              --policy default \
+              --manager-bins /tmp/bolt-ab/manager-bins.json \
+              --managers lpm,lpm-stable \
+              --samples "${{ inputs.samples }}" \
+              --timing-samples 0 \
+              --timeout-ms 300000 \
+              --allow-loaded \
+              --compact-out "/tmp/bolt-ab/results/compact-${fixture}" \
+              --full-out "/tmp/bolt-ab/results/full-${fixture}" \
+              --work-dir "/tmp/bench-work/${fixture}"
+          done
+
+      - name: Write paired comparison report
+        if: always()
+        run: |
+          node - <<'EOF'
+          const fs = require('node:fs');
+          const path = require('node:path');
+
+          const sizes = JSON.parse(fs.readFileSync('/tmp/bolt-ab/binary-sizes.json', 'utf8'));
+          const fmtMiB = (b) => `${(b / (1024 * 1024)).toFixed(2)} MiB`;
+          const deltaPct = (a, b) => {
+            if (!b || !Number.isFinite(a) || !Number.isFinite(b)) return 'n/a';
+            const d = ((a - b) / b) * 100;
+            return `${d >= 0 ? '+' : ''}${d.toFixed(2)}%`;
+          };
+
+          const lines = [];
+          lines.push(`# Linux x64 A/B: PGO-only vs PGO+BOLT (\`${sizes.commit}\`)`);
+          lines.push('');
+          lines.push('## Binary Size & Build Overhead');
+          lines.push('');
+          lines.push('| Metric | PGO-only | PGO+BOLT | Delta |');
+          lines.push('|---|---:|---:|---:|');
+          lines.push(`| Uncompressed ELF | ${fmtMiB(sizes.pgo_only.raw_bytes)} | ${fmtMiB(sizes.pgo_bolt.raw_bytes)} | +${fmtMiB(sizes.pgo_bolt.raw_bytes - sizes.pgo_only.raw_bytes)} (${deltaPct(sizes.pgo_bolt.raw_bytes, sizes.pgo_only.raw_bytes)}) |`);
+          lines.push(`| gzip -9 | ${fmtMiB(sizes.pgo_only.gzip9_bytes)} | ${fmtMiB(sizes.pgo_bolt.gzip9_bytes)} | +${fmtMiB(sizes.pgo_bolt.gzip9_bytes - sizes.pgo_only.gzip9_bytes)} (${deltaPct(sizes.pgo_bolt.gzip9_bytes, sizes.pgo_only.gzip9_bytes)}) |`);
+          lines.push(`| Extra BOLT optimize time | 0 s | ${sizes.bolt_seconds} s | +${sizes.bolt_seconds} s |`);
+          lines.push('');
+
+          const median = (arr) => {
+            const s = [...arr].filter(Number.isFinite).sort((a, b) => a - b);
+            if (!s.length) return NaN;
+            const m = Math.floor(s.length / 2);
+            return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+          };
+
+          const fixtures = (process.env.FIXTURES || 't3-install,peer-heavy-storybook,create-t3-turbo')
+            .split(',').map((s) => s.trim()).filter(Boolean);
+
+          const parseTimeTxt = (fullDir, row) => {
+            const p = path.join(fullDir, 'artifacts', row.scenario, row.manager, `sample-${row.sample}`, 'time.txt');
+            if (!fs.existsSync(p)) return {};
+            const txt = fs.readFileSync(p, 'utf8');
+            const num = (re) => {
+              const m = txt.match(re);
+              return m ? Number(m[1]) : NaN;
+            };
+            return {
+              user_s: num(/User time \(seconds\):\s*([0-9.]+)/),
+              sys_s: num(/System time \(seconds\):\s*([0-9.]+)/),
+              minor_faults: num(/Minor \(reclaiming a frame\) page faults:\s*([0-9]+)/),
+            };
+          };
+
+          for (const fixture of fixtures) {
+            const fullDir = `/tmp/bolt-ab/results/full-${fixture}`;
+            const rowsPath = path.join(fullDir, 'rows.json');
+            if (!fs.existsSync(rowsPath)) {
+              lines.push(`## ${fixture}\n\n_No rows.json found._\n`);
+              continue;
+            }
+            const rows = JSON.parse(fs.readFileSync(rowsPath, 'utf8'));
+            const byScenario = new Map();
+            for (const row of rows) {
+              if (!row.ok) continue;
+              const sc = row.scenario;
+              if (!byScenario.has(sc)) byScenario.set(sc, { bolt: [], pgo: [] });
+              const enriched = { ...row, ...parseTimeTxt(fullDir, row) };
+              if (row.manager === 'lpm') byScenario.get(sc).bolt.push(enriched);
+              else if (row.manager === 'lpm-stable') byScenario.get(sc).pgo.push(enriched);
+            }
+
+            lines.push(`## ${fixture}`);
+            lines.push('');
+            lines.push('| Scenario | n (PGO/BOLT) | Wall PGO-only | Wall PGO+BOLT | Wall Δ | CPU (u+s) PGO-only | CPU (u+s) PGO+BOLT | CPU Δ | RSS PGO-only | RSS PGO+BOLT | RSS Δ | Minor Faults Δ |');
+            lines.push('|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|');
+
+            for (const [sc, { bolt, pgo }] of byScenario.entries()) {
+              const wallPgo = median(pgo.map((r) => r.wall_ms));
+              const wallBolt = median(bolt.map((r) => r.wall_ms));
+              const cpuPgo = median(pgo.map((r) => r.user_s + r.sys_s));
+              const cpuBolt = median(bolt.map((r) => r.user_s + r.sys_s));
+              const rssPgo = median(pgo.map((r) => (r.max_rss_bytes ?? NaN) / (1024 * 1024)));
+              const rssBolt = median(bolt.map((r) => (r.max_rss_bytes ?? NaN) / (1024 * 1024)));
+              const mfPgo = median(pgo.map((r) => r.minor_faults));
+              const mfBolt = median(bolt.map((r) => r.minor_faults));
+              lines.push(
+                `| ${sc} | ${pgo.length}/${bolt.length} | ${wallPgo.toFixed(0)} ms | ${wallBolt.toFixed(0)} ms | **${deltaPct(wallBolt, wallPgo)}** | ${cpuPgo.toFixed(2)} s | ${cpuBolt.toFixed(2)} s | ${deltaPct(cpuBolt, cpuPgo)} | ${rssPgo.toFixed(1)} MiB | ${rssBolt.toFixed(1)} MiB | ${deltaPct(rssBolt, rssPgo)} | ${deltaPct(mfBolt, mfPgo)} |`,
+              );
+            }
+            lines.push('');
+          }
+
+          const report = lines.join('\n') + '\n';
+          fs.writeFileSync('/tmp/bolt-ab/results/REPORT.md', report);
+          if (process.env.GITHUB_STEP_SUMMARY) {
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
+          }
+          console.log(report);
+          EOF
+        env:
+          FIXTURES: ${{ inputs.fixtures }}
+
+      - name: Upload BOLT A/B results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: bolt-ab-x64-results
+          path: |
+            /tmp/bolt-ab/binary-sizes.json
+            /tmp/bolt-ab/results
+          retention-days: 30
