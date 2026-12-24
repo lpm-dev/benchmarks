@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       rust_client_ref:
-        description: "lpm-dev/rust-client git ref (branch, tag, or SHA)"
+        description: "lpm-dev/rust-client git ref (branch, tag, or full SHA)"
         required: false
         default: "main"
         type: string
@@ -25,6 +25,8 @@ permissions:
 env:
   RUST_TOOLCHAIN: "1.99.1"
   CARGO_INCREMENTAL: "0"
+  BUILD_IMAGE: "quay.io/pypa/manylinux_2_28_x86_64@sha256:d5f19b5957cf25df7ac15465924cafe2358754a187e510af386bf9596598a372"
+  TRAIN_IMAGE: "node:22-bookworm-slim@sha256:7d44e1134e45410e9d513b5b0ca605e0d5b2140eee40fcf77e85f3dded87e4ce"
 
 jobs:
   bolt-ab-x64:
@@ -74,12 +76,12 @@ jobs:
         run: |
           set -euo pipefail
           bash rust-client/scripts/ci/install-apt-packages.sh \
-            bolt-20 libbolt-20-dev pkg-config libdbus-1-dev time unzip curl
+            bolt-20 libbolt-20-dev time unzip curl
           test -f /usr/lib/llvm-20/lib/libbolt_rt_instr.a
           llvm-bolt-20 --version
           merge-fdata-20 --version
 
-      - name: Build lpm-linux-x64 once with PGO and produce PGO-only + PGO+BOLT binaries
+      - name: Build shipped portable GNU Linux x64 binary (PGO-only + PGO+BOLT)
         run: |
           set -euo pipefail
           cd rust-client
@@ -97,42 +99,79 @@ jobs:
           rm -rf "$PGO_DIR"
           mkdir -p "$PGO_DIR/profraw" "$PGO_DIR/build-profraw" "$PGO_DIR/train-work"
 
-          echo "=== PGO Pass 1 (thin LTO instrumented) ==="
+          echo "=== PGO Pass 1 (thin LTO instrumented inside manylinux_2_28_x86_64) ==="
           t0=$(date +%s)
-          CARGO_TARGET_DIR="$PGO_DIR/pass1-target" \
-            LLVM_PROFILE_FILE="$PGO_DIR/build-profraw/build-%p-%m.profraw" \
-            RUSTFLAGS="-Cprofile-generate=$PGO_DIR/profraw" \
-            cargo rustc \
-              --locked \
-              --release \
-              --target x86_64-unknown-linux-gnu \
-              -p lpm-cli \
-              --bin lpm-rs \
-              --features portable-linux \
-              -- -Clto=thin
+          RUSTFLAGS="-Cprofile-generate=/pgo/profraw" docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$PWD,target=/work" \
+            --mount "type=bind,source=$PGO_DIR,target=/pgo" \
+            --mount "type=bind,source=$HOME/.cargo,target=/cargo" \
+            --mount "type=bind,source=$HOME/.rustup,target=/rustup,readonly" \
+            --workdir /work \
+            --env CARGO_HOME=/cargo \
+            --env CARGO_INCREMENTAL \
+            --env CARGO_TARGET_DIR=/pgo/pass1-target \
+            --env LLVM_PROFILE_FILE=/pgo/build-profraw/build-%p-%m.profraw \
+            --env HOME=/tmp/lpm-home \
+            --env RUSTFLAGS \
+            --env RUSTUP_HOME=/rustup \
+            --env RUST_TOOLCHAIN \
+            "${BUILD_IMAGE}" \
+            bash -ceu '
+              export PATH="/cargo/bin:$PATH"
+              cargo "+${RUST_TOOLCHAIN}" rustc \
+                --locked \
+                --release \
+                --target x86_64-unknown-linux-gnu \
+                -p lpm-cli \
+                --bin lpm-rs \
+                --features portable-linux \
+                -- -Clto=thin
+            '
           t1=$(date +%s)
           echo "Pass 1 build: $((t1 - t0))s"
 
-          echo "=== PGO Training (pgo-train.mjs) ==="
-          node scripts/release/pgo-train.mjs \
-            --lpm-bin "$PGO_DIR/pass1-target/x86_64-unknown-linux-gnu/release/lpm-rs" \
-            --profraw-dir "$PGO_DIR/profraw" \
-            --work-dir "$PGO_DIR/train-work"
+          echo "=== PGO Training (pgo-train.mjs inside train image) ==="
+          docker run --rm --network none \
+            --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$PWD/scripts/release,target=/scripts,readonly" \
+            --mount "type=bind,source=$PGO_DIR,target=/pgo" \
+            "${TRAIN_IMAGE}" \
+            node /scripts/pgo-train.mjs \
+              --lpm-bin /pgo/pass1-target/x86_64-unknown-linux-gnu/release/lpm-rs \
+              --profraw-dir /pgo/profraw \
+              --work-dir /pgo/train-work
 
           "$LLVM_PROFDATA" merge -o "$PGO_DIR/merged.profdata" "$PGO_DIR/profraw"/*.profraw
           rm -rf "$PGO_DIR/pass1-target" "$PGO_DIR/build-profraw" "$PGO_DIR/profraw" "$PGO_DIR/train-work"
           t2=$(date +%s)
           echo "PGO training + merge: $((t2 - t1))s"
 
-          echo "=== PGO Pass 2 (fat LTO, unstripped with --emit-relocs) ==="
-          RUSTFLAGS="-Cprofile-use=$PGO_DIR/merged.profdata -Cstrip=none -C link-arg=-Wl,--emit-relocs" \
-            cargo build \
-              --locked \
-              --release \
-              --target x86_64-unknown-linux-gnu \
-              -p lpm-cli \
-              --bin lpm-rs \
-              --features portable-linux
+          echo "=== PGO Pass 2 (fat LTO, unstripped with --emit-relocs inside manylinux_2_28_x86_64) ==="
+          RUSTFLAGS="-Cprofile-use=/pgo/merged.profdata -Cstrip=none -C link-arg=-Wl,--emit-relocs" docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$PWD,target=/work" \
+            --mount "type=bind,source=$PGO_DIR,target=/pgo,readonly" \
+            --mount "type=bind,source=$HOME/.cargo,target=/cargo" \
+            --mount "type=bind,source=$HOME/.rustup,target=/rustup,readonly" \
+            --workdir /work \
+            --env CARGO_HOME=/cargo \
+            --env CARGO_INCREMENTAL \
+            --env HOME=/tmp/lpm-home \
+            --env RUSTFLAGS \
+            --env RUSTUP_HOME=/rustup \
+            --env RUST_TOOLCHAIN \
+            "${BUILD_IMAGE}" \
+            bash -ceu '
+              export PATH="/cargo/bin:$PATH"
+              cargo "+${RUST_TOOLCHAIN}" build \
+                --locked \
+                --release \
+                --target x86_64-unknown-linux-gnu \
+                -p lpm-cli \
+                --bin lpm-rs \
+                --features portable-linux
+            '
           t3=$(date +%s)
           echo "Pass 2 build: $((t3 - t2))s"
 
@@ -148,7 +187,7 @@ jobs:
           bash scripts/release/check-release-elf.sh "$OUT_DIR/lpm-pgo-only"
           "$OUT_DIR/lpm-pgo-only" --version
 
-          echo "=== Produce Binary B: PGO+BOLT (stripped) ==="
+          echo "=== Produce Binary B: PGO+BOLT (exact release.yml pipeline) ==="
           t4=$(date +%s)
           BOLT_DIR=$(mktemp -d "$RUNNER_TEMP/bolt.XXXXXX")
           sudo systemd-run --wait --pipe --collect \
@@ -160,8 +199,11 @@ jobs:
             bash scripts/release/bolt-optimize.sh \
               --input "$UNSTRIPPED" \
               --output "$OUT_DIR/lpm-pgo-bolt" \
-              --work-dir "$BOLT_DIR/bolt-work"
+              --work-dir "$BOLT_DIR/bolt-work" \
+              --train-docker-image "${TRAIN_IMAGE}" \
+              --skip-smoke
           rm -rf "$BOLT_DIR" "$PGO_DIR"
+          "$OUT_DIR/lpm-pgo-bolt" --version
           t5=$(date +%s)
           echo "BOLT optimize: $((t5 - t4))s"
 
@@ -236,6 +278,11 @@ jobs:
           node - <<'EOF'
           const fs = require('node:fs');
           const path = require('node:path');
+
+          if (!fs.existsSync('/tmp/bolt-ab/binary-sizes.json')) {
+            console.log('Build did not produce binary-sizes.json; skipping report.');
+            process.exit(0);
+          }
 
           const sizes = JSON.parse(fs.readFileSync('/tmp/bolt-ab/binary-sizes.json', 'utf8'));
           const fmtMiB = (b) => `${(b / (1024 * 1024)).toFixed(2)} MiB`;
@@ -322,6 +369,7 @@ jobs:
           }
 
           const report = lines.join('\n') + '\n';
+          fs.mkdirSync('/tmp/bolt-ab/results', { recursive: true });
           fs.writeFileSync('/tmp/bolt-ab/results/REPORT.md', report);
           if (process.env.GITHUB_STEP_SUMMARY) {
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
@@ -339,4 +387,5 @@ jobs:
           path: |
             /tmp/bolt-ab/binary-sizes.json
             /tmp/bolt-ab/results
+          if-no-files-found: ignore
           retention-days: 30
