@@ -1,17 +1,17 @@
 {
-  "resolved_at": "2026-12-23T04:18:16.405Z",
+  "resolved_at": "2026-12-24T10:23:05.437Z",
   "arch": "linux-arm64",
   "managers": {
     "lpm": {
       "source": "github-release",
       "repo": "lpm-dev/rust-client",
       "channel": "nightly",
-      "version": "v0.91.0-nightly.20261222.318.d0036cb",
-      "published_at": "2026-12-22T20:06:44Z",
+      "version": "v0.91.0-nightly.20261223.319.541d3fa",
+      "published_at": "2026-12-23T14:47:01Z",
       "asset": {
         "name": "lpm-linux-arm64",
-        "url": "https://github.com/lpm-dev/rust-client/releases/download/v0.91.0-nightly.20261222.318.d0036cb/lpm-linux-arm64",
-        "size": 80912400
+        "url": "https://github.com/lpm-dev/rust-client/releases/download/v0.91.0-nightly.20261223.319.541d3fa/lpm-linux-arm64",
+        "size": 81502608
       }
     },
     "lpm-stable": {
@@ -68,12 +68,12 @@
     "nub": {
       "source": "github-release",
       "repo": "nubjs/nub",
-      "version": "v0.11.7",
-      "published_at": "2026-12-23T01:42:04Z",
+      "version": "v0.11.8",
+      "published_at": "2026-12-23T16:45:16Z",
       "asset": {
         "name": "nub-linux-arm64.tar.gz",
-        "url": "https://github.com/nubjs/nub/releases/download/v0.11.7/nub-linux-arm64.tar.gz",
-        "size": 28844469
+        "url": "https://github.com/nubjs/nub/releases/download/v0.11.8/nub-linux-arm64.tar.gz",
+        "size": 29057180
       }
     },
     "deno": {
@@ -122,8 +122,11 @@
     }
   },
   "diff_from_previous": {
-    "has_changes": false,
-    "changed_managers": [],
-    "reason": "no manager version changes"
+    "has_changes": true,
+    "changed_managers": [
+      "lpm: v0.91.0-nightly.20261222.318.d0036cb -> v0.91.0-nightly.20261223.319.541d3fa",
+      "nub: v0.11.7 -> v0.11.8"
+    ],
+    "reason": "lpm: v0.91.0-nightly.20261222.318.d0036cb -> v0.91.0-nightly.20261223.319.541d3fa, nub: v0.11.7 -> v0.11.8"
   }
 }
