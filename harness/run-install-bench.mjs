@@ -1599,6 +1599,7 @@ function runInstall({ manager, root, output, measured, timing = false, allowUpTo
     peak_memory_footprint_bytes: timed.enabled
       ? parsePeakMemoryFootprintBytes(timeOutput, process.platform)
       : undefined,
+    ...(timed.enabled ? parseTimeMetrics(timeOutput, process.platform) : {}),
     stdout_tail: tail(result.stdout ?? ''),
     stderr_tail: tail(result.stderr ?? ''),
     duration_ms: numberAt(parsed, ['duration_ms']),
@@ -1608,9 +1609,9 @@ function runInstall({ manager, root, output, measured, timing = false, allowUpTo
     firewall: firewallReport,
     firewall_validation: firewallValidation,
     linked: numberAt(parsed, ['linked']),
-    resolve_ms: numberAt(parsed, ['timing', 'resolve_ms']),
-    fetch_ms: numberAt(parsed, ['timing', 'fetch_ms']),
-    link_ms: numberAt(parsed, ['timing', 'link_ms']),
+    resolve_ms: phaseMetricMs(parsed, 'resolve_ms'),
+    fetch_ms: phaseMetricMs(parsed, 'fetch_ms'),
+    link_ms: phaseMetricMs(parsed, 'link_ms'),
     link_reuse_check_sum_ms: numberAt(parsed, [
       'timing',
       'detail',
@@ -2173,6 +2174,13 @@ function summarize(rows, managerList = metadata.managers, scenarios = SCENARIOS)
             firewall: isLpmManager(manager) && ['monitor', 'enforce'].includes(firewallModeFor(manager))
               ? summarizeFirewall(group) : undefined,
             wall_ms: stats(group.map((row) => row.wall_ms)),
+            user_ms: stats(group.map((row) => row.user_ms)),
+            sys_ms: stats(group.map((row) => row.sys_ms)),
+            fs_output_bytes: stats(group.map((row) => row.fs_output_bytes)),
+            vol_ctx_switches: stats(group.map((row) => row.vol_ctx_switches)),
+            invol_ctx_switches: stats(group.map((row) => row.invol_ctx_switches)),
+            minor_faults: stats(group.map((row) => row.minor_faults)),
+            major_faults: stats(group.map((row) => row.major_faults)),
             max_rss_bytes: stats(group.map((row) => row.max_rss_bytes)),
             peak_memory_footprint_bytes: stats(
               group.map((row) => row.peak_memory_footprint_bytes),
@@ -2440,6 +2448,56 @@ function parsePeakMemoryFootprintBytes(output, platform) {
   if (platform === 'darwin') {
     const match = output.match(/^\s*(\d+)\s+peak memory footprint\s*$/im);
     return match ? Number(match[1]) : undefined;
+  }
+  return undefined;
+}
+
+function parseTimeMetrics(output, platform) {
+  if (!output) return {};
+  const matchNum = (regex) => {
+    const match = output.match(regex);
+    return match ? Number(match[1]) : undefined;
+  };
+  if (platform === 'linux') {
+    const userSec = matchNum(/^\s*User time \(seconds\):\s*([0-9.]+)\s*$/im);
+    const sysSec = matchNum(/^\s*System time \(seconds\):\s*([0-9.]+)\s*$/im);
+    const fsOutputs = matchNum(/^\s*File system outputs:\s*(\d+)\s*$/im);
+    return {
+      user_ms: Number.isFinite(userSec) ? Math.round(userSec * 1000) : undefined,
+      sys_ms: Number.isFinite(sysSec) ? Math.round(sysSec * 1000) : undefined,
+      fs_output_bytes: Number.isFinite(fsOutputs) ? fsOutputs * 512 : undefined,
+      vol_ctx_switches: matchNum(/^\s*Voluntary context switches:\s*(\d+)\s*$/im),
+      invol_ctx_switches: matchNum(/^\s*Involuntary context switches:\s*(\d+)\s*$/im),
+      minor_faults: matchNum(/^\s*Minor \(reclaiming a frame\) page faults:\s*(\d+)\s*$/im),
+      major_faults: matchNum(/^\s*Major \(requiring I\/O\) page faults:\s*(\d+)\s*$/im),
+    };
+  }
+  if (platform === 'darwin') {
+    const cpuMatch = output.match(/([0-9.]+)\s+user\s+([0-9.]+)\s+sys/i);
+    const fsOutputs = matchNum(/^\s*(\d+)\s+block output operations\s*$/im);
+    return {
+      user_ms: cpuMatch ? Math.round(Number(cpuMatch[1]) * 1000) : undefined,
+      sys_ms: cpuMatch ? Math.round(Number(cpuMatch[2]) * 1000) : undefined,
+      fs_output_bytes: Number.isFinite(fsOutputs) ? fsOutputs * 512 : undefined,
+      vol_ctx_switches: matchNum(/^\s*(\d+)\s+voluntary context switches\s*$/im),
+      invol_ctx_switches: matchNum(/^\s*(\d+)\s+involuntary context switches\s*$/im),
+      minor_faults: matchNum(/^\s*(\d+)\s+page reclaims\s*$/im),
+      major_faults: matchNum(/^\s*(\d+)\s+page faults\s*$/im),
+    };
+  }
+  return {};
+}
+
+function phaseMetricMs(parsed, field) {
+  const direct = numberAt(parsed, ['timing', field]);
+  if (direct !== undefined) return direct;
+  if (parsed?.recursive === true && Array.isArray(parsed.targets)) {
+    const values = parsed.targets
+      .map((target) => numberAt(target, ['timing', field]))
+      .filter(Number.isFinite);
+    if (values.length > 0) {
+      return values.reduce((acc, value) => acc + value, 0);
+    }
   }
   return undefined;
 }
