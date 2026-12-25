@@ -117,7 +117,7 @@ function baseBunEnv(bunCache, extraEnv) {
   };
 }
 
-function prepFixture(workDir, fixturesRoot, fixture, lpmSeedBin, bunSeedBin) {
+function prepFixture(workDir, fixturesRoot, fixture, variants) {
   const dst = path.join(workDir, 'fixtures', fixture);
   fs.cpSync(path.join(fixturesRoot, fixture), dst, { recursive: true });
   for (const lf of ['package-lock.json', 'pnpm-lock.yaml', 'yarn.lock', 'bun.lock', 'bun.lockb', 'lpm.lock', 'lpm.lockb']) {
@@ -131,41 +131,30 @@ function prepFixture(workDir, fixturesRoot, fixture, lpmSeedBin, bunSeedBin) {
     fs.writeFileSync(rootPkgPath, `${JSON.stringify(rootPkg, null, 2)}\n`);
   }
 
-  const lpmDir = path.join(workDir, 'prep-lpm', fixture);
-  fs.cpSync(dst, lpmDir, { recursive: true });
-  const seedHome = path.join(workDir, 'seed-lpm-home', fixture);
-  fs.mkdirSync(seedHome, { recursive: true });
-  const r1 = runCmd(
-    lpmSeedBin,
-    ['install', '--policy=deny', '--no-security-summary', '--no-skills'],
-    lpmDir,
-    baseLpmEnv(seedHome, {}),
-  );
-  if (!r1.ok) {
-    throw new Error(`Failed seeding lpm.lock for ${fixture} (status=${r1.status}):\n${r1.stderr}`);
-  }
-  cleanNodeModules(lpmDir);
-  rm(seedHome);
-
-  let bunDir = null;
-  if (bunSeedBin) {
-    bunDir = path.join(workDir, 'prep-bun', fixture);
-    fs.cpSync(dst, bunDir, { recursive: true });
-    const seedBunCache = path.join(workDir, 'seed-bun-cache', fixture);
-    fs.mkdirSync(seedBunCache, { recursive: true });
-    const r2 = runCmd(
-      bunSeedBin,
-      ['install', '--ignore-scripts'],
-      bunDir,
-      baseBunEnv(seedBunCache, {}),
-    );
-    if (!r2.ok) {
-      throw new Error(`Failed seeding bun.lock for ${fixture} (status=${r2.status}):\n${r2.stderr}`);
+  // Seed one lockfile directory per unique binary path so different lockfile
+  // schema versions (e.g. v0.90.0 v13 vs nightly v17) never collide.
+  const dirByBin = new Map();
+  let idx = 0;
+  for (const v of variants) {
+    if (dirByBin.has(v.bin)) continue;
+    idx += 1;
+    const prepDir = path.join(workDir, `prep-${idx}-${v.kind}`, fixture);
+    fs.cpSync(dst, prepDir, { recursive: true });
+    const seedStore = path.join(workDir, `seed-${idx}-${v.kind}`, fixture);
+    fs.mkdirSync(seedStore, { recursive: true });
+    const args = v.kind === 'bun'
+      ? ['install', '--ignore-scripts']
+      : ['install', '--policy=deny', '--no-security-summary', '--no-skills'];
+    const env = v.kind === 'bun' ? baseBunEnv(seedStore, {}) : baseLpmEnv(seedStore, {});
+    const res = runCmd(v.bin, args, prepDir, env);
+    if (!res.ok) {
+      throw new Error(`Failed seeding lockfile for ${fixture} with ${v.name} (status=${res.status}):\n${res.stderr}`);
     }
-    cleanNodeModules(bunDir);
-    rm(seedBunCache);
+    cleanNodeModules(prepDir);
+    rm(seedStore);
+    dirByBin.set(v.bin, prepDir);
   }
-  return { lpmDir, bunDir };
+  return dirByBin;
 }
 
 function fmtMs(v) {
@@ -181,9 +170,6 @@ function fmtDelta(val, base) {
 
 const opts = parseArgs(process.argv.slice(2));
 const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lpm-xplat-proof-'));
-const lpmSeed = opts.variants.find((v) => v.kind === 'lpm');
-const bunSeed = opts.variants.find((v) => v.kind === 'bun');
-if (!lpmSeed) throw new Error('Need at least one lpm variant');
 
 const report = {
   label: opts.label,
@@ -198,13 +184,7 @@ const report = {
 try {
   for (const fixture of opts.fixtures) {
     console.log(`\n=== Preparing ${fixture} ===`);
-    const { lpmDir, bunDir } = prepFixture(
-      workDir,
-      opts.fixturesRoot,
-      fixture,
-      lpmSeed.bin,
-      bunSeed?.bin ?? null,
-    );
+    const dirByBin = prepFixture(workDir, opts.fixturesRoot, fixture, opts.variants);
 
     const perVariant = {};
     for (const v of opts.variants) {
@@ -216,7 +196,7 @@ try {
         const tag = `[${fixture} r${round + 1}/${opts.samples} ${v.name}]`;
         const storeDir = path.join(workDir, `store-${fixture}-${round}-${v.name.replace(/[^a-zA-Z0-9_-]/g, '_')}`);
         fs.mkdirSync(storeDir, { recursive: true });
-        const runDir = v.kind === 'bun' ? bunDir : lpmDir;
+        const runDir = dirByBin.get(v.bin);
         cleanNodeModules(runDir);
         const args = v.kind === 'bun'
           ? ['install', '--frozen-lockfile', '--ignore-scripts']

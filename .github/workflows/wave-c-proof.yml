@@ -54,16 +54,18 @@ jobs:
           chmod +x /tmp/bins/lpm-darwin-arm64
 
           gh release download "$BASELINE_TAG" --repo lpm-dev/rust-client -p lpm-darwin-arm64.zip -D /tmp/bins/nightly-extract --clobber
-          unzip -q /tmp/bins/nightly-extract/lpm-darwin-arm64.zip -d /tmp/bins/nightly-extract
+          ditto -x -k /tmp/bins/nightly-extract/lpm-darwin-arm64.zip /tmp/bins/nightly-extract
           NIGHTLY_BIN="$(find /tmp/bins/nightly-extract -type f \( -name 'lpm-rs' -o -name 'lpm-darwin-arm64' -o -name 'lpm' \) | head -1)"
           chmod +x "$NIGHTLY_BIN"
-          cp "$NIGHTLY_BIN" /tmp/bins/lpm-nightly
+          codesign --force --sign - "$NIGHTLY_BIN" || true
+          echo "NIGHTLY_BIN=$NIGHTLY_BIN" >> "$GITHUB_ENV"
 
           gh release download "$STABLE_TAG" --repo lpm-dev/rust-client -p lpm-darwin-arm64.zip -D /tmp/bins/stable-extract --clobber
-          unzip -q /tmp/bins/stable-extract/lpm-darwin-arm64.zip -d /tmp/bins/stable-extract
+          ditto -x -k /tmp/bins/stable-extract/lpm-darwin-arm64.zip /tmp/bins/stable-extract
           STABLE_BIN="$(find /tmp/bins/stable-extract -type f \( -name 'lpm-rs' -o -name 'lpm-darwin-arm64' -o -name 'lpm' \) | head -1)"
           chmod +x "$STABLE_BIN"
-          cp "$STABLE_BIN" /tmp/bins/lpm-stable
+          codesign --force --sign - "$STABLE_BIN" || true
+          echo "STABLE_BIN=$STABLE_BIN" >> "$GITHUB_ENV"
 
           curl -fsSL https://github.com/oven-sh/bun/releases/latest/download/bun-darwin-aarch64.zip -o /tmp/bins/bun.zip
           unzip -q /tmp/bins/bun.zip -d /tmp/bins/bun-extract
@@ -71,9 +73,10 @@ jobs:
           chmod +x "$BUN_BIN"
           cp "$BUN_BIN" /tmp/bins/bun
 
+          codesign --force --sign - /tmp/bins/lpm-darwin-arm64 || true
           /tmp/bins/lpm-darwin-arm64 --version
-          /tmp/bins/lpm-nightly --version
-          /tmp/bins/lpm-stable --version
+          "$NIGHTLY_BIN" --version
+          "$STABLE_BIN" --version
           /tmp/bins/bun --version
           diskutil info / | grep -E "File System|Volume Name" || true
 
@@ -85,8 +88,8 @@ jobs:
             --fixtures "t3-install,peer-heavy-storybook,create-t3-turbo" \
             --variant "lpm-wave-c (APFS direct-rename)|lpm|/tmp/bins/lpm-darwin-arm64" \
             --variant "lpm-wave-c (preclone opt-out)|lpm|/tmp/bins/lpm-darwin-arm64|LPM_DISABLE_MACOS_DIRECT_RENAME=1" \
-            --variant "lpm-nightly (pre-Wave A/B/C)|lpm|/tmp/bins/lpm-nightly" \
-            --variant "lpm-stable (v0.90.0)|lpm|/tmp/bins/lpm-stable" \
+            --variant "lpm-nightly (pre-Wave A/B/C)|lpm|$NIGHTLY_BIN" \
+            --variant "lpm-stable (v0.90.0)|lpm|$STABLE_BIN" \
             --variant "bun|bun|/tmp/bins/bun" \
             --json-out /tmp/macos-proof.json \
             --summary-out "$GITHUB_STEP_SUMMARY"
