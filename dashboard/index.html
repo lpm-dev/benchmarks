@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LPM benchmarks</title>
+    <meta
+      name="description"
+      content="Install time, peak memory and history for LPM, Bun, pnpm, npm, Yarn, Deno and other package managers, measured on the same Linux arm64 runner."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      // Before the first paint, so a light choice never flashes dark. Matches src/lib/theme.ts.
+      try {
+        const choice = localStorage.getItem('theme');
+        const light = choice === 'light' || (choice === 'system' && !matchMedia('(prefers-color-scheme: dark)').matches);
+        if (light) document.documentElement.classList.remove('dark');
+      } catch {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
