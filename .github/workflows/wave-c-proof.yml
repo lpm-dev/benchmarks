@@ -1,4 +1,4 @@
-name: Cross-Platform Wave B/C Benchmark Proof
+name: Cross-Platform Wave Proof
 
 on:
   workflow_dispatch:
@@ -7,6 +7,26 @@ on:
         description: 'Interleaved rounds per fixture'
         type: string
         default: '3'
+      exp_label:
+        description: 'Label for the experimental build'
+        type: string
+        default: 'lpm-wave-d1'
+      macos_exp_asset:
+        description: 'Experimental macOS binary asset in bench-exp'
+        type: string
+        default: 'lpm-wave-d1-darwin-arm64'
+      macos_prev_asset:
+        description: 'Optional previous-wave macOS asset in bench-exp for direct A/B (e.g. lpm-darwin-arm64)'
+        type: string
+        default: 'lpm-darwin-arm64'
+      windows_exp_asset:
+        description: 'Experimental Windows binary asset in bench-exp'
+        type: string
+        default: 'lpm-wave-d1-win32-arm64.exe'
+      windows_prev_asset:
+        description: 'Optional previous-wave Windows asset in bench-exp for direct A/B (e.g. lpm-win32-arm64.exe)'
+        type: string
+        default: 'lpm-win32-arm64.exe'
       baseline_tag:
         description: 'Pre-Wave-A/B/C baseline release tag in lpm-dev/rust-client'
         type: string
@@ -16,11 +36,11 @@ on:
         type: string
         default: 'v0.90.0'
       run_macos:
-        description: 'Run macOS ARM64 (APFS) Wave C proof'
+        description: 'Run macOS ARM64 (APFS) proof'
         type: boolean
         default: true
       run_windows:
-        description: 'Run Windows ARM64 (NTFS) Wave B proof'
+        description: 'Run Windows ARM64 (NTFS) proof'
         type: boolean
         default: true
 
@@ -29,7 +49,7 @@ permissions:
 
 jobs:
   macos-arm64-apfs:
-    name: macOS ARM64 (APFS) Wave C Proof
+    name: macOS ARM64 (APFS) Proof
     if: inputs.run_macos != false
     runs-on: macos-15
     timeout-minutes: 90
@@ -42,16 +62,28 @@ jobs:
         with:
           node-version: 'lts/*'
 
-      - name: Download binaries (Wave C PGO, pre-Wave nightly, stable, Bun)
+      - name: Download binaries (Exp, Prev Wave, pre-Wave nightly, stable, Bun)
         env:
           GH_TOKEN: ${{ github.token }}
+          EXP_ASSET: ${{ inputs.macos_exp_asset }}
+          PREV_ASSET: ${{ inputs.macos_prev_asset }}
           BASELINE_TAG: ${{ inputs.baseline_tag }}
           STABLE_TAG: ${{ inputs.stable_tag }}
         run: |
           set -euo pipefail
           mkdir -p /tmp/bins/nightly-extract /tmp/bins/stable-extract /tmp/bins/bun-extract
-          gh release download bench-exp --repo lpm-dev/benchmarks -p lpm-darwin-arm64 -D /tmp/bins --clobber
-          chmod +x /tmp/bins/lpm-darwin-arm64
+          gh release download bench-exp --repo lpm-dev/benchmarks -p "$EXP_ASSET" -D /tmp/bins --clobber
+          mv "/tmp/bins/$EXP_ASSET" /tmp/bins/lpm-exp
+          chmod +x /tmp/bins/lpm-exp
+          codesign --force --sign - /tmp/bins/lpm-exp || true
+
+          if [ -n "$PREV_ASSET" ] && [ "$PREV_ASSET" != "$EXP_ASSET" ]; then
+            gh release download bench-exp --repo lpm-dev/benchmarks -p "$PREV_ASSET" -D /tmp/bins --clobber
+            mv "/tmp/bins/$PREV_ASSET" /tmp/bins/lpm-prev
+            chmod +x /tmp/bins/lpm-prev
+            codesign --force --sign - /tmp/bins/lpm-prev || true
+            /tmp/bins/lpm-prev --version
+          fi
 
           gh release download "$BASELINE_TAG" --repo lpm-dev/rust-client -p lpm-darwin-arm64.zip -D /tmp/bins/nightly-extract --clobber
           ditto -x -k /tmp/bins/nightly-extract/lpm-darwin-arm64.zip /tmp/bins/nightly-extract
@@ -73,24 +105,32 @@ jobs:
           chmod +x "$BUN_BIN"
           cp "$BUN_BIN" /tmp/bins/bun
 
-          codesign --force --sign - /tmp/bins/lpm-darwin-arm64 || true
-          /tmp/bins/lpm-darwin-arm64 --version
+          /tmp/bins/lpm-exp --version
           "$NIGHTLY_BIN" --version
           "$STABLE_BIN" --version
           /tmp/bins/bun --version
           diskutil info / | grep -E "File System|Volume Name" || true
 
       - name: Run interleaved macOS APFS proof benchmarks
+        env:
+          EXP_LABEL: ${{ inputs.exp_label }}
         run: |
+          VARIANTS=(
+            --variant "$EXP_LABEL (APFS direct-rename)|lpm|/tmp/bins/lpm-exp"
+          )
+          if [ -x /tmp/bins/lpm-prev ]; then
+            VARIANTS+=(--variant "lpm-wave-c (prev)|lpm|/tmp/bins/lpm-prev")
+          fi
+          VARIANTS+=(
+            --variant "lpm-nightly (pre-Wave A/B/C)|lpm|$NIGHTLY_BIN"
+            --variant "lpm-stable (v0.90.0)|lpm|$STABLE_BIN"
+            --variant "bun|bun|/tmp/bins/bun"
+          )
           node scripts/run-cross-platform-proof.mjs \
             --label "macos-15 (APFS)" \
             --samples "${{ inputs.samples }}" \
             --fixtures "t3-install,peer-heavy-storybook,create-t3-turbo" \
-            --variant "lpm-wave-c (APFS direct-rename)|lpm|/tmp/bins/lpm-darwin-arm64" \
-            --variant "lpm-wave-c (preclone opt-out)|lpm|/tmp/bins/lpm-darwin-arm64|LPM_DISABLE_MACOS_DIRECT_RENAME=1" \
-            --variant "lpm-nightly (pre-Wave A/B/C)|lpm|$NIGHTLY_BIN" \
-            --variant "lpm-stable (v0.90.0)|lpm|$STABLE_BIN" \
-            --variant "bun|bun|/tmp/bins/bun" \
+            "${VARIANTS[@]}" \
             --json-out /tmp/macos-proof.json \
             --summary-out "$GITHUB_STEP_SUMMARY"
 
@@ -101,7 +141,7 @@ jobs:
           path: /tmp/macos-proof.json
 
   windows-arm64-ntfs:
-    name: Windows ARM64 (NTFS) Wave B Proof
+    name: Windows ARM64 (NTFS) Proof
     if: inputs.run_windows != false
     runs-on: windows-11-arm
     timeout-minutes: 90
@@ -114,38 +154,56 @@ jobs:
         with:
           node-version: 'lts/*'
 
-      - name: Download binaries (Wave B +sha2, pre-Wave nightly, stable)
+      - name: Download binaries (Exp, Prev Wave, pre-Wave nightly, stable)
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
+          EXP_ASSET: ${{ inputs.windows_exp_asset }}
+          PREV_ASSET: ${{ inputs.windows_prev_asset }}
           BASELINE_TAG: ${{ inputs.baseline_tag }}
           STABLE_TAG: ${{ inputs.stable_tag }}
         run: |
           $ErrorActionPreference = 'Stop'
           New-Item -ItemType Directory -Force -Path C:\lpm-bins | Out-Null
-          gh release download bench-exp --repo lpm-dev/benchmarks -p lpm-win32-arm64.exe -D C:\lpm-bins --clobber
+          gh release download bench-exp --repo lpm-dev/benchmarks -p $env:EXP_ASSET -D C:\lpm-bins --clobber
+          Move-Item -Force "C:\lpm-bins\$($env:EXP_ASSET)" C:\lpm-bins\lpm-exp.exe
+          if ($env:PREV_ASSET -and ($env:PREV_ASSET -ne $env:EXP_ASSET)) {
+            gh release download bench-exp --repo lpm-dev/benchmarks -p $env:PREV_ASSET -D C:\lpm-bins --clobber
+            Move-Item -Force "C:\lpm-bins\$($env:PREV_ASSET)" C:\lpm-bins\lpm-prev.exe
+            & C:\lpm-bins\lpm-prev.exe --version
+          }
           gh release download $env:BASELINE_TAG --repo lpm-dev/rust-client -p lpm-win32-arm64.exe -D C:\lpm-bins\nightly --clobber
           Move-Item -Force C:\lpm-bins\nightly\lpm-win32-arm64.exe C:\lpm-bins\lpm-nightly.exe
           gh release download $env:STABLE_TAG --repo lpm-dev/rust-client -p lpm-win32-arm64.exe -D C:\lpm-bins\stable --clobber
           Move-Item -Force C:\lpm-bins\stable\lpm-win32-arm64.exe C:\lpm-bins\lpm-stable.exe
 
-          & C:\lpm-bins\lpm-win32-arm64.exe --version
+          & C:\lpm-bins\lpm-exp.exe --version
           & C:\lpm-bins\lpm-nightly.exe --version
           & C:\lpm-bins\lpm-stable.exe --version
 
       - name: Run interleaved Windows ARM64 NTFS proof benchmarks
         shell: pwsh
+        env:
+          EXP_LABEL: ${{ inputs.exp_label }}
         run: |
           $ErrorActionPreference = 'Stop'
-          node scripts/run-cross-platform-proof.mjs `
-            --label "windows-11-arm (NTFS)" `
-            --samples "${{ inputs.samples }}" `
-            --fixtures "t3-install,peer-heavy-storybook" `
-            --variant "lpm-wave-b (+sha2 NTFS direct-rename)|lpm|C:\lpm-bins\lpm-win32-arm64.exe" `
-            --variant "lpm-nightly (pre-Wave A/B/C)|lpm|C:\lpm-bins\lpm-nightly.exe" `
-            --variant "lpm-stable (v0.90.0)|lpm|C:\lpm-bins\lpm-stable.exe" `
-            --json-out C:\lpm-bins\windows-proof.json `
-            --summary-out $env:GITHUB_STEP_SUMMARY
+          $argsList = @(
+            'scripts/run-cross-platform-proof.mjs',
+            '--label', 'windows-11-arm (NTFS)',
+            '--samples', '${{ inputs.samples }}',
+            '--fixtures', 't3-install,peer-heavy-storybook',
+            '--variant', "$($env:EXP_LABEL) (NTFS direct-rename)|lpm|C:\lpm-bins\lpm-exp.exe"
+          )
+          if (Test-Path C:\lpm-bins\lpm-prev.exe) {
+            $argsList += @('--variant', 'lpm-wave-b (prev)|lpm|C:\lpm-bins\lpm-prev.exe')
+          }
+          $argsList += @(
+            '--variant', 'lpm-nightly (pre-Wave A/B/C)|lpm|C:\lpm-bins\lpm-nightly.exe',
+            '--variant', 'lpm-stable (v0.90.0)|lpm|C:\lpm-bins\lpm-stable.exe',
+            '--json-out', 'C:\lpm-bins\windows-proof.json',
+            '--summary-out', $env:GITHUB_STEP_SUMMARY
+          )
+          & node @argsList
 
       - name: Upload Windows proof JSON
         uses: actions/upload-artifact@v7
