@@ -100,7 +100,7 @@ function Bars({ rows, metric, onExplain }: ViewProps) {
               {[...ranked, ...missingOf(cells)].map((cell) => (
                 <li
                   key={cell.manager.id}
-                  className="grid h-6 grid-cols-[18px_88px_minmax(0,1fr)_78px] items-center gap-2.5 text-[13.5px] sm:grid-cols-[18px_104px_minmax(0,1fr)_78px]"
+                  className="grid h-6 grid-cols-[18px_102px_minmax(0,1fr)_78px] items-center gap-2.5 text-[13.5px] sm:grid-cols-[18px_108px_minmax(0,1fr)_78px]"
                 >
                   <ManagerIcon manager={cell.manager} className="size-4.5" />
                   <span className={`truncate ${cell.manager.id.startsWith('lpm') ? 'font-medium text-ink' : 'text-ink-soft'}`}>
@@ -158,10 +158,10 @@ function Heatmap({ rows: columns, metric, managers }: ViewProps & { managers: Ma
   return (
     // Focusable, so the keyboard can scroll it on narrow screens.
     <div role="region" aria-label="Results table" tabIndex={0} className="mt-6.5 mb-7.5 overflow-x-auto">
-      <table className="w-full min-w-195 table-fixed border-separate border-spacing-0 text-[12.5px]">
+      <table className="w-full min-w-212 table-fixed border-separate border-spacing-0 text-[12.5px]">
         <thead className="text-subtle">
           <tr>
-            <th scope="col" className="sticky left-0 w-[15%] bg-page pr-2 pb-2.5 text-left font-medium">
+            <th scope="col" className="sticky left-0 w-35 bg-page pr-2 pb-2.5 text-left font-medium">
               Manager
             </th>
             {columns.map(({ scenario }) => (
@@ -182,10 +182,10 @@ function Heatmap({ rows: columns, metric, managers }: ViewProps & { managers: Ma
               </th>
               {cells.map((cell, index) => {
                 const key = columns[index]!.scenario.id;
-                const base = 'border-r-2 border-b-2 border-page px-2.5 py-1.25 text-right';
+                const base = 'border-r-2 border-b-2 border-page py-1.25 text-right';
                 if (!cell || 'missing' in cell) {
                   return (
-                    <td key={key} className={`${base} bg-track text-xs text-muted`}>
+                    <td key={key} className={`${base} bg-track px-1.5 text-xs text-muted`}>
                       {cell ? MISSING_LABELS[cell.missing] : '—'}
                     </td>
                   );
@@ -197,7 +197,7 @@ function Heatmap({ rows: columns, metric, managers }: ViewProps & { managers: Ma
                 return (
                   <td
                     key={key}
-                    className={`${base} tabular-nums`}
+                    className={`${base} px-2.5 tabular-nums`}
                     style={{ background: heatColor(heat) }}
                   >
                     <div className={best ? 'font-semibold' : ''}>{format(cell.value)}</div>
@@ -231,7 +231,7 @@ function DotPlot({ rows, metric, lead, log, onExplain }: ViewProps & { log: bool
   return (
     <div className="pt-6.5 pb-7.5">
       <div className="relative pb-8.5">
-        <div ref={axis} aria-hidden="true" className="absolute top-0 right-20 bottom-8.5 left-2 sm:right-30 sm:left-50">
+        <div ref={axis} aria-hidden="true" className="absolute top-0 right-30 bottom-8.5 left-2 sm:right-30 sm:left-50">
           {ticks.map((tick) => (
             <div key={tick} className="absolute inset-y-0 border-l border-dashed border-line" style={{ left: left(tick) }}>
               <span className="absolute top-full -translate-x-1/2 pt-2.25 text-[11.5px] whitespace-nowrap text-subtle tabular-nums">
@@ -301,9 +301,11 @@ function Dots(props: {
     <div
       role="img"
       aria-label={ranked.map(({ manager, value }) => `${manager.name} ${format(value)}`).join(', ')}
-      className="relative mr-20 ml-2 h-14.5 sm:mx-0 sm:h-full"
+      className="relative mr-30 ml-2 h-14.5 sm:mx-0 sm:h-full"
       onPointerMove={pick}
       onPointerDown={pick}
+      // A touch that turns into scrolling the page.
+      onPointerCancel={() => setActive(null)}
       onPointerLeave={(event) => {
         if (event.pointerType === 'mouse') setActive(null);
       }}
@@ -328,7 +330,7 @@ function Dots(props: {
         {labelled.manager.name} {format(labelled.value)}
       </div>
       {worst !== labelled && (
-        <div className="absolute top-1/2 translate-x-3 -translate-y-1/2 text-[11.5px] whitespace-nowrap text-subtle" style={{ left: left(worst.value) }}>
+        <div className="absolute top-1/2 w-max max-w-27 translate-x-3 -translate-y-1/2 text-[11.5px] leading-tight text-subtle" style={{ left: left(worst.value) }}>
           {worst.manager.name} {format(worst.value)}
         </div>
       )}

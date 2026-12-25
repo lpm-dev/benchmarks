@@ -10,6 +10,7 @@ import { ThemeSwitcher } from './components/ThemeSwitcher.tsx';
 import { DEFAULT_SELECTION } from './lib/catalog.ts';
 import { type Dashboard, fetchDashboard, SCENARIO_IDS } from './lib/data.ts';
 import type { ExplainerId } from './lib/explainers.ts';
+import { useTheme } from './lib/theme.ts';
 
 const TIMESERIES_URL = 'https://github.com/lpm-dev/benchmarks/blob/results/history/timeseries.jsonl';
 const REPORT_URL = 'https://github.com/lpm-dev/benchmarks/blob/results/LATEST.md';
@@ -36,6 +37,7 @@ const useWideScreen = () =>
 
 export function App() {
   const wide = useWideScreen();
+  const [theme, setTheme] = useTheme();
   const [data, setData] = useState<Dashboard | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -68,14 +70,14 @@ export function App() {
 
   return (
     <div className="flex flex-col lg:h-dvh">
-      <header className="flex flex-wrap items-center gap-x-3 border-b lg:gap-x-7 border-line px-4 sm:px-6">
+      <header className="flex flex-wrap items-center gap-x-2 border-b border-line lg:gap-x-7 px-4 sm:px-6">
         <a href="/" className="flex items-center gap-2.5 py-4">
           <img src={lpmIcon} alt="" className="size-6" />
-          <span className="font-display text-[19px] font-semibold tracking-[-0.01em]">
-            lpm <span className="font-medium text-subtle">benchmarks</span>
+          <span className="font-display text-[17px] font-semibold min-[360px]:text-[19px] tracking-[-0.01em]">
+            LPM <span className="font-medium text-subtle">Benchmarks</span>
           </span>
         </a>
-        {!wide && <ThemeSwitcher className="ml-auto" />}
+        {!wide && <ThemeSwitcher choice={theme} onChange={setTheme} className="ml-auto" />}
         <nav aria-label="Charts" className="flex w-full items-center gap-4 overflow-x-auto sm:gap-5 lg:w-auto lg:flex-1 lg:gap-6.5">
           {TABS.map(({ id, label }, index) => (
             <span key={id} className="contents">
@@ -93,7 +95,7 @@ export function App() {
             </span>
           ))}
         </nav>
-        {wide && <ThemeSwitcher />}
+        {wide && <ThemeSwitcher choice={theme} onChange={setTheme} />}
       </header>
       {error ? (
         problem(error)
@@ -113,7 +115,7 @@ export function App() {
 function Status({ children }: { children: ReactNode }) {
   return (
     <main className="flex-1">
-      <h1 className="sr-only">LPM benchmarks</h1>
+      <h1 className="sr-only">LPM Benchmarks</h1>
       <div role="status" className="grid place-content-center justify-items-center gap-3 px-6 py-30 text-center text-subtle">
         {children}
       </div>

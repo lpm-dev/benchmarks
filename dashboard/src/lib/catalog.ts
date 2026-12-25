@@ -28,7 +28,7 @@ export type Manager = {
 };
 
 export const MANAGERS: Manager[] = [
-  { id: 'lpm-stable', name: 'LPM', color: 'var(--manager-lpm-stable)', icon: lpm },
+  { id: 'lpm-stable', name: 'LPM CLI', color: 'var(--manager-lpm-stable)', icon: lpm },
   { id: 'bun', name: 'Bun', color: 'var(--manager-bun)', icon: bun },
   { id: 'pnpm', name: 'pnpm', color: 'var(--manager-pnpm)', icon: pnpm, iconOnLight: pnpmLight },
   { id: 'npm', name: 'npm', color: 'var(--manager-npm)', icon: npm, iconOnLight: npmLight },
@@ -38,7 +38,7 @@ export const MANAGERS: Manager[] = [
   { id: 'vlt', name: 'vlt', color: 'var(--manager-vlt)', icon: vlt, iconOnLight: 'black' },
   { id: 'upm', name: 'UPM', color: 'var(--manager-upm)', icon: upm, iconOnLight: 'black' },
   { id: 'aube', name: 'Aube', color: 'var(--manager-aube)', icon: aube, iconOnLight: 'black' },
-  { id: 'lpm', name: 'LPM nightly', color: 'var(--manager-lpm)', icon: lpmNightly, preview: true },
+  { id: 'lpm', name: 'LPM CLI nightly', color: 'var(--manager-lpm)', icon: lpmNightly, preview: true },
   { id: 'pnpm13', name: 'pnpm 13', note: 'global', color: 'var(--manager-pnpm13)', icon: pnpm, iconOnLight: pnpmLight, preview: true },
 ];
 

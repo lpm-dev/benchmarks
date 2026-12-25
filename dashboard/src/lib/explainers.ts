@@ -44,7 +44,7 @@ export const EXPLAINERS: Record<ExplainerId, Explainer> = {
     facts: state(false, 'warm, 2 hours old', true, false),
     example: 'You installed in the morning, then set up another checkout of the same project after lunch.',
     command: '# cache written 2 h ago · no lockfile\n# no node_modules\nlpm install',
-    tells: 'How much revalidation a manager does on slightly old metadata. The harness can age the cache only for LPM, Bun, pnpm and npm.',
+    tells: 'How much revalidation a manager does on slightly old metadata. The harness can age the cache only for LPM CLI, Bun, pnpm and npm.',
   },
   'expired-metadata-warm': {
     kicker: 'Install state · expired-metadata-warm',
@@ -53,7 +53,7 @@ export const EXPLAINERS: Record<ExplainerId, Explainer> = {
     facts: state(false, 'packages warm, metadata expired', true, false),
     example: 'You come back to a project after a long weekend: nothing needs downloading, but the manager no longer trusts what it knows about the registry.',
     command: '# warm package store · expired metadata\n# no lockfile\nlpm install',
-    tells: 'The cost of metadata requests on their own, separate from downloading packages. The harness can expire metadata only for LPM, Bun, pnpm and npm.',
+    tells: 'The cost of metadata requests on their own, separate from downloading packages. The harness can expire metadata only for LPM CLI, Bun, pnpm and npm.',
   },
   'ci-cold-cache': {
     kicker: 'Install state · ci-cold-cache',
@@ -76,7 +76,7 @@ export const EXPLAINERS: Record<ExplainerId, Explainer> = {
   'installed-cache-gone': {
     kicker: 'Install state · installed-cache-gone',
     title: 'Cache gone',
-    lead: 'The project is already installed and has a lockfile, but the dependency cache has been removed. Two managers keep the package files that node_modules links to: LPM its package store, and pnpm 13 its global virtual store.',
+    lead: 'The project is already installed and has a lockfile, but the dependency cache has been removed. Two managers keep the package files that node_modules links to: LPM CLI its package store, and pnpm 13 its global virtual store.',
     facts: state(true, 'removed', false, true),
     example: 'You cleared the package cache to free disk space, then ran install in a project that was already set up.',
     command: '# lockfile · node_modules present\n# cache removed\nlpm install',
@@ -100,7 +100,7 @@ export const EXPLAINERS: Record<ExplainerId, Explainer> = {
       { label: 'Unit', value: 'entries' },
       { label: 'Lower means', value: 'less in each project' },
     ],
-    example: 'Most managers place every package file in the project, about 20,000 entries for the T3 app. LPM, and pnpm 13 with its global virtual store, link packages from a shared store, so the project holds far fewer.',
+    example: 'Most managers place every package file in the project, about 20,000 entries for the T3 app. LPM CLI, and pnpm 13 with its global virtual store, link packages from a shared store, so the project holds far fewer.',
     tells: 'How much an install creates inside the project itself, and so how much each extra checkout adds. Files in a shared store aren’t counted.',
   },
   download: {

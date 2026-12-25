@@ -111,7 +111,7 @@ export function HistoryView(props: { data: Dashboard; filters: Filters; onExplai
 
   const entries = historyLines(managers, runs, 'Entries', formatCount, (run, manager) => {
     const result = resultOf(run, fixture, policy, 'first-install', manager.id);
-    return isMeasured(result) ? { value: result.entries } : undefined;
+    return isMeasured(result) && Number.isFinite(result.entries) ? { value: result.entries } : undefined;
   });
   const downloads = historyLines(managers, allRuns, 'Download size', formatMegabytes, (run, manager) => {
     const value = run.downloadBytes[manager.id];

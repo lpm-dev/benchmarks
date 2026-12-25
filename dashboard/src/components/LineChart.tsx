@@ -55,7 +55,7 @@ export function LineChart(props: {
 
   const lines = props.lines.filter((line) => line.points.length > 0);
   const narrow = width < NARROW;
-  const plotWidth = Math.max(width - (narrow ? 46 : Math.max(width * 0.16, 140)), 0);
+  const plotWidth = Math.max(width - (narrow ? 46 : Math.max(width * 0.16, 158)), 0);
   const scale = scaleOf(
     lines.flatMap((line) => line.points.map((point) => point.value)),
     log,
@@ -94,6 +94,8 @@ export function LineChart(props: {
 
   /** Left and right move along a line, up and down between the lines, starting from the lead's last point. */
   const step = (event: KeyboardEvent) => {
+    // Such as Alt+Left, the browser's Back.
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === 'Escape') return setHover(null);
     const along = { ArrowLeft: -1, ArrowRight: 1 }[event.key] ?? 0;
     const across = { ArrowUp: -1, ArrowDown: 1 }[event.key] ?? 0;

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { type ThemeChoice, useTheme } from '../lib/theme.ts';
+import type { ThemeChoice } from '../lib/theme.ts';
 
 const OPTIONS: { id: ThemeChoice; label: string; icon: ReactNode }[] = [
   { id: 'system', label: 'System theme', icon: <path d="M4 5h16v11H4zM9 20h6M12 16v4" /> },
@@ -17,8 +17,12 @@ const OPTIONS: { id: ThemeChoice; label: string; icon: ReactNode }[] = [
 ];
 
 /** Three icon radios, like lpm.dev's: system, light or dark. */
-export function ThemeSwitcher({ className = '' }: { className?: string }) {
-  const [choice, setChoice] = useTheme();
+export function ThemeSwitcher(props: {
+  choice: ThemeChoice;
+  onChange: (choice: ThemeChoice) => void;
+  className?: string;
+}) {
+  const { choice, onChange, className = '' } = props;
   return (
     <div role="radiogroup" aria-label="Theme" className={`flex items-center gap-0.5 rounded-full border border-line p-0.5 ${className}`}>
       {OPTIONS.map(({ id, label, icon }) => (
@@ -29,10 +33,10 @@ export function ThemeSwitcher({ className = '' }: { className?: string }) {
             value={id}
             aria-label={label}
             checked={choice === id}
-            onChange={() => setChoice(id)}
+            onChange={() => onChange(id)}
             className="peer sr-only"
           />
-          <span className="grid size-7.5 place-items-center rounded-full text-subtle outline-offset-1 outline-focus peer-checked:bg-raised peer-checked:text-ink peer-focus-visible:outline-2 hover:text-ink max-sm:size-8 max-[359px]:size-7">
+          <span className="grid size-7 place-items-center rounded-full text-subtle outline-offset-1 outline-focus peer-checked:bg-raised peer-checked:text-ink peer-focus-visible:outline-2 hover:text-ink min-[360px]:size-8 lg:size-7.5">
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               {icon}
             </svg>
