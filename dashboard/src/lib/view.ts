@@ -25,5 +25,12 @@ export const leadOf = (managers: Manager[]): ManagerId | undefined =>
 export const withoutResults = (sub: string, missing: Manager[]) =>
   missing.length ? `${sub} · no results for ${missing.map(({ name }) => name).join(', ')}` : sub;
 
+/** What a result's minimum and maximum cover, which is less than the run took when samples failed. */
+export const rangeLabel = (successful: number, taken: number) =>
+  `Range of ${successful < taken ? `${successful}/${taken}` : taken} samples`;
+
+/** A manager's color, moved towards the text color so small labels stay readable. */
+export const labelColor = (manager: Manager) => `color-mix(in srgb, ${manager.color} 75%, var(--color-ink))`;
+
 export const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 export const percent = (fraction: number) => `${(fraction * 100).toFixed(2)}%`;

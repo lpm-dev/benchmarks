@@ -3,10 +3,10 @@ import { POLICIES } from '../lib/catalog.ts';
 import { type Dashboard, isMeasured, POLICY_IDS, resultOf, runsWith } from '../lib/data.ts';
 import type { ExplainerId } from '../lib/explainers.ts';
 import { formatChange, formatDay, formatVersion } from '../lib/format.ts';
-import { fixtureLabel, leadOf, METRICS, shownManagers, shownScenarios, withoutResults } from '../lib/view.ts';
+import { fixtureLabel, leadOf, METRICS, rangeLabel, shownManagers, shownScenarios, withoutResults } from '../lib/view.ts';
 import { type HoverRow, type Line, LineChart, type Point } from './LineChart.tsx';
 import type { Filters } from './Sidebar.tsx';
-import { Choice, type ScaleChoice, SCALES, ViewHeading } from './ViewHeading.tsx';
+import { Choice, Empty, NO_MANAGERS, type ScaleChoice, SCALES, ViewHeading } from './ViewHeading.tsx';
 
 const at = (index: number) => (index + 0.5) / POLICIES.length;
 
@@ -30,7 +30,7 @@ export function ReleaseAgeView(props: { data: Dashboard; filters: Filters; onExp
       const [value, min, max] = result.wallMs;
       const rows: HoverRow[] = [
         { label: 'Median wall time', value: format(value) },
-        { label: `Range of ${data.samples} samples`, value: `${format(min)} – ${format(max)}` },
+        { label: rangeLabel(result.samples, run!.samples), value: `${format(min)} – ${format(max)}` },
       ];
       if (index === 0) base = value;
       else if (base) {
@@ -44,7 +44,7 @@ export function ReleaseAgeView(props: { data: Dashboard; filters: Filters; onExp
         value,
         dot: true,
         xLabel: policy.label,
-        sub: index === 0 ? 'Product defaults, no minimum release age' : `Minimum release age: ${policy.label}`,
+        sub: index === 0 ? 'Product defaults, no override' : `Minimum release age: ${policy.label}`,
         rows,
       });
     });
@@ -56,24 +56,28 @@ export function ReleaseAgeView(props: { data: Dashboard; filters: Filters; onExp
     <>
       <ViewHeading
         title="Release age"
-        sub={`${run ? `Run of ${formatDay(run.date)}, the latest with every release age` : 'No run has measured every release age yet'} · ${fixtureLabel(fixture)} · set through each manager’s own flag · vlt has none · hover a point for details`}
+        sub={`${run ? `Run of ${formatDay(run.date)}, the latest with every release age` : 'No run has measured every release age yet'} · ${fixtureLabel(fixture)} · first selected install state · the same minimum release age, set through each manager’s own option, which vlt lacks · hover or tap a point for details`}
       >
         <Choice label="Scale" value={scale} options={SCALES} onChange={setScale} />
       </ViewHeading>
-      <div className="pt-6.5 pb-7.5">
-        <LineChart
-          title={scenario.title}
-          sub={withoutResults(`${scenario.sub} · median wall time`, missing)}
-          explainer={scenario.id}
-          onExplain={onExplain}
-          lines={lines}
-          xTicks={POLICIES.map((policy, index) => ({ at: at(index), label: policy.label }))}
-          height={500}
-          log={scale === 'log'}
-          formatTick={formatTick}
-          formatValue={format}
-        />
-      </div>
+      {managers.length === 0 ? (
+        <Empty>{NO_MANAGERS}</Empty>
+      ) : (
+        <div className="pt-6.5 pb-7.5">
+          <LineChart
+            title={scenario.title}
+            sub={withoutResults(`${scenario.sub} · median wall time`, missing)}
+            explainer={scenario.id}
+            onExplain={onExplain}
+            lines={lines}
+            xTicks={POLICIES.map((policy, index) => ({ at: at(index), label: policy.label }))}
+            height={500}
+            log={scale === 'log'}
+            formatTick={formatTick}
+            formatValue={format}
+          />
+        </div>
+      )}
     </>
   );
 }

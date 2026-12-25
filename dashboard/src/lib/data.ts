@@ -18,10 +18,16 @@ export type Metric = 'wallMs' | 'rssMiB';
 
 /** Median, minimum and maximum of a run's samples. */
 export type Stats = [median: number, min: number, max: number];
-export type Measured = { wallMs: Stats; rssMiB: Stats; entries: number };
+export type Measured = {
+  wallMs: Stats;
+  rssMiB: Stats;
+  entries: number;
+  /** Successful samples, which the numbers come from. */
+  samples: number;
+};
 /**
- * Why a manager has no numbers: the harness can't set the state up for it,
- * its installs failed, or it has no minimum-release-age flag.
+ * Why a manager has no numbers: the harness can't set the state up for it, the
+ * install or preparing its state failed, or it has no minimum-release-age flag.
  */
 export type Missing = 'unsupported' | 'failed' | 'no-flag';
 export type Result = Measured | Missing;
@@ -29,6 +35,8 @@ export type Result = Measured | Missing;
 export type Run = {
   id: string;
   date: string;
+  /** Samples taken of each result. */
+  samples: number;
   versions: Partial<Record<ManagerId, string>>;
   downloadBytes: Partial<Record<ManagerId, number>>;
   /** A run holds only the fixtures and policies it measured. */
@@ -38,15 +46,24 @@ export type Run = {
       Partial<Record<PolicyId, Partial<Record<ScenarioId, Partial<Record<ManagerId, Result>>>>>>
     >
   >;
-  /** LPM nightly results the report flagged against the previous run. */
-  regressions: { fixture: FixtureId; policy: PolicyId; scenario: ScenarioId; metric: Metric; pct: number }[];
+  /**
+   * LPM nightly results the report flagged. It checks each against the previous
+   * run and against the median of up to five earlier runs, in that order.
+   */
+  regressions: {
+    fixture: FixtureId;
+    policy: PolicyId;
+    scenario: ScenarioId;
+    metric: Metric;
+    baseline: 'previous' | 'rolling';
+    pct: number;
+  }[];
 };
 
 export type Dashboard = {
   schemaVersion: 1;
   sample: boolean;
   runner: string;
-  samples: number;
   /** Oldest first. */
   runs: Run[];
 };
@@ -56,10 +73,11 @@ export async function fetchDashboard(signal: AbortSignal): Promise<Dashboard> {
   if (!response.ok) throw new Error(`The results request returned ${response.status}.`);
   const data = (await response.json()) as Dashboard;
   if (data.schemaVersion !== 1) throw new Error(`Unknown results format ${data.schemaVersion}.`);
+  if (!Array.isArray(data.runs)) throw new Error('The results file has no runs.');
   return data;
 }
 
-export const isMeasured = (result: Result | undefined): result is Measured => typeof result === 'object';
+export const isMeasured = (result: Result | undefined): result is Measured => typeof result === 'object' && result !== null;
 
 export const resultOf = (
   run: Run,

@@ -52,7 +52,7 @@
   /* Every line also ends in its manager's icon and name: twelve colors can't all be told apart. */
   --manager-lpm-stable: #2376e3;
   --manager-bun: #946a5c;
-  --manager-pnpm: #bf8300;
+  --manager-pnpm: #b57b00;
   --manager-npm: #d93636;
   --manager-yarn: #6a5fe0;
   --manager-deno: #12894e;
@@ -127,7 +127,7 @@
   button:not(:disabled) {
     cursor: pointer;
   }
-  :is(a, button):focus-visible {
+  :focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }

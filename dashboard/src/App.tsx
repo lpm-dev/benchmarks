@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useState, useSyncExternalStore } from 'react';
 import lpmIcon from './assets/managers/lpm.svg';
+import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import { ExplainDialog } from './components/ExplainDialog.tsx';
 import { HistoryView } from './components/HistoryView.tsx';
 import { LatestView, type Layout } from './components/LatestView.tsx';
@@ -22,7 +23,19 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'age', label: 'Release age' },
 ];
 
+const wideScreen = matchMedia('(min-width: 64rem)');
+/** Matches Tailwind's `lg`. The layout moves parts around there, and so does the order the Tab key visits them. */
+const useWideScreen = () =>
+  useSyncExternalStore(
+    (onChange) => {
+      wideScreen.addEventListener('change', onChange);
+      return () => wideScreen.removeEventListener('change', onChange);
+    },
+    () => wideScreen.matches,
+  );
+
 export function App() {
+  const wide = useWideScreen();
   const [data, setData] = useState<Dashboard | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -36,24 +49,42 @@ export function App() {
     return () => request.abort();
   }, [attempt]);
 
+  const problem = (reason: string) => (
+    <Status>
+      <p>The benchmark results didn’t load. {reason}</p>
+      <button
+        type="button"
+        className="rounded-md border border-line-active bg-raised px-3 py-1.5 text-ink"
+        onClick={() => {
+          setError(null);
+          setData(null);
+          setAttempt(attempt + 1);
+        }}
+      >
+        Try again
+      </button>
+    </Status>
+  );
+
   return (
     <div className="flex flex-col lg:h-dvh">
-      <header className="flex flex-wrap items-center gap-x-7 border-b border-line px-4 sm:px-6">
+      <header className="flex flex-wrap items-center gap-x-3 border-b lg:gap-x-7 border-line px-4 sm:px-6">
         <a href="/" className="flex items-center gap-2.5 py-4">
           <img src={lpmIcon} alt="" className="size-6" />
           <span className="font-display text-[19px] font-semibold tracking-[-0.01em]">
             lpm <span className="font-medium text-subtle">benchmarks</span>
           </span>
         </a>
-        <nav aria-label="Charts" className="order-last flex w-full items-center gap-5 overflow-x-auto sm:order-none sm:w-auto sm:flex-1 sm:gap-6.5">
+        {!wide && <ThemeSwitcher className="ml-auto" />}
+        <nav aria-label="Charts" className="flex w-full items-center gap-4 overflow-x-auto sm:gap-5 lg:w-auto lg:flex-1 lg:gap-6.5">
           {TABS.map(({ id, label }, index) => (
             <span key={id} className="contents">
-              {index === 1 && <span aria-hidden="true" className="h-4.5 w-px shrink-0 bg-line-strong max-sm:hidden" />}
+              {index === 1 && <span aria-hidden="true" className="h-4.5 w-px shrink-0 bg-line-strong max-lg:hidden" />}
               <button
                 type="button"
                 aria-current={tab === id ? 'page' : undefined}
                 onClick={() => setTab(id)}
-                className={`border-b-2 pt-2 pb-2.5 font-medium whitespace-nowrap -outline-offset-2! sm:pt-4.75 sm:pb-4.25 ${
+                className={`border-b-2 pt-2 pb-2.5 font-medium whitespace-nowrap -outline-offset-2! lg:pt-4.75 lg:pb-4.25 ${
                   tab === id ? 'border-accent text-ink' : 'border-transparent text-muted hover:text-ink'
                 }`}
               >
@@ -62,36 +93,35 @@ export function App() {
             </span>
           ))}
         </nav>
-        <ThemeSwitcher className="ml-auto" />
+        {wide && <ThemeSwitcher />}
       </header>
-      {data ? (
-        <Results data={data} tab={tab} />
+      {error ? (
+        problem(error)
+      ) : data ? (
+        <ErrorBoundary key={attempt} fallback={problem('The file isn’t in the format this page reads.')}>
+          <Results data={data} tab={tab} wide={wide} />
+        </ErrorBoundary>
       ) : (
-        <div role="status" className="grid flex-1 place-content-center justify-items-center gap-3 px-6 py-30 text-center text-subtle">
-          {error ? (
-            <>
-              <p>The benchmark results didn’t load. {error}</p>
-              <button
-                type="button"
-                className="rounded-md border border-line-active bg-raised px-3 py-1.5 text-ink"
-                onClick={() => {
-                  setError(null);
-                  setAttempt(attempt + 1);
-                }}
-              >
-                Try again
-              </button>
-            </>
-          ) : (
-            <p>Loading results…</p>
-          )}
-        </div>
+        <Status>
+          <p>Loading results…</p>
+        </Status>
       )}
     </div>
   );
 }
 
-function Results({ data, tab }: { data: Dashboard; tab: Tab }) {
+function Status({ children }: { children: ReactNode }) {
+  return (
+    <main className="flex-1">
+      <h1 className="sr-only">LPM benchmarks</h1>
+      <div role="status" className="grid place-content-center justify-items-center gap-3 px-6 py-30 text-center text-subtle">
+        {children}
+      </div>
+    </main>
+  );
+}
+
+function Results({ data, tab, wide }: { data: Dashboard; tab: Tab; wide: boolean }) {
   const [filters, setFilters] = useState<Filters>({
     managers: DEFAULT_SELECTION,
     scenarios: new Set(SCENARIO_IDS),
@@ -102,8 +132,28 @@ function Results({ data, tab }: { data: Dashboard; tab: Tab }) {
   const [explained, setExplained] = useState<ExplainerId | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const latest = data.runs.at(-1);
-  if (!latest) return <p className="grid flex-1 place-content-center py-30 text-subtle">No runs have been published yet.</p>;
+  if (!latest) {
+    return (
+      <Status>
+        <p>No runs have been published yet.</p>
+      </Status>
+    );
+  }
   const view = { data, filters, onExplain: setExplained };
+  const sidebar = (
+    <aside
+      id="filters"
+      aria-label="Filters"
+      className={`flex-col gap-4 border-line px-4 py-5 max-lg:border-b sm:px-6 lg:flex lg:min-h-0 lg:overflow-y-auto lg:border-l lg:pr-3.5 lg:[scrollbar-gutter:stable] ${filtersOpen ? 'flex' : 'hidden'}`}
+    >
+      <Sidebar
+        filters={filters}
+        latest={latest}
+        onChange={(change) => setFilters((current) => ({ ...current, ...change }))}
+        onReset={() => setFilters((current) => ({ ...current, managers: DEFAULT_SELECTION }))}
+      />
+    </aside>
+  );
 
   return (
     <div className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_304px]">
@@ -112,26 +162,14 @@ function Results({ data, tab }: { data: Dashboard; tab: Tab }) {
         aria-expanded={filtersOpen}
         aria-controls="filters"
         onClick={() => setFiltersOpen(!filtersOpen)}
-        className="flex items-center justify-between border-b border-line px-4 py-3 font-medium sm:px-6 lg:hidden"
+        className="flex items-center justify-between border-b border-line px-4 py-3 font-medium -outline-offset-2! sm:px-6 lg:hidden"
       >
         Filters and managers
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={filtersOpen ? 'rotate-180' : ''}>
           <path d="M6 9l6 6 6-6" />
         </svg>
       </button>
-      <aside
-        id="filters"
-        aria-label="Filters"
-        className={`flex-col gap-4 border-line px-4 py-5 max-lg:border-b sm:px-6 lg:order-last lg:flex lg:min-h-0 lg:overflow-y-auto lg:border-l lg:pr-3.5 lg:[scrollbar-gutter:stable] ${filtersOpen ? 'flex' : 'hidden'}`}
-      >
-        <Sidebar
-          filters={filters}
-          latest={latest}
-          onChange={(change) => setFilters((current) => ({ ...current, ...change }))}
-          onReset={() => setFilters((current) => ({ ...current, managers: DEFAULT_SELECTION }))}
-        />
-      </aside>
-
+      {!wide && sidebar}
       <main className="flex min-w-0 flex-col px-4 sm:px-7 lg:min-h-0 lg:overflow-y-auto lg:pr-4.5 lg:[scrollbar-gutter:stable]">
         <div className="flex-1">
           {tab === 'history' && <HistoryView {...view} />}
@@ -147,7 +185,7 @@ function Results({ data, tab }: { data: Dashboard; tab: Tab }) {
                 Placeholder numbers until the first published run ·{' '}
               </>
             )}
-            median of {data.samples} samples · {data.runner}
+            median of {latest.samples} samples · {data.runner}
           </span>
           <span className="flex gap-4.5 text-muted">
             <a href={REPORT_URL} className="underline hover:text-ink">
@@ -162,6 +200,7 @@ function Results({ data, tab }: { data: Dashboard; tab: Tab }) {
           </span>
         </footer>
       </main>
+      {wide && sidebar}
       {explained && <ExplainDialog id={explained} onClose={() => setExplained(null)} />}
     </div>
   );

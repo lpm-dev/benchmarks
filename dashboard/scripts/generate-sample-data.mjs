@@ -66,8 +66,12 @@ const managers = Object.keys(versionInfo);
 const versions = Object.fromEntries(managers.map((id) => [id, versionInfo[id].version]));
 
 const runs = Array.from({ length: RUNS }, (_, index) => {
-  const date = new Date(LAST_DAY - (RUNS - 1 - index) * 86_400_000).toISOString();
-  return { id: `sample-${date.slice(0, 10)}`, date, versions, downloadBytes: {}, results: {}, regressions: [] };
+  const day = LAST_DAY - (RUNS - 1 - index) * 86_400_000;
+  const date = new Date(day).toISOString();
+  // Each run measured the day before's nightly.
+  const nightly = new Date(day - 86_400_000).toISOString().slice(0, 10).replaceAll('-', '');
+  const lpm = versions.lpm.replace(/(?<=nightly\.)\d{8}/, nightly);
+  return { id: `sample-${date.slice(0, 10)}`, date, samples: 5, versions: { ...versions, lpm }, downloadBytes: {}, results: {}, regressions: [] };
 });
 
 for (const manager of managers) {
@@ -99,6 +103,7 @@ for (const fixture of FIXTURES) {
               wallMs: scaled(stats(base.wall_ms), wallFactors[index], 0),
               rssMiB: scaled(stats(base.max_rss_bytes, MIB), rssFactors[index], 1),
               entries: base.node_modules_entries.median,
+              samples: base.successful_samples,
             };
           } else cell[manager] = base.unsupported_samples > 0 ? 'unsupported' : 'failed';
         });
@@ -111,7 +116,7 @@ for (const fixture of FIXTURES) {
         if (!previous || !current) continue;
         const pct = (current / previous - 1) * 100;
         if (pct > REGRESSION_PCT && current - previous >= REGRESSION_MIN_MS) {
-          runs[index].regressions.push({ fixture, policy, scenario, metric: 'wallMs', pct: Number(pct.toFixed(1)) });
+          runs[index].regressions.push({ fixture, policy, scenario, metric: 'wallMs', baseline: 'previous', pct: Number(pct.toFixed(1)) });
         }
       }
     }
@@ -119,6 +124,6 @@ for (const fixture of FIXTURES) {
 }
 
 const output = new URL('../public/data/dashboard.json', import.meta.url);
-const dashboard = { schemaVersion: 1, sample: true, runner: 'ubuntu-24.04-arm, ext4', samples: 5, runs };
+const dashboard = { schemaVersion: 1, sample: true, runner: 'ubuntu-24.04-arm, ext4', runs };
 writeFileSync(output, `${JSON.stringify(dashboard)}\n`);
 console.log(`Wrote ${runs.length} sample runs, ${runs.reduce((n, r) => n + r.regressions.length, 0)} regressions.`);

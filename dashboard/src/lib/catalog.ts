@@ -4,6 +4,7 @@ import bun from '../assets/managers/bun.svg';
 import deno from '../assets/managers/deno.svg';
 import lpmNightly from '../assets/managers/lpm-nightly.svg';
 import lpm from '../assets/managers/lpm.svg';
+import npmLight from '../assets/managers/npm-light.svg';
 import npm from '../assets/managers/npm.svg';
 import nub from '../assets/managers/nub.svg';
 import pnpmLight from '../assets/managers/pnpm-light.svg';
@@ -30,7 +31,7 @@ export const MANAGERS: Manager[] = [
   { id: 'lpm-stable', name: 'LPM', color: 'var(--manager-lpm-stable)', icon: lpm },
   { id: 'bun', name: 'Bun', color: 'var(--manager-bun)', icon: bun },
   { id: 'pnpm', name: 'pnpm', color: 'var(--manager-pnpm)', icon: pnpm, iconOnLight: pnpmLight },
-  { id: 'npm', name: 'npm', color: 'var(--manager-npm)', icon: npm },
+  { id: 'npm', name: 'npm', color: 'var(--manager-npm)', icon: npm, iconOnLight: npmLight },
   { id: 'yarn', name: 'Yarn 6', color: 'var(--manager-yarn)', icon: yarn },
   { id: 'deno', name: 'Deno', color: 'var(--manager-deno)', icon: deno },
   { id: 'nub', name: 'Nub', color: 'var(--manager-nub)', icon: nub },
@@ -76,6 +77,6 @@ export const MISSING_LABELS: Record<Missing, string> = {
 };
 export const MISSING_REASONS: Record<Missing, string> = {
   unsupported: 'The harness can’t set up this state for this manager',
-  failed: 'Its installs of this fixture failed',
+  failed: 'Its install failed, or the harness couldn’t prepare this state with it',
   'no-flag': 'It has no minimum release age flag',
 };

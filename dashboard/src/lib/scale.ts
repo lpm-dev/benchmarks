@@ -10,7 +10,8 @@ function niceStep(value: number) {
   return (lead <= 1 ? 1 : lead <= 2 ? 2 : lead <= 5 ? 5 : 10) * power;
 }
 
-export function scaleOf(values: number[], log: boolean): Scale {
+export function scaleOf(input: number[], log: boolean): Scale {
+  const values = input.filter(Number.isFinite);
   if (!values.length) return { at: () => 0, ticks: [] };
   const max = Math.max(...values, 1);
   return log ? logScale(Math.max(Math.min(...values), 0.5), max) : linearScale(max);

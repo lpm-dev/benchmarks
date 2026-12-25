@@ -32,7 +32,7 @@ export function ThemeSwitcher({ className = '' }: { className?: string }) {
             onChange={() => setChoice(id)}
             className="peer sr-only"
           />
-          <span className="grid size-7.5 place-items-center rounded-full text-subtle outline-offset-1 outline-focus peer-checked:bg-raised peer-checked:text-ink peer-focus-visible:outline-2 hover:text-ink max-sm:size-9">
+          <span className="grid size-7.5 place-items-center rounded-full text-subtle outline-offset-1 outline-focus peer-checked:bg-raised peer-checked:text-ink peer-focus-visible:outline-2 hover:text-ink max-sm:size-8 max-[359px]:size-7">
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               {icon}
             </svg>

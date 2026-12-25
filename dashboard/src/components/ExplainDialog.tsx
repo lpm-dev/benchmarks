@@ -5,24 +5,25 @@ const TONES = { good: 'text-good', warn: 'text-warn' };
 
 export function ExplainDialog({ id, onClose }: { id: ExplainerId; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  /** So that dragging a selection out of the dialog doesn't close it. */
+  const pressedBackdrop = useRef(false);
   const content = EXPLAINERS[id];
 
   useEffect(() => {
-    const element = dialog.current!;
-    element.showModal();
-    return () => element.close();
+    if (!dialog.current!.open) dialog.current!.showModal();
   }, []);
 
   return (
     <dialog
       ref={dialog}
       aria-labelledby="explain-title"
-      onCancel={(event) => {
-        event.preventDefault();
-        onClose();
+      // Closing it natively, before it's removed, returns focus to the button that opened it.
+      onClose={onClose}
+      onPointerDown={(event) => {
+        pressedBackdrop.current = event.target === event.currentTarget;
       }}
       onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (pressedBackdrop.current && event.target === event.currentTarget) event.currentTarget.close();
       }}
       className="m-auto max-h-[calc(100dvh-48px)] w-[min(580px,calc(100vw-32px))] overflow-y-auto rounded-[14px] border border-line-strong bg-panel text-ink shadow-dialog backdrop:bg-backdrop"
     >
@@ -34,7 +35,7 @@ export function ExplainDialog({ id, onClose }: { id: ExplainerId; onClose: () =>
               {content.title}
             </h2>
           </div>
-          <button type="button" aria-label="Close" onClick={onClose} className="-mt-1 -mr-1.5 p-1.5 text-muted hover:text-ink">
+          <button type="button" aria-label="Close" onClick={() => dialog.current!.close()} className="-mt-1 -mr-1.5 p-1.5 text-muted hover:text-ink">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>

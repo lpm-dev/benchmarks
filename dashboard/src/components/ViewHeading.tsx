@@ -13,6 +13,14 @@ export function ViewHeading({ title, sub, children }: { title: string; sub?: str
   );
 }
 
+export function Empty({ children }: { children: ReactNode }) {
+  return (
+    <p className="my-6.5 grid h-60 place-items-center rounded-lg border border-dashed border-line text-subtle">{children}</p>
+  );
+}
+
+export const NO_MANAGERS = 'Select a manager to see its results';
+
 export function Choice<T extends string>(props: {
   label: string;
   value: T;

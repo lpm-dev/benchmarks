@@ -37,8 +37,11 @@ export function Sidebar(props: {
 
   return (
     <>
+      <h2 className="sr-only">Filters</h2>
       <ChipGroup title="Platform">
-        <Chip on>Linux arm64</Chip>
+        <Chip on locked>
+          Linux arm64
+        </Chip>
         <Chip disabled>
           macOS arm64 <span className="rounded border border-line-strong px-1.25 text-[10.5px]">soon</span>
         </Chip>
@@ -50,10 +53,9 @@ export function Sidebar(props: {
             <Chip
               key={id}
               on={on}
-              onClick={() => {
-                // One state always stays on, so the views are never empty.
-                if (!on || filters.scenarios.size > 1) onChange({ scenarios: toggled(filters.scenarios, id) });
-              }}
+              // One state always stays on, so the views are never empty.
+              locked={on && filters.scenarios.size === 1}
+              onClick={() => onChange({ scenarios: toggled(filters.scenarios, id) })}
             >
               {title}
             </Chip>
@@ -109,13 +111,14 @@ function ChipGroup({ title, children }: { title: string; children: ReactNode }) 
   );
 }
 
-function Chip(props: { on?: boolean; disabled?: boolean; onClick?: () => void; children: ReactNode }) {
+function Chip(props: { on?: boolean; locked?: boolean; disabled?: boolean; onClick?: () => void; children: ReactNode }) {
   return (
     <button
       type="button"
       aria-pressed={props.disabled ? undefined : (props.on ?? false)}
+      aria-disabled={props.locked}
       disabled={props.disabled}
-      onClick={props.onClick}
+      onClick={props.locked ? undefined : props.onClick}
       className={`flex items-center gap-1.5 rounded-md border px-2.25 py-0.75 text-[12.5px] ${
         props.on ? 'border-line-active bg-raised text-ink' : 'border-line text-subtle enabled:hover:text-ink'
       }`}
@@ -132,9 +135,9 @@ function ManagerToggle(props: { manager: Manager; version: string; on: boolean; 
       type="button"
       aria-pressed={on}
       onClick={props.onToggle}
-      className={`flex w-full items-center gap-2.5 py-1 text-left ${on ? '' : 'opacity-50 hover:opacity-80'}`}
+      className={`group flex w-full items-center gap-2.5 py-1 text-left ${on ? '' : 'text-subtle hover:text-ink'}`}
     >
-      <ManagerIcon manager={manager} className="size-4.5" />
+      <ManagerIcon manager={manager} className={`size-4.5 ${on ? '' : 'opacity-50 group-hover:opacity-80'}`} />
       <span className="flex-1">
         {manager.name} {manager.note && <span className="text-subtle">{manager.note}</span>}
       </span>

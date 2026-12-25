@@ -34,7 +34,8 @@ export function useTheme(): [ThemeChoice, (choice: ThemeChoice) => void] {
 
   useEffect(() => {
     const sync = (event: StorageEvent) => {
-      if (event.key === STORAGE_KEY) setChoice(readChoice());
+      // The key is null when all of localStorage is cleared.
+      if (event.key === STORAGE_KEY || event.key === null) setChoice(readChoice());
     };
     addEventListener('storage', sync);
     return () => removeEventListener('storage', sync);

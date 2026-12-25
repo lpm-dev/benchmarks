@@ -1,7 +1,9 @@
-import { type PointerEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from 'react';
 import type { Manager } from '../lib/catalog.ts';
 import type { ExplainerId } from '../lib/explainers.ts';
 import { scaleOf, spreadLabels } from '../lib/scale.ts';
+import { useWidth } from '../lib/use-width.ts';
+import { labelColor } from '../lib/view.ts';
 import { ManagerIcon } from './ManagerIcon.tsx';
 import { ChartHeading } from './ChartHeading.tsx';
 
@@ -20,12 +22,9 @@ export type Point = {
 export type Line = { manager: Manager; lead: boolean; points: Point[] };
 
 const LABEL_GAP = 21;
-const CARD_WIDTH = 268;
+const CARD_WIDTH = 280;
 /** Below this width the lines end in icons without names. */
 const NARROW = 520;
-
-/** A manager's color, moved towards the text color so small labels stay readable. */
-const labelColor = (manager: Manager) => `color-mix(in srgb, ${manager.color} 75%, var(--color-ink))`;
 
 export function LineChart(props: {
   title: string;
@@ -41,17 +40,8 @@ export function LineChart(props: {
 }) {
   const { height, log, formatTick, formatValue } = props;
   const frame = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(0);
+  const width = useWidth(frame);
   const [hover, setHover] = useState<{ line: string; point: number } | null>(null);
-
-  useLayoutEffect(() => {
-    const element = frame.current!;
-    const measure = () => setWidth(element.clientWidth);
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
 
   const hovering = hover !== null;
   useEffect(() => {
@@ -77,13 +67,15 @@ export function LineChart(props: {
     LABEL_GAP,
     height,
   );
-  const xTicks = narrow ? props.xTicks.filter((_, index) => index % 2 === (props.xTicks.length - 1) % 2) : props.xTicks;
+  const tickGap = props.xTicks.length > 1 ? (props.xTicks[1]!.at - props.xTicks[0]!.at) * plotWidth : plotWidth;
+  const xTicks = props.xTicks.filter((_, index) => tickGap >= 48 || (props.xTicks.length - 1 - index) % 2 === 0);
+  const lastAt = Math.max(...lines.map((line) => line.points.at(-1)!.at));
 
   const track = (event: PointerEvent<HTMLDivElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
     const [mouseX, mouseY] = [event.clientX - box.left, event.clientY - box.top];
     if (mouseX > plotWidth + 16) return setHover(null);
-    let nearest = null;
+    let nearest: { line: string; point: number } | null = null;
     let shortest = Number.POSITIVE_INFINITY;
     for (const line of lines) {
       line.points.forEach((point, index) => {
@@ -94,13 +86,45 @@ export function LineChart(props: {
         }
       });
     }
-    setHover(nearest);
+    // Keeping the same object for the same point spares a render on most moves.
+    setHover((current) =>
+      current?.line === nearest?.line && current?.point === nearest?.point ? current : nearest,
+    );
+  };
+
+  /** Left and right move along a line, up and down between the lines, starting from the lead's last point. */
+  const step = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') return setHover(null);
+    const along = { ArrowLeft: -1, ArrowRight: 1 }[event.key] ?? 0;
+    const across = { ArrowUp: -1, ArrowDown: 1 }[event.key] ?? 0;
+    if ((!along && !across) || !lines.length) return;
+    event.preventDefault();
+    const line = hover && lines.find((item) => item.manager.id === hover.line);
+    const point = line?.points[hover!.point];
+    if (!line || !point) {
+      const first = lines.find((item) => item.lead) ?? lines[0]!;
+      return setHover({ line: first.manager.id, point: first.points.length - 1 });
+    }
+    if (along) {
+      const next = Math.min(Math.max(hover!.point + along, 0), line.points.length - 1);
+      return setHover({ line: line.manager.id, point: next });
+    }
+    const height = (item: Line) => labelYs[lines.indexOf(item)]!;
+    const order = [...lines].sort((a, b) => height(a) - height(b));
+    const target = order[order.indexOf(line) + across];
+    if (!target) return;
+    const gap = (index: number) => Math.abs(target.points[index]!.at - point.at);
+    const nearest = target.points.reduce((best, _, index) => (gap(index) < gap(best) ? index : best), 0);
+    setHover({ line: target.manager.id, point: nearest });
   };
 
   const hovered = hover && lines.find((line) => line.manager.id === hover.line);
   const hoveredPoint = hovered?.points[hover!.point];
   const summary = lines
-    .map((line) => `${line.manager.name} ${formatValue(line.points.at(-1)!.value)}`)
+    .map((line) => {
+      const last = line.points.at(-1)!;
+      return `${line.manager.name} ${formatValue(last.value)} (${last.xLabel})`;
+    })
     .join(', ');
 
   return (
@@ -109,12 +133,20 @@ export function LineChart(props: {
       <div className="mt-4.5 mb-7.5 pl-15">
         <div
           ref={frame}
-          role="img"
-          aria-label={lines.length ? `${props.title}, latest values: ${summary}` : `${props.title}: no results`}
+          role="group"
+          aria-roledescription="chart"
+          aria-label={
+            lines.length ? `${props.title}, last values: ${summary}. Arrow keys read each point.` : `${props.title}: no results`
+          }
+          tabIndex={0}
+          onKeyDown={step}
+          onBlur={() => setHover(null)}
           className="relative touch-pan-y"
           style={{ height }}
           onPointerMove={track}
           onPointerDown={track}
+          // A touch that turns into scrolling the page.
+          onPointerCancel={() => setHover(null)}
           onPointerLeave={(event) => {
             // Lifting a finger also leaves, and a tapped card should stay.
             if (event.pointerType === 'mouse') setHover(null);
@@ -142,6 +174,8 @@ export function LineChart(props: {
                         x2={plotWidth + (narrow ? 12 : 18)}
                         y2={labelYs[index]}
                         strokeOpacity={0.3}
+                        // A line that ends early only points to its name; it has no more values.
+                        strokeDasharray={end.at < lastAt ? '1 5' : undefined}
                       />
                       <polyline
                         points={line.points.map((point) => `${x(point)},${y(point.value)}`).join(' ')}
@@ -203,7 +237,10 @@ export function LineChart(props: {
                   .map((point) => (
                     <span
                       key={`${line.manager.id}/${point.at}`}
-                      className="absolute translate-x-2.5 -translate-y-[70%] rounded border border-bad-line bg-bad-fill px-1.75 py-px text-[11px] whitespace-nowrap text-bad"
+                      className={`absolute -translate-y-[70%] rounded border border-bad-line bg-bad-fill px-1.75 py-px text-[11px] whitespace-nowrap text-bad ${
+                        // Near the right edge it would cover the managers' names.
+                        x(point) > plotWidth - 110 ? '-translate-x-[calc(100%+10px)]' : 'translate-x-2.5'
+                      }`}
                       style={{ left: x(point), top: y(point.value) }}
                     >
                       {point.flag}
@@ -212,6 +249,11 @@ export function LineChart(props: {
               )}
             </>
           )}
+          <p aria-live="polite" className="sr-only">
+            {hovered &&
+              hoveredPoint &&
+              [hovered.manager.name, hoveredPoint.sub, ...hoveredPoint.rows.map((row) => `${row.label} ${row.value}`)].join(', ')}
+          </p>
           {hovered && hoveredPoint && (
             <HoverCard
               manager={hovered.manager}
@@ -221,6 +263,7 @@ export function LineChart(props: {
               plotWidth={plotWidth}
               width={width}
               height={height}
+              narrow={narrow}
               value={formatValue(hoveredPoint.value)}
             />
           )}
@@ -240,6 +283,8 @@ function HoverCard(props: {
   plotWidth: number;
   width: number;
   height: number;
+  /** Leaves out the date under the point, which the card would cover. */
+  narrow: boolean;
   value: string;
 }) {
   const { manager, point, x, y, height } = props;
@@ -257,9 +302,11 @@ function HoverCard(props: {
       <div className={`${chip} left-1 -translate-y-[125%]`} style={{ top: y }}>
         {props.value}
       </div>
-      <div className={`${chip} bottom-1 ${x < props.plotWidth * 0.9 ? 'translate-x-2' : '-translate-x-[calc(100%+8px)]'}`} style={{ left: x }}>
-        {point.xLabel}
-      </div>
+      {!props.narrow && (
+        <div className={`${chip} bottom-1 ${x < props.plotWidth * 0.9 ? 'translate-x-2' : '-translate-x-[calc(100%+8px)]'}`} style={{ left: x }}>
+          {point.xLabel}
+        </div>
+      )}
       <div
         className="absolute size-3 -translate-1/2 rounded-full"
         style={{

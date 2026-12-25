@@ -30,6 +30,10 @@ test('an empty chart has a scale without ticks', () => {
   for (const log of [true, false]) assert.deepEqual(scaleOf([], log).ticks, []);
 });
 
+test('a value missing from the results leaves the rest of the scale intact', () => {
+  for (const log of [true, false]) assert.deepEqual(scaleOf([5, Number.NaN, 9], log).ticks, scaleOf([5, 9], log).ticks);
+});
+
 test('labels spread apart, stay in order and stay above the bottom', () => {
   assert.deepEqual(spreadLabels([10, 12, 50], 20, 100), [10, 30, 50]);
   assert.deepEqual(spreadLabels([95, 96], 20, 100), [80, 100]);
