@@ -1,0 +1,163 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+}
+
+/* Light values. `.dark` below replaces every one of them. */
+@theme static {
+  --color-page: #ffffff;
+  --color-panel: #ffffff;
+  --color-raised: #eef1f5;
+  --color-track: #f0f2f5;
+
+  --color-line: #e4e7ec;
+  --color-line-strong: #d3d8e0;
+  --color-line-active: #aab3c0;
+  --color-guide: #8a93a1;
+
+  --color-ink: #14181f;
+  --color-ink-soft: #3b4452;
+  --color-muted: #566070;
+  --color-subtle: #667080;
+
+  --color-accent: #2376e3;
+  --color-focus: #2376e3;
+  --color-good: #157a3a;
+  --color-warn: #a8500a;
+  --color-bad: #c02a2a;
+  --color-bad-line: #f0b4b4;
+  --color-bad-fill: #fdeeee;
+  --color-sample: #855b00;
+  --color-sample-line: #e3c878;
+
+  --color-backdrop: rgb(20 24 31 / 0.4);
+  --color-scrollbar: #d1d5db;
+  --color-scrollbar-hover: #9ca3af;
+
+  --shadow-card: 0 12px 32px rgb(20 24 31 / 0.16);
+  --shadow-dialog: 0 24px 64px rgb(20 24 31 / 0.24);
+}
+
+:root {
+  color-scheme: light;
+
+  --heat-fast: #8fbdf7;
+  --heat-middle: #f3f5f8;
+  --heat-slow: #f4b183;
+
+  /* Every line also ends in its manager's icon and name: twelve colors can't all be told apart. */
+  --manager-lpm-stable: #2376e3;
+  --manager-bun: #946a5c;
+  --manager-pnpm: #b57b00;
+  --manager-npm: #d93636;
+  --manager-yarn: #6a5fe0;
+  --manager-deno: #12894e;
+  --manager-nub: #db5c10;
+  --manager-vlt: #3f4753;
+  --manager-upm: #b044be;
+  --manager-aube: #0b8fa0;
+  --manager-lpm: #1e478a;
+  --manager-pnpm13: #7a5200;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --color-page: #0a0c0f;
+  --color-panel: #11151b;
+  --color-raised: #151a21;
+  --color-track: #14181e;
+
+  --color-line: #1d2129;
+  --color-line-strong: #2a303a;
+  --color-line-active: #3a4250;
+  --color-guide: #7a8494;
+
+  --color-ink: #e7eaee;
+  --color-ink-soft: #c9ced6;
+  --color-muted: #9aa3b2;
+  --color-subtle: #8b93a1;
+
+  --color-accent: #4c9bff;
+  --color-focus: #7db4ff;
+  --color-good: #8fd6a8;
+  --color-warn: #f2b880;
+  --color-bad: #ff9c9c;
+  --color-bad-line: #6b2a2e;
+  --color-bad-fill: #2a1416;
+  --color-sample: #f0c96a;
+  --color-sample-line: #5a4a1e;
+
+  --color-backdrop: rgb(4 6 9 / 0.74);
+  --color-scrollbar: #333333;
+  --color-scrollbar-hover: #4d4d4d;
+
+  --shadow-card: 0 12px 32px rgb(0 0 0 / 0.55);
+  --shadow-dialog: 0 24px 64px rgb(0 0 0 / 0.6);
+
+  --heat-fast: #1b56a8;
+  --heat-middle: #1a2029;
+  --heat-slow: #7a3a12;
+
+  --manager-lpm-stable: #4c9bff;
+  --manager-bun: #f2d9b6;
+  --manager-pnpm: #f9ad00;
+  --manager-npm: #ef6b6b;
+  --manager-yarn: #8a8ff5;
+  --manager-deno: #5ee0a0;
+  --manager-nub: #ff8a4c;
+  --manager-vlt: #e6e9ee;
+  --manager-upm: #d98be0;
+  --manager-aube: #4fd1d9;
+  --manager-lpm: #4470be;
+  --manager-pnpm13: #c4872a;
+}
+
+@layer base {
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /*
+   * lpm.dev's scrollbar: a 4px thumb inset in a 10px track. Firefox has no
+   * scrollbar pseudo-elements and takes the standard properties instead;
+   * Chromium would drop the pseudo-elements if it saw those.
+   */
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner {
+    background-color: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--color-scrollbar);
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background-clip: padding-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-scrollbar-hover);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-scrollbar) transparent;
+    }
+  }
+}
