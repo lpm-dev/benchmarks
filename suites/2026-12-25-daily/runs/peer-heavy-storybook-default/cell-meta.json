@@ -1,0 +1,33 @@
+{
+  "cell_id": "peer-heavy-storybook-default",
+  "fixture": "peer-heavy-storybook",
+  "policy": "default",
+  "harness_exit_code": 0,
+  "elapsed_minutes": 91.3,
+  "preflight": {
+    "probed_at": "2026-12-25T10:32:47.561Z",
+    "hostname": "runnervm0bzw9",
+    "platform": "linux-arm64",
+    "cpu": "unknown",
+    "cpus": 4,
+    "total_memory_bytes": 16715812864,
+    "probes": [
+      {
+        "url": "https://registry.npmjs.org/next/-/next-16.1.0.tgz",
+        "ok": true,
+        "http_code": 200,
+        "size_bytes": 30651693,
+        "time_total_s": 0.155647,
+        "speed_mbps": 1575.4
+      },
+      {
+        "url": "https://registry.npmjs.org/drizzle-orm/-/drizzle-orm-0.41.0.tgz",
+        "ok": true,
+        "http_code": 200,
+        "size_bytes": 1137098,
+        "time_total_s": 0.076919,
+        "speed_mbps": 118.3
+      }
+    ]
+  }
+}

@@ -1,17 +1,17 @@
 {
-  "resolved_at": "2026-12-24T10:23:05.437Z",
+  "resolved_at": "2026-12-25T10:31:55.999Z",
   "arch": "linux-arm64",
   "managers": {
     "lpm": {
       "source": "github-release",
       "repo": "lpm-dev/rust-client",
       "channel": "nightly",
-      "version": "v0.91.0-nightly.20261223.319.541d3fa",
-      "published_at": "2026-12-23T14:47:01Z",
+      "version": "v0.91.0-nightly.20261225.321.dd2c1a7",
+      "published_at": "2026-12-25T06:13:29Z",
       "asset": {
         "name": "lpm-linux-arm64",
-        "url": "https://github.com/lpm-dev/rust-client/releases/download/v0.91.0-nightly.20261223.319.541d3fa/lpm-linux-arm64",
-        "size": 81502608
+        "url": "https://github.com/lpm-dev/rust-client/releases/download/v0.91.0-nightly.20261225.321.dd2c1a7/lpm-linux-arm64",
+        "size": 70166032
       }
     },
     "lpm-stable": {
@@ -124,9 +124,8 @@
   "diff_from_previous": {
     "has_changes": true,
     "changed_managers": [
-      "lpm: v0.91.0-nightly.20261222.318.d0036cb -> v0.91.0-nightly.20261223.319.541d3fa",
-      "nub: v0.11.7 -> v0.11.8"
+      "lpm: v0.91.0-nightly.20261223.319.541d3fa -> v0.91.0-nightly.20261225.321.dd2c1a7"
     ],
-    "reason": "lpm: v0.91.0-nightly.20261222.318.d0036cb -> v0.91.0-nightly.20261223.319.541d3fa, nub: v0.11.7 -> v0.11.8"
+    "reason": "lpm: v0.91.0-nightly.20261223.319.541d3fa -> v0.91.0-nightly.20261225.321.dd2c1a7"
   }
 }
