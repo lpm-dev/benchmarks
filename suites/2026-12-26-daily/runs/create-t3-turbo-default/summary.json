@@ -1,0 +1,6626 @@
+[
+  {
+    "scenario": "first-install",
+    "title": "First install, ever",
+    "state": "no cache · no lockfile · no node_modules",
+    "managers": {
+      "lpm": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 3265,
+          "median": 3449,
+          "p95": 3551,
+          "max": 3551,
+          "iqr": 131,
+          "mad": 102
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 4750,
+          "median": 4920,
+          "p95": 4980,
+          "max": 4980,
+          "iqr": 100,
+          "mad": 50
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 5220,
+          "median": 5340,
+          "p95": 5590,
+          "max": 5590,
+          "iqr": 110,
+          "mad": 80
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 1606139904,
+          "median": 1609719808,
+          "p95": 1620746240,
+          "max": 1620746240,
+          "iqr": 1208320,
+          "mad": 696320
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 39837,
+          "median": 40790,
+          "p95": 43423,
+          "max": 43423,
+          "iqr": 3147,
+          "mad": 953
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 26520,
+          "median": 26836,
+          "p95": 29872,
+          "max": 29872,
+          "iqr": 2949,
+          "mad": 316
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 320828,
+          "median": 333314,
+          "p95": 342042,
+          "max": 342042,
+          "iqr": 8224,
+          "mad": 4427
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 275181568,
+          "median": 279072768,
+          "p95": 313462784,
+          "max": 313462784,
+          "iqr": 21684224,
+          "mad": 3891200
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 344,
+          "median": 344,
+          "p95": 344,
+          "max": 344,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 251,
+          "median": 251,
+          "p95": 251,
+          "max": 251,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "lpm-stable": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 3294,
+          "median": 3356,
+          "p95": 5126,
+          "max": 5126,
+          "iqr": 146,
+          "mad": 62
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 4700,
+          "median": 4800,
+          "p95": 4970,
+          "max": 4970,
+          "iqr": 50,
+          "mad": 30
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 5290,
+          "median": 5420,
+          "p95": 5570,
+          "max": 5570,
+          "iqr": 150,
+          "mad": 110
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 1606381568,
+          "median": 1627783168,
+          "p95": 1630629888,
+          "max": 1630629888,
+          "iqr": 6430720,
+          "mad": 2846720
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 38848,
+          "median": 40462,
+          "p95": 45435,
+          "max": 45435,
+          "iqr": 1843,
+          "mad": 1013
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 20772,
+          "median": 26095,
+          "p95": 27964,
+          "max": 27964,
+          "iqr": 1474,
+          "mad": 827
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 326304,
+          "median": 333421,
+          "p95": 337752,
+          "max": 337752,
+          "iqr": 4739,
+          "mad": 3173
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 272437248,
+          "median": 280711168,
+          "p95": 306659328,
+          "max": 306659328,
+          "iqr": 17842176,
+          "mad": 8273920
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 344,
+          "median": 344,
+          "p95": 344,
+          "max": 344,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 251,
+          "median": 251,
+          "p95": 251,
+          "max": 251,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "bun": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 2897,
+          "median": 3040,
+          "p95": 3324,
+          "max": 3324,
+          "iqr": 144,
+          "mad": 112
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 3770,
+          "median": 3770,
+          "p95": 3840,
+          "max": 3840,
+          "iqr": 10,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 3720,
+          "median": 3810,
+          "p95": 3930,
+          "max": 3930,
+          "iqr": 90,
+          "mad": 50
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 1314271232,
+          "median": 1314275328,
+          "p95": 1314275328,
+          "max": 1314275328,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 8499,
+          "median": 9016,
+          "p95": 9927,
+          "max": 9927,
+          "iqr": 860,
+          "mad": 517
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 6222,
+          "median": 6475,
+          "p95": 6730,
+          "max": 6730,
+          "iqr": 198,
+          "mad": 108
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 187422,
+          "median": 194756,
+          "p95": 199059,
+          "max": 199059,
+          "iqr": 4159,
+          "mad": 3875
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 414650368,
+          "median": 498937856,
+          "p95": 509841408,
+          "max": 509841408,
+          "iqr": 68288512,
+          "mad": 10903552
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 87300,
+          "median": 87310,
+          "p95": 87317,
+          "max": 87317,
+          "iqr": 12,
+          "mad": 7
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 5147,
+          "median": 5155,
+          "p95": 5161,
+          "max": 5161,
+          "iqr": 11,
+          "mad": 6
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "pnpm": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 6897,
+          "median": 7007,
+          "p95": 7151,
+          "max": 7151,
+          "iqr": 14,
+          "mad": 9
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 8490,
+          "median": 8580,
+          "p95": 8770,
+          "max": 8770,
+          "iqr": 60,
+          "mad": 40
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 5490,
+          "median": 5660,
+          "p95": 5930,
+          "max": 5930,
+          "iqr": 190,
+          "mad": 150
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 2059796480,
+          "median": 2060513280,
+          "p95": 2060578816,
+          "max": 2060578816,
+          "iqr": 118784,
+          "mad": 61440
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 40828,
+          "median": 42264,
+          "p95": 45760,
+          "max": 45760,
+          "iqr": 1929,
+          "mad": 1007
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 54473,
+          "median": 57450,
+          "p95": 63952,
+          "max": 63952,
+          "iqr": 3478,
+          "mad": 1940
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 25157,
+          "median": 33444,
+          "p95": 34757,
+          "max": 34757,
+          "iqr": 6144,
+          "mad": 1313
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 770064384,
+          "median": 795971584,
+          "p95": 850317312,
+          "max": 850317312,
+          "iqr": 48488448,
+          "mad": 24870912
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 99503,
+          "median": 99503,
+          "p95": 99503,
+          "max": 99503,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 4825,
+          "median": 4825,
+          "p95": 4825,
+          "max": 4825,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "pnpm13": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 7338,
+          "median": 7518,
+          "p95": 108233,
+          "max": 108233,
+          "iqr": 114,
+          "mad": 82
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 8400,
+          "median": 8550,
+          "p95": 8710,
+          "max": 8710,
+          "iqr": 110,
+          "mad": 90
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 5800,
+          "median": 5870,
+          "p95": 6190,
+          "max": 6190,
+          "iqr": 50,
+          "mad": 30
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 2057949184,
+          "median": 2058854400,
+          "p95": 2059857920,
+          "max": 2059857920,
+          "iqr": 991232,
+          "mad": 557056
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 37956,
+          "median": 39709,
+          "p95": 74679,
+          "max": 74679,
+          "iqr": 1108,
+          "mad": 956
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 47440,
+          "median": 48730,
+          "p95": 49656,
+          "max": 49656,
+          "iqr": 1075,
+          "mad": 808
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 72178,
+          "median": 75152,
+          "p95": 89734,
+          "max": 89734,
+          "iqr": 9646,
+          "mad": 2974
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 1343352832,
+          "median": 1380356096,
+          "p95": 1457713152,
+          "max": 1457713152,
+          "iqr": 49029120,
+          "mad": 37003264
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 1549,
+          "median": 1549,
+          "p95": 1549,
+          "max": 1549,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 1311,
+          "median": 1311,
+          "p95": 1311,
+          "max": 1311,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "npm": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "nub": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 8474,
+          "median": 9504,
+          "p95": 10474,
+          "max": 10474,
+          "iqr": 530,
+          "mad": 315
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 12050,
+          "median": 12570,
+          "p95": 12850,
+          "max": 12850,
+          "iqr": 220,
+          "mad": 180
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 5540,
+          "median": 5660,
+          "p95": 6140,
+          "max": 6140,
+          "iqr": 270,
+          "mad": 120
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 1902444544,
+          "median": 1902452736,
+          "p95": 1902473216,
+          "max": 1902473216,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 38550,
+          "median": 39073,
+          "p95": 39500,
+          "max": 39500,
+          "iqr": 531,
+          "mad": 401
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 39791,
+          "median": 42188,
+          "p95": 43447,
+          "max": 43447,
+          "iqr": 412,
+          "mad": 353
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 58932,
+          "median": 70768,
+          "p95": 159378,
+          "max": 159378,
+          "iqr": 30807,
+          "mad": 11836
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 3592122368,
+          "median": 3666731008,
+          "p95": 3739111424,
+          "max": 3739111424,
+          "iqr": 55721984,
+          "mad": 47378432
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 86361,
+          "median": 86361,
+          "p95": 86361,
+          "max": 86361,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 4730,
+          "median": 4730,
+          "p95": 4730,
+          "max": 4730,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "deno": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "vlt": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "upm": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "yarn": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "aube": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 8199,
+          "median": 8758,
+          "p95": 9359,
+          "max": 9359,
+          "iqr": 365,
+          "mad": 214
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 9680,
+          "median": 10130,
+          "p95": 10180,
+          "max": 10180,
+          "iqr": 40,
+          "mad": 30
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 4710,
+          "median": 4720,
+          "p95": 5260,
+          "max": 5260,
+          "iqr": 150,
+          "mad": 10
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 2623758336,
+          "median": 2623762432,
+          "p95": 2623782912,
+          "max": 2623782912,
+          "iqr": 20480,
+          "mad": 4096
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 34429,
+          "median": 35089,
+          "p95": 35695,
+          "max": 35695,
+          "iqr": 813,
+          "mad": 523
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 15959,
+          "median": 18138,
+          "p95": 19928,
+          "max": 19928,
+          "iqr": 1215,
+          "mad": 954
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 48815,
+          "median": 69990,
+          "p95": 73978,
+          "max": 73978,
+          "iqr": 3342,
+          "mad": 1987
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 2638848000,
+          "median": 2670354432,
+          "p95": 2729738240,
+          "max": 2729738240,
+          "iqr": 23334912,
+          "mad": 17358848
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 86619,
+          "median": 86619,
+          "p95": 86619,
+          "max": 86619,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 4881,
+          "median": 4881,
+          "p95": 4881,
+          "max": 4881,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      }
+    },
+    "lpm_ratios": {
+      "lpm": {
+        "wall": 1,
+        "rss": 1
+      },
+      "lpm-stable": {
+        "wall": 1.0277115613825982,
+        "rss": 0.9941633957363606
+      },
+      "bun": {
+        "wall": 1.1345394736842105,
+        "rss": 0.5593337219134561
+      },
+      "pnpm": {
+        "wall": 0.4922220636506351,
+        "rss": 0.35060644576980277
+      },
+      "pnpm13": {
+        "wall": 0.4587656291566906,
+        "rss": 0.2021744742597203
+      },
+      "npm": {
+        "wall": null,
+        "rss": null
+      },
+      "nub": {
+        "wall": 0.36289983164983164,
+        "rss": 0.07610941936867598
+      },
+      "deno": {
+        "wall": null,
+        "rss": null
+      },
+      "vlt": {
+        "wall": null,
+        "rss": null
+      },
+      "upm": {
+        "wall": null,
+        "rss": null
+      },
+      "yarn": {
+        "wall": null,
+        "rss": null
+      },
+      "aube": {
+        "wall": 0.3938113724594656,
+        "rss": 0.10450776296050876
+      }
+    },
+    "lpm_to_bun_wall_ratio": 1.1345394736842105,
+    "lpm_to_bun_rss_ratio": 0.5593337219134561
+  },
+  {
+    "scenario": "fresh-checkout-warm-cache",
+    "title": "Fresh checkout, warm cache",
+    "state": "no lockfile · warm dependency cache · no node_modules",
+    "managers": {
+      "lpm": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 362,
+          "median": 376,
+          "p95": 379,
+          "max": 379,
+          "iqr": 11,
+          "mad": 3
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 480,
+          "median": 480,
+          "p95": 510,
+          "max": 510,
+          "iqr": 20,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 500,
+          "median": 520,
+          "p95": 550,
+          "max": 550,
+          "iqr": 20,
+          "mad": 10
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 25038848,
+          "median": 26292224,
+          "p95": 27639808,
+          "max": 27639808,
+          "iqr": 1343488,
+          "mad": 1077248
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 5624,
+          "median": 5747,
+          "p95": 6301,
+          "max": 6301,
+          "iqr": 415,
+          "mad": 123
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 2571,
+          "median": 3036,
+          "p95": 3269,
+          "max": 3269,
+          "iqr": 506,
+          "mad": 233
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 43571,
+          "median": 45126,
+          "p95": 47848,
+          "max": 47848,
+          "iqr": 3436,
+          "mad": 1555
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 117227520,
+          "median": 120713216,
+          "p95": 122843136,
+          "max": 122843136,
+          "iqr": 3526656,
+          "mad": 1925120
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 344,
+          "median": 344,
+          "p95": 344,
+          "max": 344,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 251,
+          "median": 251,
+          "p95": 251,
+          "max": 251,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "lpm-stable": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 353,
+          "median": 370,
+          "p95": 436,
+          "max": 436,
+          "iqr": 14,
+          "mad": 14
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 460,
+          "median": 470,
+          "p95": 490,
+          "max": 490,
+          "iqr": 10,
+          "mad": 10
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 500,
+          "median": 510,
+          "p95": 520,
+          "max": 520,
+          "iqr": 0,
+          "mad": 0
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 25776128,
+          "median": 26476544,
+          "p95": 27070464,
+          "max": 27070464,
+          "iqr": 577536,
+          "mad": 491520
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 5713,
+          "median": 5731,
+          "p95": 5910,
+          "max": 5910,
+          "iqr": 53,
+          "mad": 18
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 2345,
+          "median": 2530,
+          "p95": 3090,
+          "max": 3090,
+          "iqr": 151,
+          "mad": 130
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 45577,
+          "median": 46545,
+          "p95": 48450,
+          "max": 48450,
+          "iqr": 230,
+          "mad": 188
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 110178304,
+          "median": 118525952,
+          "p95": 121159680,
+          "max": 121159680,
+          "iqr": 2641920,
+          "mad": 2404352
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 344,
+          "median": 344,
+          "p95": 344,
+          "max": 344,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 251,
+          "median": 251,
+          "p95": 251,
+          "max": 251,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "bun": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 809,
+          "median": 825,
+          "p95": 893,
+          "max": 893,
+          "iqr": 20,
+          "mad": 16
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 60,
+          "median": 70,
+          "p95": 80,
+          "max": 80,
+          "iqr": 10,
+          "mad": 10
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 880,
+          "median": 910,
+          "p95": 950,
+          "max": 950,
+          "iqr": 10,
+          "mad": 10
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 438272,
+          "median": 438272,
+          "p95": 438272,
+          "max": 438272,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 2071,
+          "median": 2161,
+          "p95": 2394,
+          "max": 2394,
+          "iqr": 107,
+          "mad": 71
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 1701,
+          "median": 1710,
+          "p95": 1766,
+          "max": 1766,
+          "iqr": 37,
+          "mad": 9
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 43482,
+          "median": 43804,
+          "p95": 43944,
+          "max": 43944,
+          "iqr": 180,
+          "mad": 137
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 195260416,
+          "median": 196653056,
+          "p95": 196952064,
+          "max": 196952064,
+          "iqr": 335872,
+          "mad": 299008
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 87301,
+          "median": 87311,
+          "p95": 87317,
+          "max": 87317,
+          "iqr": 10,
+          "mad": 6
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 5148,
+          "median": 5157,
+          "p95": 5161,
+          "max": 5161,
+          "iqr": 9,
+          "mad": 4
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "pnpm": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 1541,
+          "median": 1559,
+          "p95": 1591,
+          "max": 1591,
+          "iqr": 36,
+          "mad": 18
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 1310,
+          "median": 1370,
+          "p95": 1410,
+          "max": 1410,
+          "iqr": 60,
+          "mad": 40
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 1570,
+          "median": 1590,
+          "p95": 1660,
+          "max": 1660,
+          "iqr": 20,
+          "mad": 20
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 36839424,
+          "median": 36839424,
+          "p95": 36839424,
+          "max": 36839424,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 17007,
+          "median": 17065,
+          "p95": 17878,
+          "max": 17878,
+          "iqr": 41,
+          "mad": 34
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 50612,
+          "median": 54490,
+          "p95": 58970,
+          "max": 58970,
+          "iqr": 6379,
+          "mad": 3530
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 8802,
+          "median": 9819,
+          "p95": 11126,
+          "max": 11126,
+          "iqr": 170,
+          "mad": 152
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 818716672,
+          "median": 882864128,
+          "p95": 1017929728,
+          "max": 1017929728,
+          "iqr": 125906944,
+          "mad": 64147456
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 99503,
+          "median": 99503,
+          "p95": 99503,
+          "max": 99503,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 4825,
+          "median": 4825,
+          "p95": 4825,
+          "max": 4825,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "pnpm13": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 850,
+          "median": 873,
+          "p95": 933,
+          "max": 933,
+          "iqr": 19,
+          "mad": 17
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 1060,
+          "median": 1080,
+          "p95": 1090,
+          "max": 1090,
+          "iqr": 30,
+          "mad": 10
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 560,
+          "median": 590,
+          "p95": 730,
+          "max": 730,
+          "iqr": 0,
+          "mad": 0
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 2490368,
+          "median": 2490368,
+          "p95": 2490368,
+          "max": 2490368,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 12609,
+          "median": 12754,
+          "p95": 12995,
+          "max": 12995,
+          "iqr": 126,
+          "mad": 77
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 44268,
+          "median": 44875,
+          "p95": 47924,
+          "max": 47924,
+          "iqr": 622,
+          "mad": 552
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 8896,
+          "median": 9206,
+          "p95": 19690,
+          "max": 19690,
+          "iqr": 249,
+          "mad": 181
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 1184632832,
+          "median": 1327509504,
+          "p95": 1650565120,
+          "max": 1650565120,
+          "iqr": 116371456,
+          "mad": 91025408
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 1549,
+          "median": 1549,
+          "p95": 1549,
+          "max": 1549,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 1311,
+          "median": 1311,
+          "p95": 1311,
+          "max": 1311,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "npm": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "nub": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "deno": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "vlt": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "upm": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "yarn": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "aube": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 1703,
+          "median": 1714,
+          "p95": 1985,
+          "max": 1985,
+          "iqr": 30,
+          "mad": 11
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 1770,
+          "median": 1800,
+          "p95": 1820,
+          "max": 1820,
+          "iqr": 20,
+          "mad": 10
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 1560,
+          "median": 1580,
+          "p95": 1640,
+          "max": 1640,
+          "iqr": 20,
+          "mad": 10
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 81469440,
+          "median": 81469440,
+          "p95": 81469440,
+          "max": 81469440,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 9984,
+          "median": 10216,
+          "p95": 11660,
+          "max": 11660,
+          "iqr": 254,
+          "mad": 169
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 16147,
+          "median": 16660,
+          "p95": 17410,
+          "max": 17410,
+          "iqr": 869,
+          "mad": 513
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 9634,
+          "median": 10446,
+          "p95": 11295,
+          "max": 11295,
+          "iqr": 710,
+          "mad": 430
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 1758773248,
+          "median": 1771294720,
+          "p95": 1781862400,
+          "max": 1781862400,
+          "iqr": 10551296,
+          "mad": 8376320
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 86619,
+          "median": 86619,
+          "p95": 86619,
+          "max": 86619,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 4881,
+          "median": 4881,
+          "p95": 4881,
+          "max": 4881,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      }
+    },
+    "lpm_ratios": {
+      "lpm": {
+        "wall": 1,
+        "rss": 1
+      },
+      "lpm-stable": {
+        "wall": 1.0162162162162163,
+        "rss": 1.0184538825724851
+      },
+      "bun": {
+        "wall": 0.45575757575757575,
+        "rss": 0.6138384953448168
+      },
+      "pnpm": {
+        "wall": 0.241180243745991,
+        "rss": 0.13672909813819054
+      },
+      "pnpm13": {
+        "wall": 0.4306987399770905,
+        "rss": 0.09093209173740123
+      },
+      "npm": {
+        "wall": null,
+        "rss": null
+      },
+      "nub": {
+        "wall": null,
+        "rss": null
+      },
+      "deno": {
+        "wall": null,
+        "rss": null
+      },
+      "vlt": {
+        "wall": null,
+        "rss": null
+      },
+      "upm": {
+        "wall": null,
+        "rss": null
+      },
+      "yarn": {
+        "wall": null,
+        "rss": null
+      },
+      "aube": {
+        "wall": 0.2193698949824971,
+        "rss": 0.06814970689914325
+      }
+    },
+    "lpm_to_bun_wall_ratio": 0.45575757575757575,
+    "lpm_to_bun_rss_ratio": 0.6138384953448168
+  },
+  {
+    "scenario": "stale-cache-warm",
+    "title": "Cache two hours old",
+    "state": "no lockfile · warm cache written --stale-age-secs ago, by each manager’s own clocks · no node_modules",
+    "managers": {
+      "lpm": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 717,
+          "median": 770,
+          "p95": 840,
+          "max": 840,
+          "iqr": 86,
+          "mad": 53
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 850,
+          "median": 870,
+          "p95": 890,
+          "max": 890,
+          "iqr": 10,
+          "mad": 10
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 790,
+          "median": 810,
+          "p95": 830,
+          "max": 830,
+          "iqr": 30,
+          "mad": 20
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 31141888,
+          "median": 32370688,
+          "p95": 33525760,
+          "max": 33525760,
+          "iqr": 675840,
+          "mad": 647168
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 10914,
+          "median": 11393,
+          "p95": 12290,
+          "max": 12290,
+          "iqr": 208,
+          "mad": 112
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 5623,
+          "median": 5685,
+          "p95": 6284,
+          "max": 6284,
+          "iqr": 68,
+          "mad": 35
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 79805,
+          "median": 81633,
+          "p95": 85348,
+          "max": 85348,
+          "iqr": 3854,
+          "mad": 1828
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 157458432,
+          "median": 160698368,
+          "p95": 162099200,
+          "max": 162099200,
+          "iqr": 2465792,
+          "mad": 1347584
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 344,
+          "median": 344,
+          "p95": 344,
+          "max": 344,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 251,
+          "median": 251,
+          "p95": 251,
+          "max": 251,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "lpm-stable": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 823,
+          "median": 840,
+          "p95": 974,
+          "max": 974,
+          "iqr": 37,
+          "mad": 17
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 830,
+          "median": 850,
+          "p95": 1050,
+          "max": 1050,
+          "iqr": 80,
+          "mad": 20
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 780,
+          "median": 800,
+          "p95": 850,
+          "max": 850,
+          "iqr": 10,
+          "mad": 10
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 31375360,
+          "median": 32284672,
+          "p95": 33734656,
+          "max": 33734656,
+          "iqr": 704512,
+          "mad": 675840
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 11058,
+          "median": 11328,
+          "p95": 12063,
+          "max": 12063,
+          "iqr": 677,
+          "mad": 270
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 5926,
+          "median": 6026,
+          "p95": 6542,
+          "max": 6542,
+          "iqr": 62,
+          "mad": 47
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 79044,
+          "median": 80566,
+          "p95": 100790,
+          "max": 100790,
+          "iqr": 1235,
+          "mad": 1228
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 156856320,
+          "median": 160120832,
+          "p95": 199929856,
+          "max": 199929856,
+          "iqr": 2871296,
+          "mad": 2428928
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 344,
+          "median": 344,
+          "p95": 344,
+          "max": 344,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 251,
+          "median": 251,
+          "p95": 251,
+          "max": 251,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "bun": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 1445,
+          "median": 1520,
+          "p95": 1559,
+          "max": 1559,
+          "iqr": 84,
+          "mad": 39
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 200,
+          "median": 210,
+          "p95": 230,
+          "max": 230,
+          "iqr": 0,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 1220,
+          "median": 1280,
+          "p95": 1370,
+          "max": 1370,
+          "iqr": 130,
+          "mad": 60
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 70504448,
+          "median": 70508544,
+          "p95": 70508544,
+          "max": 70508544,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 4574,
+          "median": 5168,
+          "p95": 5434,
+          "max": 5434,
+          "iqr": 115,
+          "mad": 83
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 1610,
+          "median": 1779,
+          "p95": 1875,
+          "max": 1875,
+          "iqr": 172,
+          "mad": 96
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 51510,
+          "median": 52516,
+          "p95": 54091,
+          "max": 54091,
+          "iqr": 1125,
+          "mad": 721
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 212770816,
+          "median": 215662592,
+          "p95": 218746880,
+          "max": 218746880,
+          "iqr": 1753088,
+          "mad": 1712128
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 87304,
+          "median": 87311,
+          "p95": 87317,
+          "max": 87317,
+          "iqr": 6,
+          "mad": 4
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 5151,
+          "median": 5156,
+          "p95": 5161,
+          "max": 5161,
+          "iqr": 4,
+          "mad": 2
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "pnpm": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 1525,
+          "median": 1548,
+          "p95": 1577,
+          "max": 1577,
+          "iqr": 23,
+          "mad": 22
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 1290,
+          "median": 1330,
+          "p95": 1350,
+          "max": 1350,
+          "iqr": 20,
+          "mad": 20
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 1550,
+          "median": 1560,
+          "p95": 1590,
+          "max": 1590,
+          "iqr": 20,
+          "mad": 10
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 36839424,
+          "median": 36839424,
+          "p95": 36839424,
+          "max": 36839424,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 16786,
+          "median": 17054,
+          "p95": 17418,
+          "max": 17418,
+          "iqr": 314,
+          "mad": 268
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 51226,
+          "median": 53912,
+          "p95": 58125,
+          "max": 58125,
+          "iqr": 3955,
+          "mad": 2686
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 9221,
+          "median": 10573,
+          "p95": 11613,
+          "max": 11613,
+          "iqr": 1293,
+          "mad": 933
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 863571968,
+          "median": 907071488,
+          "p95": 1105031168,
+          "max": 1105031168,
+          "iqr": 48496640,
+          "mad": 30285824
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 99503,
+          "median": 99503,
+          "p95": 99503,
+          "max": 99503,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 4825,
+          "median": 4825,
+          "p95": 4825,
+          "max": 4825,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "pnpm13": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 895,
+          "median": 904,
+          "p95": 923,
+          "max": 923,
+          "iqr": 11,
+          "mad": 6
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 1120,
+          "median": 1130,
+          "p95": 1150,
+          "max": 1150,
+          "iqr": 0,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 550,
+          "median": 590,
+          "p95": 620,
+          "max": 620,
+          "iqr": 20,
+          "mad": 20
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 2490368,
+          "median": 2490368,
+          "p95": 2490368,
+          "max": 2490368,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 12631,
+          "median": 12896,
+          "p95": 12955,
+          "max": 12955,
+          "iqr": 63,
+          "mad": 58
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 46801,
+          "median": 47939,
+          "p95": 51772,
+          "max": 51772,
+          "iqr": 1594,
+          "mad": 894
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 8810,
+          "median": 9509,
+          "p95": 13104,
+          "max": 13104,
+          "iqr": 1152,
+          "mad": 593
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 1080168448,
+          "median": 1191190528,
+          "p95": 1315667968,
+          "max": 1315667968,
+          "iqr": 54833152,
+          "mad": 37249024
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 1549,
+          "median": 1549,
+          "p95": 1549,
+          "max": 1549,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 1311,
+          "median": 1311,
+          "p95": 1311,
+          "max": 1311,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "npm": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "nub": {
+        "successful_samples": 0,
+        "unsupported_samples": 5,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "deno": {
+        "successful_samples": 0,
+        "unsupported_samples": 5,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "vlt": {
+        "successful_samples": 0,
+        "unsupported_samples": 5,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "upm": {
+        "successful_samples": 0,
+        "unsupported_samples": 5,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "yarn": {
+        "successful_samples": 0,
+        "unsupported_samples": 5,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "aube": {
+        "successful_samples": 0,
+        "unsupported_samples": 5,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      }
+    },
+    "lpm_ratios": {
+      "lpm": {
+        "wall": 1,
+        "rss": 1
+      },
+      "lpm-stable": {
+        "wall": 0.9166666666666666,
+        "rss": 1.003606876087179
+      },
+      "bun": {
+        "wall": 0.506578947368421,
+        "rss": 0.745137886500038
+      },
+      "pnpm": {
+        "wall": 0.4974160206718346,
+        "rss": 0.17716174538163854
+      },
+      "pnpm13": {
+        "wall": 0.8517699115044248,
+        "rss": 0.13490567984100021
+      },
+      "npm": {
+        "wall": null,
+        "rss": null
+      },
+      "nub": {
+        "wall": null,
+        "rss": null
+      },
+      "deno": {
+        "wall": null,
+        "rss": null
+      },
+      "vlt": {
+        "wall": null,
+        "rss": null
+      },
+      "upm": {
+        "wall": null,
+        "rss": null
+      },
+      "yarn": {
+        "wall": null,
+        "rss": null
+      },
+      "aube": {
+        "wall": null,
+        "rss": null
+      }
+    },
+    "lpm_to_bun_wall_ratio": 0.506578947368421,
+    "lpm_to_bun_rss_ratio": 0.745137886500038
+  },
+  {
+    "scenario": "expired-metadata-warm",
+    "title": "Expired metadata, warm store",
+    "state": "no lockfile · registry metadata expired by each manager’s own clock · warm package store · no node_modules",
+    "managers": {
+      "lpm": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 722,
+          "median": 794,
+          "p95": 954,
+          "max": 954,
+          "iqr": 108,
+          "mad": 62
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 830,
+          "median": 870,
+          "p95": 1100,
+          "max": 1100,
+          "iqr": 30,
+          "mad": 20
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 780,
+          "median": 800,
+          "p95": 910,
+          "max": 910,
+          "iqr": 40,
+          "mad": 20
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 30806016,
+          "median": 31911936,
+          "p95": 33734656,
+          "max": 33734656,
+          "iqr": 1380352,
+          "mad": 749568
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 11035,
+          "median": 11259,
+          "p95": 11804,
+          "max": 11804,
+          "iqr": 505,
+          "mad": 224
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 5220,
+          "median": 5472,
+          "p95": 5829,
+          "max": 5829,
+          "iqr": 291,
+          "mad": 252
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 77883,
+          "median": 81158,
+          "p95": 102205,
+          "max": 102205,
+          "iqr": 463,
+          "mad": 236
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 154521600,
+          "median": 157134848,
+          "p95": 188358656,
+          "max": 188358656,
+          "iqr": 7094272,
+          "mad": 2613248
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 344,
+          "median": 344,
+          "p95": 344,
+          "max": 344,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 251,
+          "median": 251,
+          "p95": 251,
+          "max": 251,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "lpm-stable": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 720,
+          "median": 823,
+          "p95": 862,
+          "max": 862,
+          "iqr": 89,
+          "mad": 39
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 790,
+          "median": 830,
+          "p95": 880,
+          "max": 880,
+          "iqr": 10,
+          "mad": 10
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 780,
+          "median": 810,
+          "p95": 830,
+          "max": 830,
+          "iqr": 50,
+          "mad": 20
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 30879744,
+          "median": 31600640,
+          "p95": 31989760,
+          "max": 31989760,
+          "iqr": 225280,
+          "mad": 167936
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 11416,
+          "median": 11936,
+          "p95": 12569,
+          "max": 12569,
+          "iqr": 618,
+          "mad": 387
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 5445,
+          "median": 5819,
+          "p95": 6512,
+          "max": 6512,
+          "iqr": 575,
+          "mad": 359
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 80286,
+          "median": 81328,
+          "p95": 83235,
+          "max": 83235,
+          "iqr": 537,
+          "mad": 358
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 160292864,
+          "median": 161361920,
+          "p95": 161701888,
+          "max": 161701888,
+          "iqr": 995328,
+          "mad": 339968
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 344,
+          "median": 344,
+          "p95": 344,
+          "max": 344,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 251,
+          "median": 251,
+          "p95": 251,
+          "max": 251,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "bun": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 1426,
+          "median": 1518,
+          "p95": 1658,
+          "max": 1658,
+          "iqr": 75,
+          "mad": 43
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 200,
+          "median": 210,
+          "p95": 220,
+          "max": 220,
+          "iqr": 20,
+          "mad": 10
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 1200,
+          "median": 1250,
+          "p95": 1280,
+          "max": 1280,
+          "iqr": 20,
+          "mad": 10
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 70504448,
+          "median": 70508544,
+          "p95": 70508544,
+          "max": 70508544,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 5029,
+          "median": 5057,
+          "p95": 5155,
+          "max": 5155,
+          "iqr": 74,
+          "mad": 28
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 1699,
+          "median": 1767,
+          "p95": 1808,
+          "max": 1808,
+          "iqr": 15,
+          "mad": 8
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 50831,
+          "median": 53132,
+          "p95": 53855,
+          "max": 53855,
+          "iqr": 583,
+          "mad": 305
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 213196800,
+          "median": 214405120,
+          "p95": 215433216,
+          "max": 215433216,
+          "iqr": 1892352,
+          "mad": 954368
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 87304,
+          "median": 87308,
+          "p95": 87315,
+          "max": 87315,
+          "iqr": 3,
+          "mad": 3
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 5151,
+          "median": 5154,
+          "p95": 5160,
+          "max": 5160,
+          "iqr": 4,
+          "mad": 3
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "pnpm": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 2601,
+          "median": 2645,
+          "p95": 2724,
+          "max": 2724,
+          "iqr": 55,
+          "mad": 44
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 1480,
+          "median": 1540,
+          "p95": 1560,
+          "max": 1560,
+          "iqr": 20,
+          "mad": 10
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 1720,
+          "median": 1760,
+          "p95": 1800,
+          "max": 1800,
+          "iqr": 20,
+          "mad": 10
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 36839424,
+          "median": 36839424,
+          "p95": 36839424,
+          "max": 36839424,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 20202,
+          "median": 20372,
+          "p95": 20625,
+          "max": 20625,
+          "iqr": 78,
+          "mad": 42
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 57083,
+          "median": 62976,
+          "p95": 64976,
+          "max": 64976,
+          "iqr": 3167,
+          "mad": 1680
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 8513,
+          "median": 8892,
+          "p95": 10279,
+          "max": 10279,
+          "iqr": 742,
+          "mad": 379
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 699027456,
+          "median": 706809856,
+          "p95": 794644480,
+          "max": 794644480,
+          "iqr": 19898368,
+          "mad": 7782400
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 99503,
+          "median": 99503,
+          "p95": 99503,
+          "max": 99503,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 4825,
+          "median": 4825,
+          "p95": 4825,
+          "max": 4825,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "pnpm13": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 2008,
+          "median": 2107,
+          "p95": 2180,
+          "max": 2180,
+          "iqr": 97,
+          "mad": 73
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 1270,
+          "median": 1300,
+          "p95": 1320,
+          "max": 1320,
+          "iqr": 20,
+          "mad": 10
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 770,
+          "median": 780,
+          "p95": 780,
+          "max": 780,
+          "iqr": 10,
+          "mad": 0
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 2490368,
+          "median": 2490368,
+          "p95": 2490368,
+          "max": 2490368,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 16154,
+          "median": 16536,
+          "p95": 16730,
+          "max": 16730,
+          "iqr": 163,
+          "mad": 140
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 51388,
+          "median": 55621,
+          "p95": 60186,
+          "max": 60186,
+          "iqr": 4278,
+          "mad": 3808
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 10695,
+          "median": 11184,
+          "p95": 12699,
+          "max": 12699,
+          "iqr": 954,
+          "mad": 489
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 1065775104,
+          "median": 1128964096,
+          "p95": 1233227776,
+          "max": 1233227776,
+          "iqr": 42618880,
+          "mad": 21602304
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 1549,
+          "median": 1549,
+          "p95": 1549,
+          "max": 1549,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 1311,
+          "median": 1311,
+          "p95": 1311,
+          "max": 1311,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "npm": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "nub": {
+        "successful_samples": 0,
+        "unsupported_samples": 5,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "deno": {
+        "successful_samples": 0,
+        "unsupported_samples": 5,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "vlt": {
+        "successful_samples": 0,
+        "unsupported_samples": 5,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "upm": {
+        "successful_samples": 0,
+        "unsupported_samples": 5,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "yarn": {
+        "successful_samples": 0,
+        "unsupported_samples": 5,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "aube": {
+        "successful_samples": 0,
+        "unsupported_samples": 5,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      }
+    },
+    "lpm_ratios": {
+      "lpm": {
+        "wall": 1,
+        "rss": 1
+      },
+      "lpm-stable": {
+        "wall": 0.9647630619684082,
+        "rss": 0.9738037822058637
+      },
+      "bun": {
+        "wall": 0.5230566534914362,
+        "rss": 0.7328875728340816
+      },
+      "pnpm": {
+        "wall": 0.3001890359168242,
+        "rss": 0.2223155869518605
+      },
+      "pnpm13": {
+        "wall": 0.37683910773611773,
+        "rss": 0.13918498254881614
+      },
+      "npm": {
+        "wall": null,
+        "rss": null
+      },
+      "nub": {
+        "wall": null,
+        "rss": null
+      },
+      "deno": {
+        "wall": null,
+        "rss": null
+      },
+      "vlt": {
+        "wall": null,
+        "rss": null
+      },
+      "upm": {
+        "wall": null,
+        "rss": null
+      },
+      "yarn": {
+        "wall": null,
+        "rss": null
+      },
+      "aube": {
+        "wall": null,
+        "rss": null
+      }
+    },
+    "lpm_to_bun_wall_ratio": 0.5230566534914362,
+    "lpm_to_bun_rss_ratio": 0.7328875728340816
+  },
+  {
+    "scenario": "ci-cold-cache",
+    "title": "CI without a cache",
+    "state": "lockfile · cold dependency cache · no node_modules",
+    "managers": {
+      "lpm": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 2499,
+          "median": 2525,
+          "p95": 2679,
+          "max": 2679,
+          "iqr": 36,
+          "mad": 19
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 2620,
+          "median": 2660,
+          "p95": 2730,
+          "max": 2730,
+          "iqr": 80,
+          "mad": 40
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 4270,
+          "median": 4420,
+          "p95": 4550,
+          "max": 4550,
+          "iqr": 90,
+          "mad": 90
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 1563090944,
+          "median": 1583902720,
+          "p95": 1584623616,
+          "max": 1584623616,
+          "iqr": 17838080,
+          "mad": 720896
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 30550,
+          "median": 31364,
+          "p95": 33367,
+          "max": 33367,
+          "iqr": 415,
+          "mad": 299
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 18497,
+          "median": 19874,
+          "p95": 21408,
+          "max": 21408,
+          "iqr": 1599,
+          "mad": 828
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 187830,
+          "median": 188314,
+          "p95": 193594,
+          "max": 193594,
+          "iqr": 1548,
+          "mad": 484
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 164454400,
+          "median": 171700224,
+          "p95": 176701440,
+          "max": 176701440,
+          "iqr": 6311936,
+          "mad": 4272128
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 344,
+          "median": 344,
+          "p95": 344,
+          "max": 344,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 251,
+          "median": 251,
+          "p95": 251,
+          "max": 251,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "lpm-stable": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 2423,
+          "median": 2504,
+          "p95": 2574,
+          "max": 2574,
+          "iqr": 26,
+          "mad": 13
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 2620,
+          "median": 2650,
+          "p95": 2760,
+          "max": 2760,
+          "iqr": 10,
+          "mad": 10
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 4330,
+          "median": 4460,
+          "p95": 4630,
+          "max": 4630,
+          "iqr": 30,
+          "mad": 20
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 1559773184,
+          "median": 1563766784,
+          "p95": 1582223360,
+          "max": 1582223360,
+          "iqr": 385024,
+          "mad": 364544
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 31362,
+          "median": 31784,
+          "p95": 33580,
+          "max": 33580,
+          "iqr": 1909,
+          "mad": 422
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 19015,
+          "median": 20342,
+          "p95": 21256,
+          "max": 21256,
+          "iqr": 1155,
+          "mad": 702
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 188832,
+          "median": 191456,
+          "p95": 192969,
+          "max": 192969,
+          "iqr": 1955,
+          "mad": 1325
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 167608320,
+          "median": 176918528,
+          "p95": 198205440,
+          "max": 198205440,
+          "iqr": 11382784,
+          "mad": 6275072
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 344,
+          "median": 344,
+          "p95": 344,
+          "max": 344,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 251,
+          "median": 251,
+          "p95": 251,
+          "max": 251,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "bun": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 1970,
+          "median": 1990,
+          "p95": 2006,
+          "max": 2006,
+          "iqr": 20,
+          "mad": 14
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 1270,
+          "median": 1340,
+          "p95": 1350,
+          "max": 1350,
+          "iqr": 20,
+          "mad": 10
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 3140,
+          "median": 3170,
+          "p95": 3350,
+          "max": 3350,
+          "iqr": 110,
+          "mad": 30
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 1149239296,
+          "median": 1149239296,
+          "p95": 1149239296,
+          "max": 1149239296,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 6075,
+          "median": 6246,
+          "p95": 6394,
+          "max": 6394,
+          "iqr": 127,
+          "mad": 109
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 4261,
+          "median": 4298,
+          "p95": 4791,
+          "max": 4791,
+          "iqr": 152,
+          "mad": 37
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 77500,
+          "median": 80465,
+          "p95": 87191,
+          "max": 87191,
+          "iqr": 2932,
+          "mad": 2929
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 258895872,
+          "median": 262520832,
+          "p95": 296161280,
+          "max": 296161280,
+          "iqr": 6770688,
+          "mad": 3624960
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 87313,
+          "median": 87317,
+          "p95": 87319,
+          "max": 87319,
+          "iqr": 1,
+          "mad": 1
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 5158,
+          "median": 5161,
+          "p95": 5162,
+          "max": 5162,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "pnpm": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 3722,
+          "median": 3800,
+          "p95": 3839,
+          "max": 3839,
+          "iqr": 56,
+          "mad": 39
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 6290,
+          "median": 6370,
+          "p95": 6410,
+          "max": 6410,
+          "iqr": 70,
+          "mad": 40
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 4400,
+          "median": 4490,
+          "p95": 4550,
+          "max": 4550,
+          "iqr": 140,
+          "mad": 60
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 1452453888,
+          "median": 1457102848,
+          "p95": 1470873600,
+          "max": 1470873600,
+          "iqr": 14684160,
+          "mad": 4648960
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 17847,
+          "median": 18894,
+          "p95": 21210,
+          "max": 21210,
+          "iqr": 1755,
+          "mad": 1047
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 54847,
+          "median": 60769,
+          "p95": 67184,
+          "max": 67184,
+          "iqr": 2142,
+          "mad": 1121
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 18461,
+          "median": 19656,
+          "p95": 23656,
+          "max": 23656,
+          "iqr": 1317,
+          "mad": 986
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 624852992,
+          "median": 661151744,
+          "p95": 692404224,
+          "max": 692404224,
+          "iqr": 22761472,
+          "mad": 12357632
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 99503,
+          "median": 99503,
+          "p95": 99503,
+          "max": 99503,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 4825,
+          "median": 4825,
+          "p95": 4825,
+          "max": 4825,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "pnpm13": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 4034,
+          "median": 4198,
+          "p95": 4239,
+          "max": 4239,
+          "iqr": 28,
+          "mad": 20
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 6200,
+          "median": 6340,
+          "p95": 6470,
+          "max": 6470,
+          "iqr": 70,
+          "mad": 50
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 4400,
+          "median": 4790,
+          "p95": 5170,
+          "max": 5170,
+          "iqr": 470,
+          "mad": 330
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 1451397120,
+          "median": 1451761664,
+          "p95": 1452576768,
+          "max": 1452576768,
+          "iqr": 274432,
+          "mad": 262144
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 18515,
+          "median": 19642,
+          "p95": 23028,
+          "max": 23028,
+          "iqr": 1856,
+          "mad": 1073
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 53873,
+          "median": 62712,
+          "p95": 66423,
+          "max": 66423,
+          "iqr": 7456,
+          "mad": 3711
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 33215,
+          "median": 37423,
+          "p95": 41890,
+          "max": 41890,
+          "iqr": 5370,
+          "mad": 4169
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 1138266112,
+          "median": 1197899776,
+          "p95": 1251737600,
+          "max": 1251737600,
+          "iqr": 34541568,
+          "mad": 22384640
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 1549,
+          "median": 1549,
+          "p95": 1549,
+          "max": 1549,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 1311,
+          "median": 1311,
+          "p95": 1311,
+          "max": 1311,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "npm": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "nub": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "deno": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "vlt": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "upm": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "yarn": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "aube": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 2502,
+          "median": 2561,
+          "p95": 2609,
+          "max": 2609,
+          "iqr": 71,
+          "mad": 48
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 3140,
+          "median": 3170,
+          "p95": 3190,
+          "max": 3190,
+          "iqr": 30,
+          "mad": 20
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 3220,
+          "median": 3270,
+          "p95": 3370,
+          "max": 3370,
+          "iqr": 40,
+          "mad": 40
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 1115283456,
+          "median": 1115283456,
+          "p95": 1115303936,
+          "max": 1115303936,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 10325,
+          "median": 12429,
+          "p95": 13147,
+          "max": 13147,
+          "iqr": 521,
+          "mad": 325
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 9386,
+          "median": 10083,
+          "p95": 11160,
+          "max": 11160,
+          "iqr": 1042,
+          "mad": 697
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 9460,
+          "median": 9835,
+          "p95": 10577,
+          "max": 10577,
+          "iqr": 652,
+          "mad": 375
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 458641408,
+          "median": 489435136,
+          "p95": 539811840,
+          "max": 539811840,
+          "iqr": 14381056,
+          "mad": 8454144
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 86310,
+          "median": 86310,
+          "p95": 86310,
+          "max": 86310,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 4680,
+          "median": 4680,
+          "p95": 4680,
+          "max": 4680,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      }
+    },
+    "lpm_ratios": {
+      "lpm": {
+        "wall": 1,
+        "rss": 1
+      },
+      "lpm-stable": {
+        "wall": 1.0083865814696487,
+        "rss": 0.9705044798925752
+      },
+      "bun": {
+        "wall": 1.2688442211055277,
+        "rss": 0.6540441864819322
+      },
+      "pnpm": {
+        "wall": 0.6644736842105263,
+        "rss": 0.25969866306516165
+      },
+      "pnpm13": {
+        "wall": 0.6014768937589329,
+        "rss": 0.1433343819241185
+      },
+      "npm": {
+        "wall": null,
+        "rss": null
+      },
+      "nub": {
+        "wall": null,
+        "rss": null
+      },
+      "deno": {
+        "wall": null,
+        "rss": null
+      },
+      "vlt": {
+        "wall": null,
+        "rss": null
+      },
+      "upm": {
+        "wall": null,
+        "rss": null
+      },
+      "yarn": {
+        "wall": null,
+        "rss": null
+      },
+      "aube": {
+        "wall": 0.9859429910191332,
+        "rss": 0.3508130319438284
+      }
+    },
+    "lpm_to_bun_wall_ratio": 1.2688442211055277,
+    "lpm_to_bun_rss_ratio": 0.6540441864819322
+  },
+  {
+    "scenario": "ci-warm-cache",
+    "title": "CI with a warm cache",
+    "state": "lockfile · warm dependency cache · no node_modules",
+    "managers": {
+      "lpm": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 193,
+          "median": 194,
+          "p95": 201,
+          "max": 201,
+          "iqr": 4,
+          "mad": 1
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 200,
+          "median": 210,
+          "p95": 230,
+          "max": 230,
+          "iqr": 10,
+          "mad": 10
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 300,
+          "median": 310,
+          "p95": 330,
+          "max": 330,
+          "iqr": 10,
+          "mad": 10
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 23023616,
+          "median": 23277568,
+          "p95": 24293376,
+          "max": 24293376,
+          "iqr": 1146880,
+          "mad": 253952
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 879,
+          "median": 972,
+          "p95": 1153,
+          "max": 1153,
+          "iqr": 55,
+          "mad": 40
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 427,
+          "median": 627,
+          "p95": 662,
+          "max": 662,
+          "iqr": 91,
+          "mad": 35
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 22757,
+          "median": 23726,
+          "p95": 24461,
+          "max": 24461,
+          "iqr": 1316,
+          "mad": 700
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 74616832,
+          "median": 77099008,
+          "p95": 78520320,
+          "max": 78520320,
+          "iqr": 1679360,
+          "mad": 1343488
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 344,
+          "median": 344,
+          "p95": 344,
+          "max": 344,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 251,
+          "median": 251,
+          "p95": 251,
+          "max": 251,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "lpm-stable": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 190,
+          "median": 197,
+          "p95": 205,
+          "max": 205,
+          "iqr": 10,
+          "mad": 7
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 190,
+          "median": 200,
+          "p95": 210,
+          "max": 210,
+          "iqr": 0,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 310,
+          "median": 310,
+          "p95": 320,
+          "max": 320,
+          "iqr": 10,
+          "mad": 0
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 22237184,
+          "median": 23085056,
+          "p95": 23736320,
+          "max": 23736320,
+          "iqr": 339968,
+          "mad": 266240
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 909,
+          "median": 1200,
+          "p95": 1220,
+          "max": 1220,
+          "iqr": 140,
+          "mad": 20
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 448,
+          "median": 481,
+          "p95": 707,
+          "max": 707,
+          "iqr": 191,
+          "mad": 33
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 21914,
+          "median": 22704,
+          "p95": 23905,
+          "max": 23905,
+          "iqr": 576,
+          "mad": 572
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 77348864,
+          "median": 78823424,
+          "p95": 81891328,
+          "max": 81891328,
+          "iqr": 1196032,
+          "mad": 1081344
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 344,
+          "median": 344,
+          "p95": 344,
+          "max": 344,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 251,
+          "median": 251,
+          "p95": 251,
+          "max": 251,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "bun": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 702,
+          "median": 714,
+          "p95": 721,
+          "max": 721,
+          "iqr": 15,
+          "mad": 7
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 40,
+          "median": 50,
+          "p95": 50,
+          "max": 50,
+          "iqr": 0,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 810,
+          "median": 840,
+          "p95": 860,
+          "max": 860,
+          "iqr": 20,
+          "mad": 20
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 2012,
+          "median": 2114,
+          "p95": 2257,
+          "max": 2257,
+          "iqr": 121,
+          "mad": 83
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 1680,
+          "median": 1770,
+          "p95": 1833,
+          "max": 1833,
+          "iqr": 72,
+          "mad": 57
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 2126,
+          "median": 2169,
+          "p95": 2197,
+          "max": 2197,
+          "iqr": 40,
+          "mad": 28
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 27389952,
+          "median": 27750400,
+          "p95": 28053504,
+          "max": 28053504,
+          "iqr": 262144,
+          "mad": 151552
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 87284,
+          "median": 87306,
+          "p95": 87317,
+          "max": 87317,
+          "iqr": 31,
+          "mad": 11
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 5129,
+          "median": 5152,
+          "p95": 5161,
+          "max": 5161,
+          "iqr": 30,
+          "mad": 9
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "pnpm": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 1109,
+          "median": 1142,
+          "p95": 1212,
+          "max": 1212,
+          "iqr": 14,
+          "mad": 11
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 580,
+          "median": 590,
+          "p95": 610,
+          "max": 610,
+          "iqr": 20,
+          "mad": 10
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 1230,
+          "median": 1240,
+          "p95": 1290,
+          "max": 1290,
+          "iqr": 30,
+          "mad": 10
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 36179968,
+          "median": 36179968,
+          "p95": 36179968,
+          "max": 36179968,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 1299,
+          "median": 1368,
+          "p95": 1435,
+          "max": 1435,
+          "iqr": 67,
+          "mad": 36
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 8278,
+          "median": 10474,
+          "p95": 11036,
+          "max": 11036,
+          "iqr": 1772,
+          "mad": 562
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 4175,
+          "median": 4182,
+          "p95": 4192,
+          "max": 4192,
+          "iqr": 7,
+          "mad": 7
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 231301120,
+          "median": 233418752,
+          "p95": 241815552,
+          "max": 241815552,
+          "iqr": 2318336,
+          "mad": 2109440
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 99503,
+          "median": 99503,
+          "p95": 99503,
+          "max": 99503,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 4825,
+          "median": 4825,
+          "p95": 4825,
+          "max": 4825,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "pnpm13": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 256,
+          "median": 265,
+          "p95": 271,
+          "max": 271,
+          "iqr": 10,
+          "mad": 6
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 260,
+          "median": 260,
+          "p95": 270,
+          "max": 270,
+          "iqr": 0,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 160,
+          "median": 180,
+          "p95": 190,
+          "max": 190,
+          "iqr": 10,
+          "mad": 10
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 2134016,
+          "median": 2134016,
+          "p95": 2134016,
+          "max": 2134016,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 522,
+          "median": 572,
+          "p95": 577,
+          "max": 577,
+          "iqr": 2,
+          "mad": 2
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 7867,
+          "median": 8942,
+          "p95": 9395,
+          "max": 9395,
+          "iqr": 657,
+          "mad": 439
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 4102,
+          "median": 4126,
+          "p95": 4169,
+          "max": 4169,
+          "iqr": 41,
+          "mad": 24
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 314925056,
+          "median": 321318912,
+          "p95": 327643136,
+          "max": 327643136,
+          "iqr": 4206592,
+          "mad": 2240512
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 1549,
+          "median": 1549,
+          "p95": 1549,
+          "max": 1549,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 1311,
+          "median": 1311,
+          "p95": 1311,
+          "max": 1311,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "npm": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "nub": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "deno": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "vlt": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "upm": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "yarn": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "aube": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 717,
+          "median": 722,
+          "p95": 738,
+          "max": 738,
+          "iqr": 11,
+          "mad": 5
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 210,
+          "median": 240,
+          "p95": 240,
+          "max": 240,
+          "iqr": 10,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 880,
+          "median": 910,
+          "p95": 930,
+          "max": 930,
+          "iqr": 10,
+          "mad": 10
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 1343488,
+          "median": 1343488,
+          "p95": 1343488,
+          "max": 1343488,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 333,
+          "median": 335,
+          "p95": 347,
+          "max": 347,
+          "iqr": 8,
+          "mad": 2
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 313,
+          "median": 381,
+          "p95": 486,
+          "max": 486,
+          "iqr": 88,
+          "mad": 59
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 1439,
+          "median": 1441,
+          "p95": 1461,
+          "max": 1461,
+          "iqr": 19,
+          "mad": 2
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 171753472,
+          "median": 182255616,
+          "p95": 196898816,
+          "max": 196898816,
+          "iqr": 4124672,
+          "mad": 2109440
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 86310,
+          "median": 86310,
+          "p95": 86310,
+          "max": 86310,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 4680,
+          "median": 4680,
+          "p95": 4680,
+          "max": 4680,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      }
+    },
+    "lpm_ratios": {
+      "lpm": {
+        "wall": 1,
+        "rss": 1
+      },
+      "lpm-stable": {
+        "wall": 0.9847715736040609,
+        "rss": 0.9781230513406776
+      },
+      "bun": {
+        "wall": 0.27170868347338933,
+        "rss": 2.7783025830258303
+      },
+      "pnpm": {
+        "wall": 0.16987740805604204,
+        "rss": 0.3303034025304017
+      },
+      "pnpm13": {
+        "wall": 0.7320754716981132,
+        "rss": 0.23994544087090647
+      },
+      "npm": {
+        "wall": null,
+        "rss": null
+      },
+      "nub": {
+        "wall": null,
+        "rss": null
+      },
+      "deno": {
+        "wall": null,
+        "rss": null
+      },
+      "vlt": {
+        "wall": null,
+        "rss": null
+      },
+      "upm": {
+        "wall": null,
+        "rss": null
+      },
+      "yarn": {
+        "wall": null,
+        "rss": null
+      },
+      "aube": {
+        "wall": 0.26869806094182824,
+        "rss": 0.4230267889248472
+      }
+    },
+    "lpm_to_bun_wall_ratio": 0.27170868347338933,
+    "lpm_to_bun_rss_ratio": 2.7783025830258303
+  },
+  {
+    "scenario": "installed-cache-gone",
+    "title": "node_modules there, cache gone",
+    "state": "lockfile · node_modules present · cold dependency cache",
+    "managers": {
+      "lpm": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 13,
+          "median": 13,
+          "p95": 13,
+          "max": 13,
+          "iqr": 0,
+          "mad": 0
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 4096,
+          "median": 4096,
+          "p95": 4096,
+          "max": 4096,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 7,
+          "median": 7,
+          "p95": 7,
+          "max": 7,
+          "iqr": 0,
+          "mad": 0
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 1,
+          "max": 1,
+          "iqr": 0,
+          "mad": 0
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 1551,
+          "median": 1553,
+          "p95": 1559,
+          "max": 1559,
+          "iqr": 5,
+          "mad": 2
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 19107840,
+          "median": 19120128,
+          "p95": 19120128,
+          "max": 19120128,
+          "iqr": 0,
+          "mad": 0
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 344,
+          "median": 344,
+          "p95": 344,
+          "max": 344,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 251,
+          "median": 251,
+          "p95": 251,
+          "max": 251,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "lpm-stable": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 13,
+          "median": 13,
+          "p95": 13,
+          "max": 13,
+          "iqr": 0,
+          "mad": 0
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 4096,
+          "median": 4096,
+          "p95": 4096,
+          "max": 4096,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 6,
+          "median": 7,
+          "p95": 7,
+          "max": 7,
+          "iqr": 0,
+          "mad": 0
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 1,
+          "max": 1,
+          "iqr": 0,
+          "mad": 0
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 1586,
+          "median": 1588,
+          "p95": 1589,
+          "max": 1589,
+          "iqr": 1,
+          "mad": 1
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 20520960,
+          "median": 20582400,
+          "p95": 20643840,
+          "max": 20643840,
+          "iqr": 114688,
+          "mad": 61440
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 344,
+          "median": 344,
+          "p95": 344,
+          "max": 344,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 251,
+          "median": 251,
+          "p95": 251,
+          "max": 251,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "bun": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 30,
+          "median": 31,
+          "p95": 33,
+          "max": 33,
+          "iqr": 1,
+          "mad": 1
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 10,
+          "median": 10,
+          "p95": 20,
+          "max": 20,
+          "iqr": 0,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 20,
+          "median": 20,
+          "p95": 30,
+          "max": 30,
+          "iqr": 0,
+          "mad": 0
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 176,
+          "median": 268,
+          "p95": 446,
+          "max": 446,
+          "iqr": 27,
+          "mad": 22
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 49,
+          "median": 63,
+          "p95": 140,
+          "max": 140,
+          "iqr": 24,
+          "mad": 14
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 1901,
+          "median": 1913,
+          "p95": 1916,
+          "max": 1916,
+          "iqr": 8,
+          "mad": 3
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 26271744,
+          "median": 26284032,
+          "p95": 26288128,
+          "max": 26288128,
+          "iqr": 12288,
+          "mad": 4096
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 87301,
+          "median": 87305,
+          "p95": 87311,
+          "max": 87311,
+          "iqr": 6,
+          "mad": 4
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 5148,
+          "median": 5151,
+          "p95": 5157,
+          "max": 5157,
+          "iqr": 3,
+          "mad": 3
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "pnpm": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 18,
+          "median": 19,
+          "p95": 22,
+          "max": 22,
+          "iqr": 1,
+          "mad": 1
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 10,
+          "max": 10,
+          "iqr": 0,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 45,
+          "median": 48,
+          "p95": 59,
+          "max": 59,
+          "iqr": 3,
+          "mad": 3
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 563,
+          "median": 655,
+          "p95": 695,
+          "max": 695,
+          "iqr": 49,
+          "mad": 35
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 930,
+          "median": 933,
+          "p95": 936,
+          "max": 936,
+          "iqr": 4,
+          "mad": 2
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 42708992,
+          "median": 43053056,
+          "p95": 44969984,
+          "max": 44969984,
+          "iqr": 172032,
+          "mad": 151552
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 99503,
+          "median": 99503,
+          "p95": 99503,
+          "max": 99503,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 4825,
+          "median": 4825,
+          "p95": 4825,
+          "max": 4825,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "pnpm13": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 3176,
+          "median": 3203,
+          "p95": 3302,
+          "max": 3302,
+          "iqr": 95,
+          "mad": 27
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 3970,
+          "median": 4100,
+          "p95": 4140,
+          "max": 4140,
+          "iqr": 70,
+          "mad": 40
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 1390,
+          "median": 1460,
+          "p95": 1480,
+          "max": 1480,
+          "iqr": 20,
+          "mad": 10
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 561602560,
+          "median": 561647616,
+          "p95": 561647616,
+          "max": 561647616,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 28438,
+          "median": 28876,
+          "p95": 30861,
+          "max": 30861,
+          "iqr": 339,
+          "mad": 259
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 40069,
+          "median": 41676,
+          "p95": 41886,
+          "max": 41886,
+          "iqr": 1322,
+          "mad": 210
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 21631,
+          "median": 26930,
+          "p95": 30794,
+          "max": 30794,
+          "iqr": 8213,
+          "mad": 3864
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 608329728,
+          "median": 618532864,
+          "p95": 627265536,
+          "max": 627265536,
+          "iqr": 9064448,
+          "mad": 4567040
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 1549,
+          "median": 1549,
+          "p95": 1549,
+          "max": 1549,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 1311,
+          "median": 1311,
+          "p95": 1311,
+          "max": 1311,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "npm": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "nub": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "deno": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "vlt": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "upm": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "yarn": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "aube": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 11,
+          "median": 12,
+          "p95": 12,
+          "max": 12,
+          "iqr": 1,
+          "mad": 0
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 13,
+          "median": 18,
+          "p95": 32,
+          "max": 32,
+          "iqr": 12,
+          "mad": 5
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 2,
+          "median": 5,
+          "p95": 9,
+          "max": 9,
+          "iqr": 3,
+          "mad": 2
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 295,
+          "median": 296,
+          "p95": 298,
+          "max": 298,
+          "iqr": 1,
+          "mad": 1
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 25419776,
+          "median": 26615808,
+          "p95": 26730496,
+          "max": 26730496,
+          "iqr": 32768,
+          "mad": 16384
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 86619,
+          "median": 86619,
+          "p95": 86619,
+          "max": 86619,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 4881,
+          "median": 4881,
+          "p95": 4881,
+          "max": 4881,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      }
+    },
+    "lpm_ratios": {
+      "lpm": {
+        "wall": 1,
+        "rss": 1
+      },
+      "lpm-stable": {
+        "wall": 1,
+        "rss": 0.928955223880597
+      },
+      "bun": {
+        "wall": 0.41935483870967744,
+        "rss": 0.7274427302477794
+      },
+      "pnpm": {
+        "wall": 0.6842105263157895,
+        "rss": 0.444106174483874
+      },
+      "pnpm13": {
+        "wall": 0.004058694973462379,
+        "rss": 0.030912064843817255
+      },
+      "npm": {
+        "wall": null,
+        "rss": null
+      },
+      "nub": {
+        "wall": null,
+        "rss": null
+      },
+      "deno": {
+        "wall": null,
+        "rss": null
+      },
+      "vlt": {
+        "wall": null,
+        "rss": null
+      },
+      "upm": {
+        "wall": null,
+        "rss": null
+      },
+      "yarn": {
+        "wall": null,
+        "rss": null
+      },
+      "aube": {
+        "wall": 1.0833333333333333,
+        "rss": 0.7183748845798708
+      }
+    },
+    "lpm_to_bun_wall_ratio": 0.41935483870967744,
+    "lpm_to_bun_rss_ratio": 0.7274427302477794
+  },
+  {
+    "scenario": "up-to-date",
+    "title": "Everything already up to date",
+    "state": "lockfile · warm dependency cache · node_modules present",
+    "managers": {
+      "lpm": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 8,
+          "median": 8,
+          "p95": 8,
+          "max": 8,
+          "iqr": 0,
+          "mad": 0
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 1,
+          "median": 1,
+          "p95": 1,
+          "max": 1,
+          "iqr": 0,
+          "mad": 0
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 669,
+          "median": 672,
+          "p95": 673,
+          "max": 673,
+          "iqr": 2,
+          "mad": 1
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 17530880,
+          "median": 17543168,
+          "p95": 17543168,
+          "max": 17543168,
+          "iqr": 12288,
+          "mad": 0
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 344,
+          "median": 344,
+          "p95": 344,
+          "max": 344,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 251,
+          "median": 251,
+          "p95": 251,
+          "max": 251,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "lpm-stable": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 8,
+          "median": 8,
+          "p95": 8,
+          "max": 8,
+          "iqr": 0,
+          "mad": 0
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 1,
+          "median": 1,
+          "p95": 1,
+          "max": 1,
+          "iqr": 0,
+          "mad": 0
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 698,
+          "median": 700,
+          "p95": 704,
+          "max": 704,
+          "iqr": 5,
+          "mad": 2
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 19603456,
+          "median": 19603456,
+          "p95": 19718144,
+          "max": 19718144,
+          "iqr": 0,
+          "mad": 0
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 344,
+          "median": 344,
+          "p95": 344,
+          "max": 344,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 251,
+          "median": 251,
+          "p95": 251,
+          "max": 251,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "bun": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 31,
+          "median": 31,
+          "p95": 33,
+          "max": 33,
+          "iqr": 1,
+          "mad": 0
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 10,
+          "median": 10,
+          "p95": 20,
+          "max": 20,
+          "iqr": 0,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 20,
+          "median": 20,
+          "p95": 30,
+          "max": 30,
+          "iqr": 0,
+          "mad": 0
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 213,
+          "median": 262,
+          "p95": 436,
+          "max": 436,
+          "iqr": 148,
+          "mad": 49
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 34,
+          "median": 100,
+          "p95": 122,
+          "max": 122,
+          "iqr": 62,
+          "mad": 22
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 1899,
+          "median": 1921,
+          "p95": 1921,
+          "max": 1921,
+          "iqr": 1,
+          "mad": 0
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 26025984,
+          "median": 26288128,
+          "p95": 26419200,
+          "max": 26419200,
+          "iqr": 135168,
+          "mad": 131072
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 87300,
+          "median": 87315,
+          "p95": 87317,
+          "max": 87317,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 5147,
+          "median": 5160,
+          "p95": 5161,
+          "max": 5161,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "pnpm": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 17,
+          "median": 18,
+          "p95": 19,
+          "max": 19,
+          "iqr": 1,
+          "mad": 1
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 10,
+          "max": 10,
+          "iqr": 0,
+          "mad": 0
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 47,
+          "median": 55,
+          "p95": 67,
+          "max": 67,
+          "iqr": 17,
+          "mad": 8
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 503,
+          "median": 712,
+          "p95": 1094,
+          "max": 1094,
+          "iqr": 235,
+          "mad": 129
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 932,
+          "median": 936,
+          "p95": 938,
+          "max": 938,
+          "iqr": 0,
+          "mad": 0
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 42721280,
+          "median": 42848256,
+          "p95": 43347968,
+          "max": 43347968,
+          "iqr": 110592,
+          "mad": 73728
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 99503,
+          "median": 99503,
+          "p95": 99503,
+          "max": 99503,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 4825,
+          "median": 4825,
+          "p95": 4825,
+          "max": 4825,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "pnpm13": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 238,
+          "median": 245,
+          "p95": 259,
+          "max": 259,
+          "iqr": 9,
+          "mad": 7
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 300,
+          "median": 310,
+          "p95": 330,
+          "max": 330,
+          "iqr": 0,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 90,
+          "median": 100,
+          "p95": 120,
+          "max": 120,
+          "iqr": 20,
+          "mad": 10
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 1179648,
+          "median": 1179648,
+          "p95": 1179648,
+          "max": 1179648,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 524,
+          "median": 567,
+          "p95": 624,
+          "max": 624,
+          "iqr": 11,
+          "mad": 6
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 7765,
+          "median": 8519,
+          "p95": 9356,
+          "max": 9356,
+          "iqr": 521,
+          "mad": 263
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 4164,
+          "median": 4176,
+          "p95": 4198,
+          "max": 4198,
+          "iqr": 8,
+          "mad": 5
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 336420864,
+          "median": 340856832,
+          "p95": 345051136,
+          "max": 345051136,
+          "iqr": 6172672,
+          "mad": 4194304
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 1549,
+          "median": 1549,
+          "p95": 1549,
+          "max": 1549,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 1311,
+          "median": 1311,
+          "p95": 1311,
+          "max": 1311,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "npm": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "nub": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "deno": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "vlt": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "upm": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "yarn": {
+        "successful_samples": 0,
+        "unsupported_samples": 0,
+        "wall_ms": null,
+        "user_ms": null,
+        "sys_ms": null,
+        "fs_output_bytes": null,
+        "vol_ctx_switches": null,
+        "invol_ctx_switches": null,
+        "minor_faults": null,
+        "major_faults": null,
+        "max_rss_bytes": null,
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": null,
+        "node_modules_symlinks": null,
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      },
+      "aube": {
+        "successful_samples": 5,
+        "unsupported_samples": 0,
+        "wall_ms": {
+          "count": 5,
+          "min": 12,
+          "median": 13,
+          "p95": 14,
+          "max": 14,
+          "iqr": 1,
+          "mad": 1
+        },
+        "user_ms": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "sys_ms": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "fs_output_bytes": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "vol_ctx_switches": {
+          "count": 5,
+          "min": 16,
+          "median": 19,
+          "p95": 29,
+          "max": 29,
+          "iqr": 6,
+          "mad": 3
+        },
+        "invol_ctx_switches": {
+          "count": 5,
+          "min": 4,
+          "median": 9,
+          "p95": 11,
+          "max": 11,
+          "iqr": 3,
+          "mad": 2
+        },
+        "minor_faults": {
+          "count": 5,
+          "min": 293,
+          "median": 294,
+          "p95": 295,
+          "max": 295,
+          "iqr": 0,
+          "mad": 0
+        },
+        "major_faults": {
+          "count": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "iqr": 0,
+          "mad": 0
+        },
+        "max_rss_bytes": {
+          "count": 5,
+          "min": 26591232,
+          "median": 26660864,
+          "p95": 26730496,
+          "max": 26730496,
+          "iqr": 114688,
+          "mad": 69632
+        },
+        "peak_memory_footprint_bytes": null,
+        "node_modules_entries": {
+          "count": 5,
+          "min": 86619,
+          "median": 86619,
+          "p95": 86619,
+          "max": 86619,
+          "iqr": 0,
+          "mad": 0
+        },
+        "node_modules_symlinks": {
+          "count": 5,
+          "min": 4881,
+          "median": 4881,
+          "p95": 4881,
+          "max": 4881,
+          "iqr": 0,
+          "mad": 0
+        },
+        "resolve_ms": null,
+        "fetch_ms": null,
+        "link_ms": null,
+        "link_reuse_check_sum_ms": null,
+        "link_touch_sum_ns": null
+      }
+    },
+    "lpm_ratios": {
+      "lpm": {
+        "wall": 1,
+        "rss": 1
+      },
+      "lpm-stable": {
+        "wall": 1,
+        "rss": 0.8949017969076473
+      },
+      "bun": {
+        "wall": 0.25806451612903225,
+        "rss": 0.667341851043939
+      },
+      "pnpm": {
+        "wall": 0.4444444444444444,
+        "rss": 0.40942548513526433
+      },
+      "pnpm13": {
+        "wall": 0.0326530612244898,
+        "rss": 0.05146784911736785
+      },
+      "npm": {
+        "wall": null,
+        "rss": null
+      },
+      "nub": {
+        "wall": null,
+        "rss": null
+      },
+      "deno": {
+        "wall": null,
+        "rss": null
+      },
+      "vlt": {
+        "wall": null,
+        "rss": null
+      },
+      "upm": {
+        "wall": null,
+        "rss": null
+      },
+      "yarn": {
+        "wall": null,
+        "rss": null
+      },
+      "aube": {
+        "wall": 0.6153846153846154,
+        "rss": 0.6580119834075895
+      }
+    },
+    "lpm_to_bun_wall_ratio": 0.25806451612903225,
+    "lpm_to_bun_rss_ratio": 0.667341851043939
+  }
+]

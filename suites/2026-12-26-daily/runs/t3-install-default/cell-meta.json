@@ -1,0 +1,33 @@
+{
+  "cell_id": "t3-install-default",
+  "fixture": "t3-install",
+  "policy": "default",
+  "harness_exit_code": 0,
+  "elapsed_minutes": 76.4,
+  "preflight": {
+    "probed_at": "2026-12-26T09:58:56.281Z",
+    "hostname": "runnervm0bzw9",
+    "platform": "linux-arm64",
+    "cpu": "unknown",
+    "cpus": 4,
+    "total_memory_bytes": 16715808768,
+    "probes": [
+      {
+        "url": "https://registry.npmjs.org/next/-/next-16.1.0.tgz",
+        "ok": true,
+        "http_code": 200,
+        "size_bytes": 30651693,
+        "time_total_s": 0.14952,
+        "speed_mbps": 1640
+      },
+      {
+        "url": "https://registry.npmjs.org/drizzle-orm/-/drizzle-orm-0.41.0.tgz",
+        "ok": true,
+        "http_code": 200,
+        "size_bytes": 1137098,
+        "time_total_s": 0.071437,
+        "speed_mbps": 127.3
+      }
+    ]
+  }
+}
