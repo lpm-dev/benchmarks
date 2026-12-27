@@ -1,0 +1,914 @@
+[
+  {
+    "scenario": "first-install",
+    "manager": "lpm",
+    "title": "First install, ever",
+    "successful_samples": 3,
+    "pipeline_wall_sum_ms": {
+      "count": 3,
+      "min": 437,
+      "median": 454,
+      "p95": 475,
+      "max": 475,
+      "iqr": 38,
+      "mad": 17
+    },
+    "pipeline_wall_max_ms": {
+      "count": 3,
+      "min": 437,
+      "median": 454,
+      "p95": 469,
+      "max": 469,
+      "iqr": 32,
+      "mad": 15
+    },
+    "pipeline_wall_task_count": {
+      "count": 3,
+      "min": 1,
+      "median": 1,
+      "p95": 2,
+      "max": 2,
+      "iqr": 1,
+      "mad": 0
+    },
+    "stream_body_wall_ms": {
+      "count": 3,
+      "min": 420,
+      "median": 441,
+      "p95": 457,
+      "max": 457,
+      "iqr": 37,
+      "mad": 16
+    },
+    "streaming_weight_requested": {
+      "count": 3,
+      "min": 2,
+      "median": 2,
+      "p95": 2,
+      "max": 2,
+      "iqr": 0,
+      "mad": 0
+    },
+    "streaming_weight_acquired": {
+      "count": 3,
+      "min": 2,
+      "median": 2,
+      "p95": 2,
+      "max": 2,
+      "iqr": 0,
+      "mad": 0
+    },
+    "streaming_extract_permit_wait_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "supplemental_permit_hold_ms": {
+      "count": 3,
+      "min": 381,
+      "median": 454,
+      "p95": 469,
+      "max": 469,
+      "iqr": 88,
+      "mad": 15
+    },
+    "supplemental_permit_lease_expired": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "declared_unpacked_bytes": {
+      "count": 3,
+      "min": 198855395,
+      "median": 198855395,
+      "p95": 198855395,
+      "max": 198855395,
+      "iqr": 0,
+      "mad": 0
+    },
+    "actual_unpacked_bytes": {
+      "count": 3,
+      "min": 198855395,
+      "median": 198855395,
+      "p95": 198855395,
+      "max": 198855395,
+      "iqr": 0,
+      "mad": 0
+    },
+    "actual_to_declared_unpacked_ratio": {
+      "count": 3,
+      "min": 1,
+      "median": 1,
+      "p95": 1,
+      "max": 1,
+      "iqr": 0,
+      "mad": 0
+    },
+    "streamed_packages": {
+      "next@16.5.3": 3
+    }
+  },
+  {
+    "scenario": "first-install",
+    "manager": "lpm-stable",
+    "title": "First install, ever",
+    "successful_samples": 3,
+    "pipeline_wall_sum_ms": {
+      "count": 3,
+      "min": 418,
+      "median": 425,
+      "p95": 523,
+      "max": 523,
+      "iqr": 105,
+      "mad": 7
+    },
+    "pipeline_wall_max_ms": {
+      "count": 3,
+      "min": 418,
+      "median": 425,
+      "p95": 523,
+      "max": 523,
+      "iqr": 105,
+      "mad": 7
+    },
+    "pipeline_wall_task_count": {
+      "count": 3,
+      "min": 1,
+      "median": 1,
+      "p95": 1,
+      "max": 1,
+      "iqr": 0,
+      "mad": 0
+    },
+    "stream_body_wall_ms": {
+      "count": 3,
+      "min": 403,
+      "median": 412,
+      "p95": 510,
+      "max": 510,
+      "iqr": 107,
+      "mad": 9
+    },
+    "streaming_weight_requested": {
+      "count": 3,
+      "min": 2,
+      "median": 2,
+      "p95": 2,
+      "max": 2,
+      "iqr": 0,
+      "mad": 0
+    },
+    "streaming_weight_acquired": {
+      "count": 3,
+      "min": 2,
+      "median": 2,
+      "p95": 2,
+      "max": 2,
+      "iqr": 0,
+      "mad": 0
+    },
+    "streaming_extract_permit_wait_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "supplemental_permit_hold_ms": {
+      "count": 3,
+      "min": 418,
+      "median": 425,
+      "p95": 523,
+      "max": 523,
+      "iqr": 105,
+      "mad": 7
+    },
+    "supplemental_permit_lease_expired": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "declared_unpacked_bytes": {
+      "count": 3,
+      "min": 198855395,
+      "median": 198855395,
+      "p95": 198855395,
+      "max": 198855395,
+      "iqr": 0,
+      "mad": 0
+    },
+    "actual_unpacked_bytes": {
+      "count": 3,
+      "min": 198855395,
+      "median": 198855395,
+      "p95": 198855395,
+      "max": 198855395,
+      "iqr": 0,
+      "mad": 0
+    },
+    "actual_to_declared_unpacked_ratio": {
+      "count": 3,
+      "min": 1,
+      "median": 1,
+      "p95": 1,
+      "max": 1,
+      "iqr": 0,
+      "mad": 0
+    },
+    "streamed_packages": {
+      "next@16.5.3": 3
+    }
+  },
+  {
+    "scenario": "fresh-checkout-warm-cache",
+    "manager": "lpm",
+    "title": "Fresh checkout, warm cache",
+    "successful_samples": 3,
+    "pipeline_wall_sum_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_max_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_task_count": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "stream_body_wall_ms": null,
+    "streaming_weight_requested": null,
+    "streaming_weight_acquired": null,
+    "streaming_extract_permit_wait_ms": null,
+    "supplemental_permit_hold_ms": null,
+    "supplemental_permit_lease_expired": null,
+    "declared_unpacked_bytes": null,
+    "actual_unpacked_bytes": null,
+    "actual_to_declared_unpacked_ratio": null,
+    "streamed_packages": {
+      "none": 3
+    }
+  },
+  {
+    "scenario": "fresh-checkout-warm-cache",
+    "manager": "lpm-stable",
+    "title": "Fresh checkout, warm cache",
+    "successful_samples": 3,
+    "pipeline_wall_sum_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_max_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_task_count": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "stream_body_wall_ms": null,
+    "streaming_weight_requested": null,
+    "streaming_weight_acquired": null,
+    "streaming_extract_permit_wait_ms": null,
+    "supplemental_permit_hold_ms": null,
+    "supplemental_permit_lease_expired": null,
+    "declared_unpacked_bytes": null,
+    "actual_unpacked_bytes": null,
+    "actual_to_declared_unpacked_ratio": null,
+    "streamed_packages": {
+      "none": 3
+    }
+  },
+  {
+    "scenario": "stale-cache-warm",
+    "manager": "lpm",
+    "title": "Cache two hours old",
+    "successful_samples": 3,
+    "pipeline_wall_sum_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_max_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_task_count": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "stream_body_wall_ms": null,
+    "streaming_weight_requested": null,
+    "streaming_weight_acquired": null,
+    "streaming_extract_permit_wait_ms": null,
+    "supplemental_permit_hold_ms": null,
+    "supplemental_permit_lease_expired": null,
+    "declared_unpacked_bytes": null,
+    "actual_unpacked_bytes": null,
+    "actual_to_declared_unpacked_ratio": null,
+    "streamed_packages": {
+      "none": 3
+    }
+  },
+  {
+    "scenario": "stale-cache-warm",
+    "manager": "lpm-stable",
+    "title": "Cache two hours old",
+    "successful_samples": 3,
+    "pipeline_wall_sum_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_max_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_task_count": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "stream_body_wall_ms": null,
+    "streaming_weight_requested": null,
+    "streaming_weight_acquired": null,
+    "streaming_extract_permit_wait_ms": null,
+    "supplemental_permit_hold_ms": null,
+    "supplemental_permit_lease_expired": null,
+    "declared_unpacked_bytes": null,
+    "actual_unpacked_bytes": null,
+    "actual_to_declared_unpacked_ratio": null,
+    "streamed_packages": {
+      "none": 3
+    }
+  },
+  {
+    "scenario": "expired-metadata-warm",
+    "manager": "lpm",
+    "title": "Expired metadata, warm store",
+    "successful_samples": 3,
+    "pipeline_wall_sum_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_max_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_task_count": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "stream_body_wall_ms": null,
+    "streaming_weight_requested": null,
+    "streaming_weight_acquired": null,
+    "streaming_extract_permit_wait_ms": null,
+    "supplemental_permit_hold_ms": null,
+    "supplemental_permit_lease_expired": null,
+    "declared_unpacked_bytes": null,
+    "actual_unpacked_bytes": null,
+    "actual_to_declared_unpacked_ratio": null,
+    "streamed_packages": {
+      "none": 3
+    }
+  },
+  {
+    "scenario": "expired-metadata-warm",
+    "manager": "lpm-stable",
+    "title": "Expired metadata, warm store",
+    "successful_samples": 3,
+    "pipeline_wall_sum_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_max_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_task_count": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "stream_body_wall_ms": null,
+    "streaming_weight_requested": null,
+    "streaming_weight_acquired": null,
+    "streaming_extract_permit_wait_ms": null,
+    "supplemental_permit_hold_ms": null,
+    "supplemental_permit_lease_expired": null,
+    "declared_unpacked_bytes": null,
+    "actual_unpacked_bytes": null,
+    "actual_to_declared_unpacked_ratio": null,
+    "streamed_packages": {
+      "none": 3
+    }
+  },
+  {
+    "scenario": "ci-cold-cache",
+    "manager": "lpm",
+    "title": "CI without a cache",
+    "successful_samples": 3,
+    "pipeline_wall_sum_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_max_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_task_count": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "stream_body_wall_ms": {
+      "count": 3,
+      "min": 500,
+      "median": 503,
+      "p95": 516,
+      "max": 516,
+      "iqr": 16,
+      "mad": 3
+    },
+    "streaming_weight_requested": {
+      "count": 3,
+      "min": 2,
+      "median": 2,
+      "p95": 2,
+      "max": 2,
+      "iqr": 0,
+      "mad": 0
+    },
+    "streaming_weight_acquired": {
+      "count": 3,
+      "min": 2,
+      "median": 2,
+      "p95": 2,
+      "max": 2,
+      "iqr": 0,
+      "mad": 0
+    },
+    "streaming_extract_permit_wait_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "supplemental_permit_hold_ms": {
+      "count": 3,
+      "min": 172,
+      "median": 184,
+      "p95": 222,
+      "max": 222,
+      "iqr": 50,
+      "mad": 12
+    },
+    "supplemental_permit_lease_expired": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "declared_unpacked_bytes": {
+      "count": 3,
+      "min": 198855395,
+      "median": 198855395,
+      "p95": 198855395,
+      "max": 198855395,
+      "iqr": 0,
+      "mad": 0
+    },
+    "actual_unpacked_bytes": {
+      "count": 3,
+      "min": 198855395,
+      "median": 198855395,
+      "p95": 198855395,
+      "max": 198855395,
+      "iqr": 0,
+      "mad": 0
+    },
+    "actual_to_declared_unpacked_ratio": {
+      "count": 3,
+      "min": 1,
+      "median": 1,
+      "p95": 1,
+      "max": 1,
+      "iqr": 0,
+      "mad": 0
+    },
+    "streamed_packages": {
+      "next@16.5.3": 3
+    }
+  },
+  {
+    "scenario": "ci-cold-cache",
+    "manager": "lpm-stable",
+    "title": "CI without a cache",
+    "successful_samples": 3,
+    "pipeline_wall_sum_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_max_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_task_count": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "stream_body_wall_ms": {
+      "count": 3,
+      "min": 493,
+      "median": 518,
+      "p95": 524,
+      "max": 524,
+      "iqr": 31,
+      "mad": 6
+    },
+    "streaming_weight_requested": {
+      "count": 3,
+      "min": 2,
+      "median": 2,
+      "p95": 2,
+      "max": 2,
+      "iqr": 0,
+      "mad": 0
+    },
+    "streaming_weight_acquired": {
+      "count": 3,
+      "min": 2,
+      "median": 2,
+      "p95": 2,
+      "max": 2,
+      "iqr": 0,
+      "mad": 0
+    },
+    "streaming_extract_permit_wait_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "supplemental_permit_hold_ms": {
+      "count": 3,
+      "min": 142,
+      "median": 504,
+      "p95": 536,
+      "max": 536,
+      "iqr": 394,
+      "mad": 32
+    },
+    "supplemental_permit_lease_expired": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "declared_unpacked_bytes": {
+      "count": 3,
+      "min": 198855395,
+      "median": 198855395,
+      "p95": 198855395,
+      "max": 198855395,
+      "iqr": 0,
+      "mad": 0
+    },
+    "actual_unpacked_bytes": {
+      "count": 3,
+      "min": 198855395,
+      "median": 198855395,
+      "p95": 198855395,
+      "max": 198855395,
+      "iqr": 0,
+      "mad": 0
+    },
+    "actual_to_declared_unpacked_ratio": {
+      "count": 3,
+      "min": 1,
+      "median": 1,
+      "p95": 1,
+      "max": 1,
+      "iqr": 0,
+      "mad": 0
+    },
+    "streamed_packages": {
+      "next@16.5.3": 3
+    }
+  },
+  {
+    "scenario": "ci-warm-cache",
+    "manager": "lpm",
+    "title": "CI with a warm cache",
+    "successful_samples": 3,
+    "pipeline_wall_sum_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_max_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_task_count": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "stream_body_wall_ms": null,
+    "streaming_weight_requested": null,
+    "streaming_weight_acquired": null,
+    "streaming_extract_permit_wait_ms": null,
+    "supplemental_permit_hold_ms": null,
+    "supplemental_permit_lease_expired": null,
+    "declared_unpacked_bytes": null,
+    "actual_unpacked_bytes": null,
+    "actual_to_declared_unpacked_ratio": null,
+    "streamed_packages": {
+      "none": 3
+    }
+  },
+  {
+    "scenario": "ci-warm-cache",
+    "manager": "lpm-stable",
+    "title": "CI with a warm cache",
+    "successful_samples": 3,
+    "pipeline_wall_sum_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_max_ms": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "pipeline_wall_task_count": {
+      "count": 3,
+      "min": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0,
+      "iqr": 0,
+      "mad": 0
+    },
+    "stream_body_wall_ms": null,
+    "streaming_weight_requested": null,
+    "streaming_weight_acquired": null,
+    "streaming_extract_permit_wait_ms": null,
+    "supplemental_permit_hold_ms": null,
+    "supplemental_permit_lease_expired": null,
+    "declared_unpacked_bytes": null,
+    "actual_unpacked_bytes": null,
+    "actual_to_declared_unpacked_ratio": null,
+    "streamed_packages": {
+      "none": 3
+    }
+  },
+  {
+    "scenario": "installed-cache-gone",
+    "manager": "lpm",
+    "title": "node_modules there, cache gone",
+    "successful_samples": 3,
+    "pipeline_wall_sum_ms": null,
+    "pipeline_wall_max_ms": null,
+    "pipeline_wall_task_count": null,
+    "stream_body_wall_ms": null,
+    "streaming_weight_requested": null,
+    "streaming_weight_acquired": null,
+    "streaming_extract_permit_wait_ms": null,
+    "supplemental_permit_hold_ms": null,
+    "supplemental_permit_lease_expired": null,
+    "declared_unpacked_bytes": null,
+    "actual_unpacked_bytes": null,
+    "actual_to_declared_unpacked_ratio": null,
+    "streamed_packages": {
+      "none": 3
+    }
+  },
+  {
+    "scenario": "installed-cache-gone",
+    "manager": "lpm-stable",
+    "title": "node_modules there, cache gone",
+    "successful_samples": 3,
+    "pipeline_wall_sum_ms": null,
+    "pipeline_wall_max_ms": null,
+    "pipeline_wall_task_count": null,
+    "stream_body_wall_ms": null,
+    "streaming_weight_requested": null,
+    "streaming_weight_acquired": null,
+    "streaming_extract_permit_wait_ms": null,
+    "supplemental_permit_hold_ms": null,
+    "supplemental_permit_lease_expired": null,
+    "declared_unpacked_bytes": null,
+    "actual_unpacked_bytes": null,
+    "actual_to_declared_unpacked_ratio": null,
+    "streamed_packages": {
+      "none": 3
+    }
+  },
+  {
+    "scenario": "up-to-date",
+    "manager": "lpm",
+    "title": "Everything already up to date",
+    "successful_samples": 3,
+    "pipeline_wall_sum_ms": null,
+    "pipeline_wall_max_ms": null,
+    "pipeline_wall_task_count": null,
+    "stream_body_wall_ms": null,
+    "streaming_weight_requested": null,
+    "streaming_weight_acquired": null,
+    "streaming_extract_permit_wait_ms": null,
+    "supplemental_permit_hold_ms": null,
+    "supplemental_permit_lease_expired": null,
+    "declared_unpacked_bytes": null,
+    "actual_unpacked_bytes": null,
+    "actual_to_declared_unpacked_ratio": null,
+    "streamed_packages": {
+      "none": 3
+    }
+  },
+  {
+    "scenario": "up-to-date",
+    "manager": "lpm-stable",
+    "title": "Everything already up to date",
+    "successful_samples": 3,
+    "pipeline_wall_sum_ms": null,
+    "pipeline_wall_max_ms": null,
+    "pipeline_wall_task_count": null,
+    "stream_body_wall_ms": null,
+    "streaming_weight_requested": null,
+    "streaming_weight_acquired": null,
+    "streaming_extract_permit_wait_ms": null,
+    "supplemental_permit_hold_ms": null,
+    "supplemental_permit_lease_expired": null,
+    "declared_unpacked_bytes": null,
+    "actual_unpacked_bytes": null,
+    "actual_to_declared_unpacked_ratio": null,
+    "streamed_packages": {
+      "none": 3
+    }
+  }
+]
