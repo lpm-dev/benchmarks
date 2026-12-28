@@ -1,5 +1,5 @@
 {
-  "resolved_at": "2026-12-27T10:20:27.926Z",
+  "resolved_at": "2026-12-28T11:29:21.348Z",
   "arch": "linux-arm64",
   "managers": {
     "lpm": {
@@ -111,21 +111,21 @@
     "aube": {
       "source": "github-release",
       "repo": "aubepkg/aube",
-      "version": "v2.13.0",
+      "version": "v2.14.0",
       "trust_policy": "off",
-      "published_at": "2026-12-20T01:10:44Z",
+      "published_at": "2026-12-27T18:53:30Z",
       "asset": {
-        "name": "aube-v2.13.0-aarch64-unknown-linux-gnu.tar.gz",
-        "url": "https://github.com/aubepkg/aube/releases/download/v2.13.0/aube-v2.13.0-aarch64-unknown-linux-gnu.tar.gz",
-        "size": 37817999
+        "name": "aube-v2.14.0-aarch64-unknown-linux-gnu.tar.gz",
+        "url": "https://github.com/aubepkg/aube/releases/download/v2.14.0/aube-v2.14.0-aarch64-unknown-linux-gnu.tar.gz",
+        "size": 37828958
       }
     }
   },
   "diff_from_previous": {
     "has_changes": true,
     "changed_managers": [
-      "lpm: v0.91.0-nightly.20261225.321.dd2c1a7 -> v0.92.0-nightly.20261227.327.1db9551"
+      "aube: v2.13.0 -> v2.14.0"
     ],
-    "reason": "lpm: v0.91.0-nightly.20261225.321.dd2c1a7 -> v0.92.0-nightly.20261227.327.1db9551"
+    "reason": "aube: v2.13.0 -> v2.14.0"
   }
 }
