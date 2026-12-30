@@ -1,58 +1,93 @@
-# LPM Package Manager Benchmarks — 2026-12-28-daily
+# LPM Package Manager Benchmarks — 2026-12-30-daily
 
-Generated at `2026-12-28T12:54:43.410Z` · Mode: **daily** · Runner: `ubuntu-24.04-arm` (Linux arm64, ext4) · [Workflow run](https://github.com/lpm-dev/benchmarks/actions/runs/52285602968)
+Generated at `2026-12-30T12:16:52.675Z` · Mode: **daily** · Runner: `ubuntu-24.04-arm` (Linux arm64, ext4) · [Workflow run](https://github.com/lpm-dev/benchmarks/actions/runs/52733529195)
 
 - Completed cells: **3**
-- LPM Nightly: `v0.92.0-nightly.20261227.327.1db9551` · LPM Stable: `v0.91.0`
+- LPM Nightly: `v0.92.0-nightly.20261230.330.90d1e1a` · LPM Stable: `v0.91.0`
 - Managers: **12** on `default` (`lpm`, `lpm-stable`, `bun`, `pnpm`, `pnpm13` [global virtual store], `npm`, `nub`, `deno`, `vlt`, `upm`, `yarn`, `aube` [`trustPolicy=off`]); **11 MRA-capable** on `1d`/`3d`/`7d` (`vlt` marked `N/A`).
 
 > [!WARNING]
-> **1 potential LPM Nightly regression(s) >15% detected:**
+> **36 potential LPM Nightly regression(s) >15% detected:**
 
 | Fixture | Policy | State | Metric | Baseline | Change |
 | --- | --- | --- | --- | --- | ---: |
-| t3-install | default | Stale cache (2h) | wall_ms | prev (2026-12-27-weekly) | **156 ms → 185 ms (+18.6%)** |
+| t3-install | default | First install | rss_mib | prev (2026-12-28-daily) | **102.4 MiB → 163.4 MiB (+59.5%)** |
+| t3-install | default | First install | rss_mib | rolling 5-run median | **102.4 MiB → 163.4 MiB (+59.5%)** |
+| t3-install | default | Fresh / warm | wall_ms | prev (2026-12-28-daily) | **47 ms → 89 ms (+89.4%)** |
+| t3-install | default | Fresh / warm | wall_ms | rolling 5-run median | **47 ms → 89 ms (+89.4%)** |
+| t3-install | default | Expired meta | wall_ms | prev (2026-12-28-daily) | **167 ms → 201 ms (+20.4%)** |
+| t3-install | default | Expired meta | wall_ms | rolling 5-run median | **167 ms → 201 ms (+20.4%)** |
+| t3-install | default | CI cold | rss_mib | prev (2026-12-28-daily) | **83.9 MiB → 227.7 MiB (+171.3%)** |
+| t3-install | default | CI cold | rss_mib | rolling 5-run median | **85.2 MiB → 227.7 MiB (+167.4%)** |
+| t3-install | default | CI warm | wall_ms | prev (2026-12-28-daily) | **28 ms → 72 ms (+157.1%)** |
+| t3-install | default | CI warm | wall_ms | rolling 5-run median | **28 ms → 72 ms (+157.1%)** |
+| peer-heavy-storybook | default | Fresh / warm | wall_ms | prev (2026-12-28-daily) | **123 ms → 255 ms (+107.3%)** |
+| peer-heavy-storybook | default | Fresh / warm | wall_ms | rolling 5-run median | **130 ms → 255 ms (+96.2%)** |
+| peer-heavy-storybook | default | Stale cache (2h) | wall_ms | prev (2026-12-28-daily) | **304 ms → 406 ms (+33.6%)** |
+| peer-heavy-storybook | default | Stale cache (2h) | wall_ms | rolling 5-run median | **313 ms → 406 ms (+29.7%)** |
+| peer-heavy-storybook | default | Expired meta | wall_ms | prev (2026-12-28-daily) | **295 ms → 385 ms (+30.5%)** |
+| peer-heavy-storybook | default | Expired meta | wall_ms | rolling 5-run median | **295 ms → 385 ms (+30.5%)** |
+| peer-heavy-storybook | default | CI cold | rss_mib | prev (2026-12-28-daily) | **98.3 MiB → 113.1 MiB (+15.1%)** |
+| peer-heavy-storybook | default | CI cold | rss_mib | rolling 5-run median | **97 MiB → 113.1 MiB (+16.6%)** |
+| peer-heavy-storybook | default | CI warm | wall_ms | prev (2026-12-28-daily) | **45 ms → 187 ms (+315.6%)** |
+| peer-heavy-storybook | default | CI warm | wall_ms | rolling 5-run median | **66 ms → 187 ms (+183.3%)** |
+| create-t3-turbo | default | First install | rss_mib | prev (2026-12-28-daily) | **254.4 MiB → 301.4 MiB (+18.5%)** |
+| create-t3-turbo | default | Fresh / warm | wall_ms | prev (2026-12-28-daily) | **319 ms → 1,064 ms (+233.5%)** |
+| create-t3-turbo | default | Fresh / warm | wall_ms | rolling 5-run median | **376 ms → 1,064 ms (+183.0%)** |
+| create-t3-turbo | default | Stale cache (2h) | wall_ms | prev (2026-12-28-daily) | **799 ms → 1,474 ms (+84.5%)** |
+| create-t3-turbo | default | Stale cache (2h) | rss_mib | prev (2026-12-28-daily) | **147.5 MiB → 232.6 MiB (+57.7%)** |
+| create-t3-turbo | default | Stale cache (2h) | wall_ms | rolling 5-run median | **834 ms → 1,474 ms (+76.7%)** |
+| create-t3-turbo | default | Stale cache (2h) | rss_mib | rolling 5-run median | **150.4 MiB → 232.6 MiB (+54.6%)** |
+| create-t3-turbo | default | Expired meta | wall_ms | prev (2026-12-28-daily) | **783 ms → 1,496 ms (+91.1%)** |
+| create-t3-turbo | default | Expired meta | rss_mib | prev (2026-12-28-daily) | **148 MiB → 239.2 MiB (+61.6%)** |
+| create-t3-turbo | default | Expired meta | wall_ms | rolling 5-run median | **794 ms → 1,496 ms (+88.4%)** |
+| create-t3-turbo | default | Expired meta | rss_mib | rolling 5-run median | **150 MiB → 239.2 MiB (+59.5%)** |
+| create-t3-turbo | default | CI cold | rss_mib | prev (2026-12-28-daily) | **135.8 MiB → 270.3 MiB (+99.0%)** |
+| create-t3-turbo | default | CI cold | rss_mib | rolling 5-run median | **142.8 MiB → 270.3 MiB (+89.2%)** |
+| create-t3-turbo | default | CI warm | wall_ms | prev (2026-12-28-daily) | **136 ms → 907 ms (+566.9%)** |
+| create-t3-turbo | default | CI warm | rss_mib | prev (2026-12-28-daily) | **62.2 MiB → 76.8 MiB (+23.5%)** |
+| create-t3-turbo | default | CI warm | wall_ms | rolling 5-run median | **194 ms → 907 ms (+367.5%)** |
 
 ## Head-to-Head Summary (Product Defaults)
 
 ### T3 App (25 direct deps)
 
-| State | LPM nightly (ms / vs 2026-12-27-weekly) | LPM stable (ms) | Bun (ms) | pnpm 12 (ms) | pnpm 13 global (ms) | Aube (ms) | Nightly / Bun | Nightly / pnpm13 |
+| State | LPM nightly (ms / vs 2026-12-28-daily) | LPM stable (ms) | Bun (ms) | pnpm 12 (ms) | pnpm 13 global (ms) | Aube (ms) | Nightly / Bun | Nightly / pnpm13 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| First install | 777 (+6.1%) | 743 | 872 | 1,659 | 1,763 | 4,053 | 0.89× | 0.44× |
-| Fresh / warm | 47 (+2.2%) | 51 | 115 | 254 | 193 | 294 | 0.41× | 0.24× |
-| Stale cache (2h) | 185 (+18.6%) | 182 | 265 | 249 | 187 | Unsup. | 0.70× | 0.99× |
-| Expired meta | 167 (+8.4%) | 168 | 255 | 350 | 299 | Unsup. | 0.65× | 0.56× |
-| CI cold | 624 (+1.8%) | 587 | 704 | 1,464 | 1,411 | 907 | 0.89× | 0.44× |
-| CI warm | 28 (0.0%) | 33 | 89 | 177 | 75 | 123 | 0.31× | 0.37× |
-| Installed / cache gone | 7 (0.0%) | 7 | 9 | 16 | 815 | 7 | 0.78× | 0.01× |
-| Up to date | 7 (0.0%) | 7 | 9 | 15 | 76 | 8 | 0.78× | 0.09× |
+| First install | 702 (-9.7%) | 719 | 845 | 1,745 | 1,740 | 4,133 | 0.83× | 0.40× |
+| Fresh / warm | 89 (+89.4%) | 48 | 117 | 251 | 186 | 287 | 0.76× | 0.48× |
+| Stale cache (2h) | 182 (-1.6%) | 150 | 254 | 251 | 184 | Unsup. | 0.72× | 0.99× |
+| Expired meta | 201 (+20.4%) | 182 | 252 | 368 | 270 | Unsup. | 0.80× | 0.74× |
+| CI cold | 600 (-3.8%) | 584 | 620 | 1,543 | 1,376 | 884 | 0.97× | 0.44× |
+| CI warm | 72 (+157.1%) | 32 | 84 | 179 | 71 | 115 | 0.86× | 1.01× |
+| Installed / cache gone | 7 (0.0%) | 7 | 9 | 15 | 790 | 8 | 0.78× | 0.01× |
+| Up to date | 7 (0.0%) | 6 | 8 | 15 | 73 | 8 | 0.88× | 0.10× |
 
 ### Peer-Heavy Storybook + Radix (62 direct deps)
 
-| State | LPM nightly (ms / vs 2026-12-27-weekly) | LPM stable (ms) | Bun (ms) | pnpm 12 (ms) | pnpm 13 global (ms) | Aube (ms) | Nightly / Bun | Nightly / pnpm13 |
+| State | LPM nightly (ms / vs 2026-12-28-daily) | LPM stable (ms) | Bun (ms) | pnpm 12 (ms) | pnpm 13 global (ms) | Aube (ms) | Nightly / Bun | Nightly / pnpm13 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| First install | 1,193 (+4.5%) | 1,191 | 953 | 1,618 | 1,734 | 1,359 | 1.25× | 0.69× |
-| Fresh / warm | 123 (-3.9%) | 139 | 130 | 464 | 337 | 448 | 0.95× | 0.36× |
-| Stale cache (2h) | 304 (-17.2%) | 299 | 483 | 459 | 344 | Unsup. | 0.63× | 0.88× |
-| Expired meta | 295 (+7.7%) | 292 | 451 | 653 | 511 | Unsup. | 0.65× | 0.58× |
-| CI cold | 617 (-2.4%) | 634 | 464 | 1,431 | 1,503 | 674 | 1.33× | 0.41× |
-| CI warm | 45 (-4.3%) | 65 | 86 | 299 | 103 | 206 | 0.52× | 0.44× |
-| Installed / cache gone | 7 (-12.5%) | 7 | 17 | 16 | 1,918 | 10 | 0.41× | 0.00× |
-| Up to date | 7 (-12.5%) | 7 | 17 | 15 | 104 | 10 | 0.41× | 0.07× |
+| First install | 946 (-20.7%) | 1,124 | 1,012 | 2,010 | 2,191 | 1,918 | 0.93× | 0.43× |
+| Fresh / warm | 255 (+107.3%) | 146 | 128 | 498 | 384 | 630 | 1.99× | 0.66× |
+| Stale cache (2h) | 406 (+33.6%) | 366 | 436 | 483 | 371 | Unsup. | 0.93× | 1.09× |
+| Expired meta | 385 (+30.5%) | 291 | 406 | 662 | 552 | Unsup. | 0.95× | 0.70× |
+| CI cold | 593 (-3.9%) | 643 | 470 | 1,256 | 1,290 | 701 | 1.26× | 0.46× |
+| CI warm | 187 (+315.6%) | 69 | 89 | 307 | 112 | 226 | 2.10× | 1.67× |
+| Installed / cache gone | 9 (+28.6%) | 7 | 20 | 17 | 1,581 | 10 | 0.45× | 0.01× |
+| Up to date | 9 (+28.6%) | 7 | 19 | 17 | 119 | 11 | 0.47× | 0.08× |
 
 ### Monorepo create-t3-turbo (14 workspace packages + catalogs)
 
-| State | LPM nightly (ms / vs 2026-12-27-weekly) | LPM stable (ms) | Bun (ms) | pnpm 12 (ms) | pnpm 13 global (ms) | Aube (ms) | Nightly / Bun | Nightly / pnpm13 |
+| State | LPM nightly (ms / vs 2026-12-28-daily) | LPM stable (ms) | Bun (ms) | pnpm 12 (ms) | pnpm 13 global (ms) | Aube (ms) | Nightly / Bun | Nightly / pnpm13 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| First install | 2,928 (-6.7%) | 3,118 | 2,754 | 5,904 | 6,466 | 6,870 | 1.06× | 0.45× |
-| Fresh / warm | 319 (-5.6%) | 337 | 796 | 1,434 | 778 | 1,344 | 0.40× | 0.41× |
-| Stale cache (2h) | 799 (-9.7%) | 718 | 1,333 | 1,481 | 792 | Unsup. | 0.60× | 1.01× |
-| Expired meta | 783 (-6.5%) | 669 | 1,383 | 2,301 | 1,702 | Unsup. | 0.57× | 0.46× |
-| CI cold | 2,118 (-13.6%) | 2,248 | 1,833 | 3,431 | 3,587 | 2,345 | 1.16× | 0.59× |
-| CI warm | 136 (-2.2%) | 181 | 689 | 1,128 | 234 | 691 | 0.20× | 0.58× |
-| Installed / cache gone | 13 (+8.3%) | 13 | 30 | 18 | 2,929 | 11 | 0.43× | 0.00× |
-| Up to date | 8 (0.0%) | 8 | 30 | 17 | 232 | 12 | 0.27× | 0.03× |
+| First install | 3,101 (+5.9%) | 3,185 | 2,912 | 6,407 | 7,036 | 7,934 | 1.06× | 0.44× |
+| Fresh / warm | 1,064 (+233.5%) | 365 | 809 | 1,539 | 855 | 1,620 | 1.32× | 1.24× |
+| Stale cache (2h) | 1,474 (+84.5%) | 761 | 1,376 | 1,551 | 874 | Unsup. | 1.07× | 1.69× |
+| Expired meta | 1,496 (+91.1%) | 753 | 1,399 | 2,428 | 1,754 | Unsup. | 1.07× | 0.85× |
+| CI cold | 2,424 (+14.4%) | 2,384 | 1,929 | 3,906 | 4,020 | 2,502 | 1.26× | 0.60× |
+| CI warm | 907 (+566.9%) | 190 | 707 | 1,178 | 254 | 719 | 1.28× | 3.57× |
+| Installed / cache gone | 10 (-23.1%) | 13 | 32 | 19 | 3,072 | 12 | 0.31× | 0.00× |
+| Up to date | 10 (+25.0%) | 9 | 31 | 23 | 250 | 13 | 0.32× | 0.04× |
 
 ---
 
@@ -63,9 +98,9 @@ Generated at `2026-12-28T12:54:43.410Z` · Mode: **daily** · Runner: `ubuntu-24
 
 | Cell | Elapsed (min) | next-16.1.0.tgz (Mbps) | drizzle-orm-0.41.0.tgz (Mbps) |
 | --- | ---: | ---: | ---: |
-| create-t3-turbo-default | 68.3 | 1896.5 | 130.4 |
-| peer-heavy-storybook-default | 84.3 | 1816.7 | 124.2 |
-| t3-install-default | 60.3 | 1913.2 | 130.9 |
+| create-t3-turbo-default | 74.8 | 1792.9 | 129.4 |
+| peer-heavy-storybook-default | 90.9 | 1689.4 | 124.8 |
+| t3-install-default | 59 | 1268.6 | 187.5 |
 
 ---
 
@@ -77,41 +112,41 @@ Generated at `2026-12-28T12:54:43.410Z` · Mode: **daily** · Runner: `ubuntu-24
 
 | Manager | First install | Fresh / warm | Stale cache (2h) | Expired meta | CI cold | CI warm | Installed / cache gone | Up to date |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| LPM (nightly) | 777 | 47 | 185 | 167 | 624 | 28 | 7 | 7 |
-| LPM (stable) | 743 | 51 | 182 | 168 | 587 | 33 | 7 | 7 |
-| Bun | 872 | 115 | 265 | 255 | 704 | 89 | 9 | 9 |
-| pnpm 12 | 1,659 | 254 | 249 | 350 | 1,464 | 177 | 16 | 15 |
-| pnpm 13 (global) | 1,763 | 193 | 187 | 299 | 1,411 | 75 | 815 | 76 |
-| npm | 17,541 | 9,348 | 11,331 | 11,482 | 8,437 | 6,773 | 1,050 | 731 |
-| Nub | 4,813 | 996 | Unsupported | Unsupported | 1,216 | 171 | 17 | 18 |
-| Deno | 3,190 | 294 | Unsupported | Unsupported | 1,938 | 166 | 15 | 16 |
-| vlt | 6,872 | 635 | Unsupported | Unsupported | 2,179 | 527 | 260 | 259 |
-| UPM | 4,475 | 296 | Unsupported | Unsupported | 4,160 | 203 | 39 | 39 |
-| Yarn 6 | 3,197 | 901 | Unsupported | Unsupported | 1,685 | 396 | 1,566 | 9 |
-| Aube | 4,053 | 294 | Unsupported | Unsupported | 907 | 123 | 7 | 8 |
+| LPM (nightly) | 702 | 89 | 182 | 201 | 600 | 72 | 7 | 7 |
+| LPM (stable) | 719 | 48 | 150 | 182 | 584 | 32 | 7 | 6 |
+| Bun | 845 | 117 | 254 | 252 | 620 | 84 | 9 | 8 |
+| pnpm 12 | 1,745 | 251 | 251 | 368 | 1,543 | 179 | 15 | 15 |
+| pnpm 13 (global) | 1,740 | 186 | 184 | 270 | 1,376 | 71 | 790 | 73 |
+| npm | 17,095 | 9,136 | 10,837 | 10,969 | 8,250 | 6,575 | 1,002 | 664 |
+| Nub | 4,650 | 968 | Unsupported | Unsupported | 1,166 | 175 | 17 | 17 |
+| Deno | 3,365 | 296 | Unsupported | Unsupported | 1,472 | 172 | 15 | 15 |
+| vlt | 6,679 | 613 | Unsupported | Unsupported | 2,195 | 521 | 257 | 258 |
+| UPM | 3,495 | 292 | Unsupported | Unsupported | 2,534 | 206 | 38 | 38 |
+| Yarn 6 | 3,297 | 893 | Unsupported | Unsupported | 1,628 | 388 | 1,449 | 9 |
+| Aube | 4,133 | 287 | Unsupported | Unsupported | 884 | 115 | 8 | 8 |
 
 **Median peak RSS (MiB)**
 
 | Manager | First install | Fresh / warm | Stale cache (2h) | Expired meta | CI cold | CI warm | Installed / cache gone | Up to date |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| LPM (nightly) | 102.4 | 39.1 | 47.2 | 46.7 | 83.9 | 29.4 | 15.7 | 15.7 |
-| LPM (stable) | 104.2 | 39.7 | 48 | 48.1 | 90.3 | 30.3 | 15.9 | 15.9 |
-| Bun | 196.6 | 61.2 | 72.8 | 73.5 | 79.1 | 20.8 | 19.6 | 19.3 |
-| pnpm 12 | 426.4 | 321.5 | 320.4 | 300.9 | 437.2 | 123.8 | 36.1 | 36.1 |
-| pnpm 13 (global) | 762.6 | 485.7 | 477.6 | 485.1 | 680.1 | 154 | 358.6 | 167.1 |
-| npm | 498.2 | 843.5 | 844.4 | 843.7 | 449.8 | 755.5 | 180.2 | 155.5 |
-| Nub | 1,177.6 | 499.6 | Unsupported | Unsupported | 849.3 | 115.3 | 33 | 32.9 |
-| Deno | 745 | 223.1 | Unsupported | Unsupported | 495.9 | 31.4 | 26.4 | 26.3 |
-| vlt | 969 | 147.1 | Unsupported | Unsupported | 712.7 | 118.1 | 96.9 | 96.8 |
-| UPM | 786 | 135.1 | Unsupported | Unsupported | 548.5 | 113.3 | 51.4 | 51.4 |
-| Yarn 6 | 1,009.2 | 470.3 | Unsupported | Unsupported | 675.1 | 247.6 | 682.5 | 15.8 |
-| Aube | 737 | 428.7 | Unsupported | Unsupported | 361.1 | 101.9 | 23.7 | 22.1 |
+| LPM (nightly) | 163.4 | 37.1 | 46.9 | 46.4 | 227.7 | 29.5 | 15.8 | 15.8 |
+| LPM (stable) | 106 | 39.4 | 47.6 | 47.5 | 89.3 | 30.3 | 15.9 | 15.9 |
+| Bun | 197.5 | 61.3 | 73.9 | 73.8 | 85.7 | 20.7 | 19.6 | 19.6 |
+| pnpm 12 | 447.5 | 315.8 | 311.2 | 299.3 | 395.2 | 124 | 36.1 | 36.1 |
+| pnpm 13 (global) | 771.6 | 448.2 | 486.6 | 441.6 | 720.3 | 153.9 | 352.4 | 164.9 |
+| npm | 517 | 844.1 | 843.9 | 844.1 | 460.1 | 753.8 | 180.8 | 155.8 |
+| Nub | 1,174.1 | 497.5 | Unsupported | Unsupported | 881.4 | 121.3 | 32.9 | 32.9 |
+| Deno | 765.9 | 223.1 | Unsupported | Unsupported | 517.4 | 31.3 | 26.4 | 26.4 |
+| vlt | 1,071.5 | 147 | Unsupported | Unsupported | 708.2 | 118.3 | 96.8 | 97.3 |
+| UPM | 796.3 | 133.8 | Unsupported | Unsupported | 543.6 | 110.6 | 51.4 | 51.4 |
+| Yarn 6 | 1,051.4 | 491.9 | Unsupported | Unsupported | 682.8 | 246.6 | 671.3 | 15.8 |
+| Aube | 904.6 | 563.3 | Unsupported | Unsupported | 363.3 | 103.9 | 23.8 | 24.4 |
 
 **Median `node_modules` entries (lstat, symlinks not followed)**
 
 | Manager | First install | Fresh / warm | Stale cache (2h) | Expired meta | CI cold | CI warm | Installed / cache gone | Up to date |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| LPM (nightly) | 40 | 40 | 40 | 40 | 40 | 40 | 40 | 40 |
+| LPM (nightly) | 20,640 | 20,640 | 20,640 | 20,640 | 20,640 | 20,640 | 20,640 | 20,640 |
 | LPM (stable) | 40 | 40 | 40 | 40 | 40 | 40 | 40 | 40 |
 | Bun | 20,159 | 20,159 | 20,159 | 20,159 | 20,159 | 20,159 | 20,159 | 20,159 |
 | pnpm 12 | 20,710 | 20,710 | 20,710 | 20,710 | 20,710 | 20,710 | 20,710 | 20,710 |
@@ -124,7 +159,7 @@ Generated at `2026-12-28T12:54:43.410Z` · Mode: **daily** · Runner: `ubuntu-24
 | Yarn 6 | 20,314 | 20,314 | Unsupported | Unsupported | 20,314 | 20,314 | 20,314 | 20,314 |
 | Aube | 20,808 | 20,808 | Unsupported | Unsupported | 20,618 | 20,618 | 20,808 | 20,808 |
 
-_Artifacts: [summary.md](suites/2026-12-28-daily/runs/t3-install-default/summary.md) · [summary.json](suites/2026-12-28-daily/runs/t3-install-default/summary.json) · [plan.json](suites/2026-12-28-daily/runs/t3-install-default/plan.json)_
+_Artifacts: [summary.md](suites/2026-12-30-daily/runs/t3-install-default/summary.md) · [summary.json](suites/2026-12-30-daily/runs/t3-install-default/summary.json) · [plan.json](suites/2026-12-30-daily/runs/t3-install-default/plan.json)_
 
 ---
 
@@ -136,54 +171,54 @@ _Artifacts: [summary.md](suites/2026-12-28-daily/runs/t3-install-default/summary
 
 | Manager | First install | Fresh / warm | Stale cache (2h) | Expired meta | CI cold | CI warm | Installed / cache gone | Up to date |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| LPM (nightly) | 1,193 | 123 | 304 | 295 | 617 | 45 | 7 | 7 |
-| LPM (stable) | 1,191 | 139 | 299 | 292 | 634 | 65 | 7 | 7 |
-| Bun | 953 | 130 | 483 | 451 | 464 | 86 | 17 | 17 |
-| pnpm 12 | 1,618 | 464 | 459 | 653 | 1,431 | 299 | 16 | 15 |
-| pnpm 13 (global) | 1,734 | 337 | 344 | 511 | 1,503 | 103 | 1,918 | 104 |
-| npm | 26,118 | 12,280 | 18,110 | 17,950 | 10,073 | 5,440 | 4,098 | 1,155 |
-| Nub | 3,858 | 1,751 | Unsupported | Unsupported | 1,203 | 260 | 23 | 23 |
-| Deno | 2,520 | 426 | Unsupported | Unsupported | 1,529 | 243 | 137 | 32 |
-| vlt | 6,697 | 1,144 | Unsupported | Unsupported | 1,863 | 810 | 258 | 256 |
-| UPM | 3,824 | 571 | Unsupported | Unsupported | 1,998 | 343 | 40 | 39 |
-| Yarn 6 | 2,604 | 981 | Unsupported | Unsupported | 975 | 345 | 726 | 17 |
-| Aube | 1,359 | 448 | Unsupported | Unsupported | 674 | 206 | 10 | 10 |
+| LPM (nightly) | 946 | 255 | 406 | 385 | 593 | 187 | 9 | 9 |
+| LPM (stable) | 1,124 | 146 | 366 | 291 | 643 | 69 | 7 | 7 |
+| Bun | 1,012 | 128 | 436 | 406 | 470 | 89 | 20 | 19 |
+| pnpm 12 | 2,010 | 498 | 483 | 662 | 1,256 | 307 | 17 | 17 |
+| pnpm 13 (global) | 2,191 | 384 | 371 | 552 | 1,290 | 112 | 1,581 | 119 |
+| npm | 26,737 | 13,060 | 18,388 | 18,243 | 10,731 | 5,877 | 4,214 | 1,213 |
+| Nub | 3,733 | 1,626 | Unsupported | Unsupported | 1,229 | 268 | 26 | 24 |
+| Deno | 2,684 | 446 | Unsupported | Unsupported | 1,596 | 229 | 140 | 34 |
+| vlt | 7,102 | 1,180 | Unsupported | Unsupported | 1,924 | 825 | 272 | 262 |
+| UPM | 3,581 | 579 | Unsupported | Unsupported | 2,036 | 367 | 41 | 43 |
+| Yarn 6 | 2,647 | 999 | Unsupported | Unsupported | 964 | 358 | 749 | 18 |
+| Aube | 1,918 | 630 | Unsupported | Unsupported | 701 | 226 | 10 | 11 |
 
 **Median peak RSS (MiB)**
 
 | Manager | First install | Fresh / warm | Stale cache (2h) | Expired meta | CI cold | CI warm | Installed / cache gone | Up to date |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| LPM (nightly) | 172 | 63.8 | 104.4 | 104.8 | 98.3 | 34.9 | 15.5 | 15.4 |
-| LPM (stable) | 187.5 | 64.3 | 104.7 | 106 | 100.1 | 35.1 | 15.6 | 15.8 |
-| Bun | 249.5 | 111 | 139.2 | 138.4 | 63.6 | 22.1 | 20.7 | 20.6 |
-| pnpm 12 | 554.9 | 493.1 | 462.8 | 428.7 | 449.4 | 150.3 | 36 | 36 |
-| pnpm 13 (global) | 994.2 | 690.5 | 683.9 | 607.5 | 755.6 | 180.2 | 477.9 | 203.2 |
-| npm | 573.3 | 762.2 | 764.3 | 762.8 | 458.8 | 625.1 | 264.9 | 219.7 |
-| Nub | 2,324.4 | 1,006.2 | Unsupported | Unsupported | 1,669.1 | 131.3 | 39.5 | 41.5 |
-| Deno | 524.9 | 333.8 | Unsupported | Unsupported | 213.8 | 35.5 | 37.9 | 31.9 |
-| vlt | 988.2 | 209.3 | Unsupported | Unsupported | 455.2 | 149.3 | 96.8 | 97.3 |
-| UPM | 886.5 | 199.7 | Unsupported | Unsupported | 412.4 | 109.7 | 52.2 | 52.2 |
-| Yarn 6 | 1,028 | 383.8 | Unsupported | Unsupported | 314.2 | 124 | 339.3 | 25.5 |
-| Aube | 901.8 | 560.9 | Unsupported | Unsupported | 359.3 | 113.7 | 26.1 | 26.1 |
+| LPM (nightly) | 164.9 | 46.1 | 74 | 77.1 | 113.1 | 35.4 | 15.7 | 15.7 |
+| LPM (stable) | 187.1 | 64.3 | 105.6 | 104.8 | 102.2 | 35.2 | 15.6 | 15.8 |
+| Bun | 245.5 | 111.5 | 133.1 | 136.2 | 61.1 | 22.1 | 20.6 | 20.6 |
+| pnpm 12 | 562.1 | 478.8 | 507.1 | 422 | 393.6 | 152.1 | 35.9 | 35.9 |
+| pnpm 13 (global) | 971.1 | 722.4 | 721.4 | 603.8 | 737.3 | 182 | 405.2 | 199.2 |
+| npm | 558.5 | 757.3 | 731.6 | 763.8 | 451 | 613.9 | 265.2 | 220.9 |
+| Nub | 2,119.2 | 1,004.1 | Unsupported | Unsupported | 1,656.4 | 129.4 | 39.5 | 41.5 |
+| Deno | 584.2 | 339.8 | Unsupported | Unsupported | 198.2 | 35.5 | 37.9 | 31.8 |
+| vlt | 1,012.8 | 210.3 | Unsupported | Unsupported | 433.5 | 149.8 | 97.1 | 97.1 |
+| UPM | 856.8 | 205.1 | Unsupported | Unsupported | 409.6 | 112.4 | 51.9 | 52.2 |
+| Yarn 6 | 1,025.3 | 378.2 | Unsupported | Unsupported | 325 | 123.4 | 323.5 | 25.6 |
+| Aube | 1,464 | 896.3 | Unsupported | Unsupported | 359.4 | 119.7 | 26.1 | 23.5 |
 
 **Median `node_modules` entries (lstat, symlinks not followed)**
 
 | Manager | First install | Fresh / warm | Stale cache (2h) | Expired meta | CI cold | CI warm | Installed / cache gone | Up to date |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| LPM (nightly) | 80 | 80 | 80 | 80 | 80 | 80 | 80 | 80 |
+| LPM (nightly) | 26,936 | 26,936 | 26,936 | 26,936 | 26,936 | 26,936 | 26,936 | 26,936 |
 | LPM (stable) | 80 | 80 | 80 | 80 | 80 | 80 | 80 | 80 |
-| Bun | 24,528 | 24,528 | 24,528 | 24,528 | 24,528 | 24,528 | 24,528 | 24,528 |
-| pnpm 12 | 27,230 | 27,230 | 27,230 | 27,230 | 27,230 | 27,230 | 27,230 | 27,230 |
-| pnpm 13 (global) | 570 | 570 | 570 | 570 | 570 | 570 | 570 | 570 |
-| npm | 24,314 | 24,314 | 24,314 | 24,314 | 24,314 | 24,314 | 24,314 | 24,314 |
-| Nub | 26,839 | 26,839 | Unsupported | Unsupported | 26,839 | 26,839 | 26,839 | 26,839 |
-| Deno | 26,892 | 26,892 | Unsupported | Unsupported | 26,892 | 26,892 | 26,892 | 26,892 |
-| vlt | 27,143 | 27,143 | Unsupported | Unsupported | 27,143 | 27,143 | 27,143 | 27,143 |
-| UPM | 26,986 | 26,986 | Unsupported | Unsupported | 26,986 | 26,986 | 26,986 | 26,986 |
-| Yarn 6 | 25,015 | 25,015 | Unsupported | Unsupported | 25,015 | 25,015 | 25,015 | 25,015 |
-| Aube | 26,837 | 26,837 | Unsupported | Unsupported | 26,762 | 26,762 | 26,837 | 26,837 |
+| Bun | 24,667 | 24,667 | 24,667 | 24,667 | 24,667 | 24,667 | 24,667 | 24,667 |
+| pnpm 12 | 27,375 | 27,375 | 27,375 | 27,375 | 27,375 | 27,375 | 27,375 | 27,375 |
+| pnpm 13 (global) | 571 | 571 | 571 | 571 | 571 | 571 | 571 | 571 |
+| npm | 24,453 | 24,453 | 24,453 | 24,453 | 24,453 | 24,453 | 24,453 | 24,453 |
+| Nub | 26,984 | 26,984 | Unsupported | Unsupported | 26,984 | 26,984 | 26,984 | 26,984 |
+| Deno | 27,042 | 27,042 | Unsupported | Unsupported | 27,042 | 27,042 | 27,042 | 27,042 |
+| vlt | 27,288 | 27,288 | Unsupported | Unsupported | 27,288 | 27,288 | 27,288 | 27,288 |
+| UPM | 27,131 | 27,131 | Unsupported | Unsupported | 27,131 | 27,131 | 27,131 | 27,131 |
+| Yarn 6 | 25,160 | 25,160 | Unsupported | Unsupported | 25,160 | 25,160 | 25,160 | 25,160 |
+| Aube | 26,982 | 26,982 | Unsupported | Unsupported | 26,907 | 26,907 | 26,982 | 26,982 |
 
-_Artifacts: [summary.md](suites/2026-12-28-daily/runs/peer-heavy-storybook-default/summary.md) · [summary.json](suites/2026-12-28-daily/runs/peer-heavy-storybook-default/summary.json) · [plan.json](suites/2026-12-28-daily/runs/peer-heavy-storybook-default/plan.json)_
+_Artifacts: [summary.md](suites/2026-12-30-daily/runs/peer-heavy-storybook-default/summary.md) · [summary.json](suites/2026-12-30-daily/runs/peer-heavy-storybook-default/summary.json) · [plan.json](suites/2026-12-30-daily/runs/peer-heavy-storybook-default/plan.json)_
 
 ---
 
@@ -195,54 +230,54 @@ _Artifacts: [summary.md](suites/2026-12-28-daily/runs/peer-heavy-storybook-defau
 
 | Manager | First install | Fresh / warm | Stale cache (2h) | Expired meta | CI cold | CI warm | Installed / cache gone | Up to date |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| LPM (nightly) | 2,928 | 319 | 799 | 783 | 2,118 | 136 | 13 | 8 |
-| LPM (stable) | 3,118 | 337 | 718 | 669 | 2,248 | 181 | 13 | 8 |
-| Bun | 2,754 | 796 | 1,333 | 1,383 | 1,833 | 689 | 30 | 30 |
-| pnpm 12 | 5,904 | 1,434 | 1,481 | 2,301 | 3,431 | 1,128 | 18 | 17 |
-| pnpm 13 (global) | 6,466 | 778 | 792 | 1,702 | 3,587 | 234 | 2,929 | 232 |
+| LPM (nightly) | 3,101 | 1,064 | 1,474 | 1,496 | 2,424 | 907 | 10 | 10 |
+| LPM (stable) | 3,185 | 365 | 761 | 753 | 2,384 | 190 | 13 | 9 |
+| Bun | 2,912 | 809 | 1,376 | 1,399 | 1,929 | 707 | 32 | 31 |
+| pnpm 12 | 6,407 | 1,539 | 1,551 | 2,428 | 3,906 | 1,178 | 19 | 23 |
+| pnpm 13 (global) | 7,036 | 855 | 874 | 1,754 | 4,020 | 254 | 3,072 | 250 |
 | npm | Blocked | Blocked | Blocked | Blocked | Blocked | Blocked | Blocked | Blocked |
-| Nub | 9,378 | Blocked | Unsupported | Unsupported | Blocked | Blocked | Blocked | Blocked |
+| Nub | 9,757 | Blocked | Unsupported | Unsupported | Blocked | Blocked | Blocked | Blocked |
 | Deno | Blocked | Blocked | Unsupported | Unsupported | Blocked | Blocked | Blocked | Blocked |
 | vlt | Blocked | Blocked | Unsupported | Unsupported | Blocked | Blocked | Blocked | Blocked |
 | UPM | Blocked | Blocked | Unsupported | Unsupported | Blocked | Blocked | Blocked | Blocked |
 | Yarn 6 | Blocked | Blocked | Unsupported | Unsupported | Blocked | Blocked | Blocked | Blocked |
-| Aube | 6,870 | 1,344 | Unsupported | Unsupported | 2,345 | 691 | 11 | 12 |
+| Aube | 7,934 | 1,620 | Unsupported | Unsupported | 2,502 | 719 | 12 | 13 |
 
 **Median peak RSS (MiB)**
 
 | Manager | First install | Fresh / warm | Stale cache (2h) | Expired meta | CI cold | CI warm | Installed / cache gone | Up to date |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| LPM (nightly) | 254.4 | 117.1 | 147.5 | 148 | 135.8 | 62.2 | 18.7 | 17.9 |
-| LPM (stable) | 276.6 | 113.8 | 154.4 | 152.5 | 164.4 | 74.1 | 19.6 | 18.8 |
-| Bun | 427.5 | 187.2 | 205.7 | 204.1 | 266.9 | 26.5 | 24.9 | 25.1 |
-| pnpm 12 | 752 | 843.5 | 851.2 | 687.1 | 630.3 | 224.6 | 40.9 | 40.9 |
-| pnpm 13 (global) | 1,322.9 | 1,226.8 | 1,208.5 | 995 | 1,079.2 | 296.4 | 585 | 318.7 |
+| LPM (nightly) | 301.4 | 91.4 | 232.6 | 239.2 | 270.3 | 76.8 | 17.7 | 17.7 |
+| LPM (stable) | 277.4 | 113.9 | 153 | 151.1 | 162.1 | 75.7 | 19.6 | 18.7 |
+| Bun | 459.2 | 187.1 | 204.8 | 205.8 | 253.1 | 26.6 | 24.9 | 25.1 |
+| pnpm 12 | 778.1 | 1,034.3 | 874.9 | 711.6 | 668.9 | 222.3 | 41.1 | 43.9 |
+| pnpm 13 (global) | 1,298 | 1,162.7 | 1,216.1 | 1,050.6 | 1,117.9 | 304.1 | 602 | 318.5 |
 | npm | Blocked | Blocked | Blocked | Blocked | Blocked | Blocked | Blocked | Blocked |
-| Nub | 3,958.3 | Blocked | Unsupported | Unsupported | Blocked | Blocked | Blocked | Blocked |
+| Nub | 3,950.3 | Blocked | Unsupported | Unsupported | Blocked | Blocked | Blocked | Blocked |
 | Deno | Blocked | Blocked | Unsupported | Unsupported | Blocked | Blocked | Blocked | Blocked |
 | vlt | Blocked | Blocked | Unsupported | Unsupported | Blocked | Blocked | Blocked | Blocked |
 | UPM | Blocked | Blocked | Unsupported | Unsupported | Blocked | Blocked | Blocked | Blocked |
 | Yarn 6 | Blocked | Blocked | Unsupported | Unsupported | Blocked | Blocked | Blocked | Blocked |
-| Aube | 1,961.1 | 1,280.5 | Unsupported | Unsupported | 473.2 | 183.2 | 25.4 | 25.4 |
+| Aube | 2,566.4 | 1,677.5 | Unsupported | Unsupported | 457.4 | 175.2 | 25.4 | 25.2 |
 
 **Median `node_modules` entries (lstat, symlinks not followed)**
 
 | Manager | First install | Fresh / warm | Stale cache (2h) | Expired meta | CI cold | CI warm | Installed / cache gone | Up to date |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| LPM (nightly) | 344 | 344 | 344 | 344 | 344 | 344 | 344 | 344 |
+| LPM (nightly) | 98,599 | 98,599 | 98,599 | 98,599 | 98,599 | 98,599 | 98,599 | 98,599 |
 | LPM (stable) | 344 | 344 | 344 | 344 | 344 | 344 | 344 | 344 |
-| Bun | 87,306 | 87,316 | 87,312 | 87,312 | 87,319 | 87,314 | 87,309 | 87,318 |
-| pnpm 12 | 99,575 | 99,575 | 99,575 | 99,575 | 99,575 | 99,575 | 99,575 | 99,575 |
-| pnpm 13 (global) | 1,549 | 1,549 | 1,549 | 1,549 | 1,549 | 1,549 | 1,549 | 1,549 |
+| Bun | 87,469 | 87,480 | 87,471 | 87,479 | 87,484 | 87,480 | 87,468 | 87,472 |
+| pnpm 12 | 99,775 | 99,775 | 99,775 | 99,775 | 99,775 | 99,775 | 99,775 | 99,775 |
+| pnpm 13 (global) | 1,551 | 1,551 | 1,551 | 1,551 | 1,551 | 1,551 | 1,551 | 1,551 |
 | npm | Blocked | Blocked | Blocked | Blocked | Blocked | Blocked | Blocked | Blocked |
-| Nub | 86,433 | Blocked | Unsupported | Unsupported | Blocked | Blocked | Blocked | Blocked |
+| Nub | 86,608 | Blocked | Unsupported | Unsupported | Blocked | Blocked | Blocked | Blocked |
 | Deno | Blocked | Blocked | Unsupported | Unsupported | Blocked | Blocked | Blocked | Blocked |
 | vlt | Blocked | Blocked | Unsupported | Unsupported | Blocked | Blocked | Blocked | Blocked |
 | UPM | Blocked | Blocked | Unsupported | Unsupported | Blocked | Blocked | Blocked | Blocked |
 | Yarn 6 | Blocked | Blocked | Unsupported | Unsupported | Blocked | Blocked | Blocked | Blocked |
-| Aube | 86,691 | 86,691 | Unsupported | Unsupported | 86,382 | 86,382 | 86,691 | 86,691 |
+| Aube | 86,866 | 86,866 | Unsupported | Unsupported | 86,557 | 86,557 | 86,866 | 86,866 |
 
-_Artifacts: [summary.md](suites/2026-12-28-daily/runs/create-t3-turbo-default/summary.md) · [summary.json](suites/2026-12-28-daily/runs/create-t3-turbo-default/summary.json) · [plan.json](suites/2026-12-28-daily/runs/create-t3-turbo-default/plan.json)_
+_Artifacts: [summary.md](suites/2026-12-30-daily/runs/create-t3-turbo-default/summary.md) · [summary.json](suites/2026-12-30-daily/runs/create-t3-turbo-default/summary.json) · [plan.json](suites/2026-12-30-daily/runs/create-t3-turbo-default/plan.json)_
 
 ---
 
@@ -250,7 +285,7 @@ _Artifacts: [summary.md](suites/2026-12-28-daily/runs/create-t3-turbo-default/su
 
 | Manager | Pinned release | Reported `--version` | Binary SHA-256 |
 | --- | --- | --- | --- |
-| LPM (nightly) | `v0.92.0-nightly.20261227.327.1db9551` | lpm 0.92.0-nightly.20261227.327.1db9551 | `c28e7a1ed6778fce…` |
+| LPM (nightly) | `v0.92.0-nightly.20261230.330.90d1e1a` | lpm 0.92.0-nightly.20261230.330.90d1e1a | `4f2b86e140f61403…` |
 | LPM (stable) | `v0.91.0` | lpm 0.91.0 | `a42fe02b72dcc0ac…` |
 | Bun | `bun-v1.5.0` | 1.5.0 | `7f88e16aa5cf5a68…` |
 | pnpm 12 | `12.31.0` | 12.31.0 | `aa00bf6bf915f96d…` |
