@@ -1,5 +1,5 @@
 {
-  "resolved_at": "2026-12-30T10:44:48.594Z",
+  "resolved_at": "2026-12-31T10:54:57.612Z",
   "arch": "linux-arm64",
   "managers": {
     "lpm": {
@@ -51,13 +51,13 @@
     "pnpm13": {
       "source": "github-release",
       "repo": "pnpm/pnpm",
-      "version": "13.0.0-alpha.0",
+      "version": "13.0.0-alpha.1",
       "virtual_store_type": "global",
-      "published_at": "2026-12-11T15:00:26Z",
+      "published_at": "2026-12-30T22:13:06Z",
       "asset": {
         "name": "pnpm-linux-arm64.tar.gz",
-        "url": "https://github.com/pnpm/pnpm/releases/download/v13.0.0-alpha.0/pnpm-linux-arm64.tar.gz",
-        "size": 24232699
+        "url": "https://github.com/pnpm/pnpm/releases/download/v13.0.0-alpha.1/pnpm-linux-arm64.tar.gz",
+        "size": 27567828
       }
     },
     "npm": {
@@ -124,8 +124,8 @@
   "diff_from_previous": {
     "has_changes": true,
     "changed_managers": [
-      "lpm: v0.92.0-nightly.20261227.327.1db9551 -> v0.92.0-nightly.20261230.330.90d1e1a"
+      "pnpm13: 13.0.0-alpha.0 -> 13.0.0-alpha.1"
     ],
-    "reason": "lpm: v0.92.0-nightly.20261227.327.1db9551 -> v0.92.0-nightly.20261230.330.90d1e1a"
+    "reason": "pnpm13: 13.0.0-alpha.0 -> 13.0.0-alpha.1"
   }
 }
