@@ -1988,6 +1988,7 @@ function managerEnv(
     if (firewallToken !== undefined && ['monitor', 'enforce'].includes(firewallMode)) env.LPM_TOKEN = firewallToken;
     env.LPM_HOME = lpmHomeDir(root);
     env.LPM_STORE_VERSION = 'v2';
+    env.LPM_NO_UPDATE_CHECK = '1';
     if (firewallMode !== undefined) env.LPM_NPM_FIREWALL = firewallMode;
     if (timing) {
       env.LPM_TIMING_DETAIL = 'trace';
@@ -2253,6 +2254,9 @@ function summarizeTiming(rows) {
       manager,
       title: scenario.title,
       successful_samples: group.length,
+      resolve_ms: stats(group.map((row) => row.resolve_ms)),
+      fetch_ms: stats(group.map((row) => row.fetch_ms)),
+      link_ms: stats(group.map((row) => row.link_ms)),
       pipeline_wall_sum_ms: stats(group.map((row) => row.pipeline_wall_sum_ms)),
       pipeline_wall_max_ms: stats(group.map((row) => row.pipeline_wall_max_ms)),
       pipeline_wall_task_count: stats(group.map((row) => row.pipeline_wall_task_count)),
@@ -2342,12 +2346,19 @@ function renderMarkdown(plan, summary, timingSummary) {
     '| Scenario | Manager | Successes / attempts | Wall median / p95 | LPM/manager wall | RSS median / p95 | LPM/manager RSS | node_modules entries (median) | LPM resolve / fetch / link median |',
     '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
   ];
+  const timingByScenarioManager = new Map(
+    (timingSummary ?? []).map((entry) => [`${entry.scenario}\0${entry.manager}`, entry]),
+  );
   for (const row of summary) {
     for (const [index, manager] of plan.managers.entries()) {
       const result = row.managers[manager];
+      const timingRow = timingByScenarioManager.get(`${row.scenario}\0${manager}`);
+      const resolveMs = result.resolve_ms?.median ?? timingRow?.resolve_ms?.median;
+      const fetchMs = result.fetch_ms?.median ?? timingRow?.fetch_ms?.median;
+      const linkMs = result.link_ms?.median ?? timingRow?.link_ms?.median;
       const timing =
         isLpmManager(manager)
-          ? `${formatMs(result.resolve_ms?.median)} / ${formatMs(result.fetch_ms?.median)} / ${formatMs(result.link_ms?.median)}`
+          ? `${formatMs(resolveMs)} / ${formatMs(fetchMs)} / ${formatMs(linkMs)}`
           : 'n/a';
       const attempts = result.unsupported_samples > 0 && result.successful_samples === 0
         ? 'unsupported'
