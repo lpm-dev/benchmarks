@@ -92,6 +92,8 @@ const DEFAULT_SCENARIOS = DEFAULT_SCENARIO_IDS.map((id) => SCENARIOS_BY_ID.get(i
 const SUPPORTED_MANAGERS = [
   'lpm',
   'lpm-stable',
+  'lpm-hoisted',
+  'lpm-global',
   'lpm-monitor',
   'bun',
   'pnpm',
@@ -107,6 +109,8 @@ const SUPPORTED_MANAGERS = [
 const MIN_RELEASE_AGE_MANAGERS = new Set([
   'lpm',
   'lpm-stable',
+  'lpm-hoisted',
+  'lpm-global',
   'lpm-monitor',
   'bun',
   'pnpm',
@@ -304,6 +308,8 @@ const metadata = {
       ? ' Engine checks warning-only: LPM --no-engine-strict, pnpm engine-strict=false, npm npm_config_engine_strict=false.'
       : '') +
     (managers.includes('lpm-stable') ? ' lpm-stable benchmarks the latest stable LPM release alongside lpm (nightly).' : '') +
+    (managers.includes('lpm-hoisted') ? ' lpm-hoisted uses hoisted linker (--linker=hoisted) with an independent home/cache.' : '') +
+    (managers.includes('lpm-global') ? ' lpm-global uses global virtual store (--virtual-store=global) with an independent home/cache.' : '') +
     (managers.includes('lpm-monitor') ? ' lpm-monitor uses the same binary with monitor mode and an independent home/cache.' : ''),
   lpm_firewall_override: lpmFirewallMode,
   aube_trust_policy_override: aubeTrustPolicy,
@@ -1824,6 +1830,11 @@ function installCommand(
         '--no-security-summary',
         '--no-skills',
       ];
+      if (manager === 'lpm-hoisted') {
+        command.push('--linker=hoisted');
+      } else if (manager === 'lpm-global') {
+        command.push('--virtual-store=global');
+      }
       if (noEngineStrict) {
         command.push('--no-engine-strict');
       }
@@ -1854,6 +1865,11 @@ function installCommand(
       ];
       if (manager === 'pnpm13') {
         command.push('--config.virtual-store-type=global');
+      }
+      if (manager === 'lpm-hoisted') {
+        command.push('--linker=hoisted');
+      } else if (manager === 'lpm-global') {
+        command.push('--virtual-store=global');
       }
       if (noEngineStrict) {
         command.push('--config.engine-strict=false');
@@ -2717,7 +2733,14 @@ function managerBinary(manager) {
 }
 
 function baseManager(manager) {
-  if (manager === 'lpm-monitor' || manager === 'lpm-stable') return 'lpm';
+  if (
+    manager === 'lpm-monitor' ||
+    manager === 'lpm-stable' ||
+    manager === 'lpm-hoisted' ||
+    manager === 'lpm-global'
+  ) {
+    return 'lpm';
+  }
   if (manager === 'pnpm13') return 'pnpm';
   return manager;
 }
@@ -2728,7 +2751,14 @@ function isLpmManager(manager) {
 
 function firewallModeFor(manager) {
   if (manager === 'lpm-monitor') return 'monitor';
-  if (manager === 'lpm' || manager === 'lpm-stable') return lpmFirewallMode;
+  if (
+    manager === 'lpm' ||
+    manager === 'lpm-stable' ||
+    manager === 'lpm-hoisted' ||
+    manager === 'lpm-global'
+  ) {
+    return lpmFirewallMode;
+  }
   return undefined;
 }
 
@@ -3598,6 +3628,28 @@ function selfTest() {
   assert.ok(lpmMraCmd.includes('--policy=deny'));
   assert.ok(lpmMraCmd.includes('--no-engine-strict'));
   assert.ok(lpmMraCmd.includes('--min-release-age=7d'));
+  assert.ok(
+    installCommand('lpm-hoisted', '/tmp/lpm-bench-self-test', false).includes('--linker=hoisted'),
+  );
+  assert.equal(
+    installCommand('lpm-hoisted', '/tmp/lpm-bench-self-test', false).includes('--virtual-store=global'),
+    false,
+  );
+  assert.ok(
+    installCommand('lpm-global', '/tmp/lpm-bench-self-test', false).includes('--virtual-store=global'),
+  );
+  assert.equal(
+    installCommand('lpm-global', '/tmp/lpm-bench-self-test', false).includes('--linker=hoisted'),
+    false,
+  );
+  assert.equal(
+    installCommand('lpm', '/tmp/lpm-bench-self-test', false).includes('--linker=hoisted'),
+    false,
+  );
+  assert.equal(
+    installCommand('lpm', '/tmp/lpm-bench-self-test', false).includes('--virtual-store=global'),
+    false,
+  );
   assert.deepEqual(installCommand('bun', '/tmp/lpm-bench-self-test', false, { releaseAge: sevenDays }), [
     'bun',
     'install',
@@ -4282,9 +4334,11 @@ Linux benchmark setup note:
 Options:
   -n, --samples N      Samples per manager/state (default: 10)
       --timing-samples N  Separate LPM --timing samples per state (default: 3)
-      --managers LIST  lpm,lpm-stable,lpm-monitor,bun,pnpm,pnpm13,npm,aube,nub,deno,vlt,upm,yarn
+      --managers LIST  lpm,lpm-stable,lpm-hoisted,lpm-global,lpm-monitor,bun,pnpm,pnpm13,npm,aube,nub,deno,vlt,upm,yarn
                        (default: lpm,bun; must include lpm)
                        lpm-stable benchmarks a second LPM binary (latest stable) alongside lpm (nightly)
+                       lpm-hoisted benchmarks LPM with --linker=hoisted (opt-in)
+                       lpm-global benchmarks LPM with --virtual-store=global (opt-in)
                        pnpm13 benchmarks pnpm 13 with --config.virtual-store-type=global
       --manager-bins FILE  JSON object mapping manager names to executable paths
       --lpm-bin PATH   LPM binary (default: target/release/lpm-rs)

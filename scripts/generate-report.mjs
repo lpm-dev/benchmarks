@@ -32,6 +32,8 @@ const MODES = [
 
 const ALL_MANAGERS = [
   { id: 'lpm', label: 'LPM (nightly)' },
+  { id: 'lpm-hoisted', label: 'LPM (hoisted)', optIn: true },
+  { id: 'lpm-global', label: 'LPM (global)', optIn: true },
   { id: 'lpm-stable', label: 'LPM (stable)' },
   { id: 'bun', label: 'Bun' },
   { id: 'pnpm', label: 'pnpm 12' },
@@ -242,11 +244,16 @@ function formatMetricCell(run, scenarioId, managerId, metricKind, isMraMode) {
   return 'n/a';
 }
 
+function managersForRun(run) {
+  const present = new Set(run?.plan?.managers ?? []);
+  return ALL_MANAGERS.filter((mgr) => !mgr.optIn || present.has(mgr.id));
+}
+
 function renderMatrixTable(run, metricKind, isMraMode) {
   const header = ['Manager', ...STATE_COLUMNS.map((c) => c.label)];
   const sep = ['---', ...STATE_COLUMNS.map(() => '---:')];
   const lines = [`| ${header.join(' | ')} |`, `| ${sep.join(' | ')} |`];
-  for (const mgr of ALL_MANAGERS) {
+  for (const mgr of managersForRun(run)) {
     const cells = STATE_COLUMNS.map((c) => formatMetricCell(run, c.id, mgr.id, metricKind, isMraMode));
     lines.push(`| ${mgr.label} | ${cells.join(' | ')} |`);
   }
@@ -257,11 +264,12 @@ function renderMraOverviewTable(cells, fixtureId) {
   const runs = Object.fromEntries(MODES.map((m) => [m.id, cells.get(`${fixtureId}-${m.id}`)]));
   const completedCount = Object.values(runs).filter(Boolean).length;
   if (completedCount <= 1) return '';
+  const present = new Set(Object.values(runs).flatMap((r) => r?.plan?.managers ?? []));
   const lines = [
     '| Manager | Default (ms / MiB) | 1d strict (ms / MiB) | 3d strict (ms / MiB) | 7d strict (ms / MiB) |',
     '| --- | ---: | ---: | ---: | ---: |',
   ];
-  for (const mgr of ALL_MANAGERS) {
+  for (const mgr of ALL_MANAGERS.filter((m) => !m.optIn || present.has(m.id))) {
     const rowCells = MODES.map((mode) => {
       const r = runs[mode.id];
       if (!r) return '—';
@@ -480,10 +488,18 @@ function renderExecutiveSummary({ runId, runKind, generatedAt, cells, prevSuite,
     const prevCell = prevSuite?.data?.cells?.[`${fixture.id}-default`];
     const prevLabel = prevSuite ? prevSuite.runId : 'prev';
 
+    const hasOptInLpm = (run.plan?.managers ?? []).some(
+      (id) => id === 'lpm-hoisted' || id === 'lpm-global',
+    );
     out.push(`### ${fixture.label}`);
     out.push('');
-    out.push(`| State | LPM nightly (ms / vs ${prevLabel}) | LPM stable (ms) | Bun (ms) | pnpm 12 (ms) | pnpm 13 global (ms) | Aube (ms) | Nightly / Bun | Nightly / pnpm13 |`);
-    out.push('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
+    if (hasOptInLpm) {
+      out.push(`| State | LPM linked (ms / vs ${prevLabel}) | LPM hoisted (ms) | LPM global (ms) | Bun (ms) | pnpm 12 (ms) | Linked / Bun | Hoisted / Bun | Global / Bun |`);
+      out.push('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
+    } else {
+      out.push(`| State | LPM nightly (ms / vs ${prevLabel}) | LPM stable (ms) | Bun (ms) | pnpm 12 (ms) | pnpm 13 global (ms) | Aube (ms) | Nightly / Bun | Nightly / pnpm13 |`);
+      out.push('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
+    }
 
     for (const col of STATE_COLUMNS) {
       const sc = run.byScenario.get(col.id);
@@ -509,13 +525,22 @@ function renderExecutiveSummary({ runId, runKind, generatedAt, cells, prevSuite,
           ? ` (${fmtPctChange(rolling.wall_ms, lpmW)} roll)`
           : '';
       const bunW = w('bun');
-      const pnpm13W = w('pnpm13');
       const vsBun = Number.isFinite(lpmW) && Number.isFinite(bunW) && bunW > 0 ? `${(lpmW / bunW).toFixed(2)}×` : 'n/a';
-      const vsPnpm13 = Number.isFinite(lpmW) && Number.isFinite(pnpm13W) && pnpm13W > 0 ? `${(lpmW / pnpm13W).toFixed(2)}×` : 'n/a';
-
-      out.push(
-        `| ${col.label} | ${fmtW('lpm')}${deltaStr} | ${fmtW('lpm-stable')} | ${fmtW('bun')} | ${fmtW('pnpm')} | ${fmtW('pnpm13')} | ${fmtW('aube')} | ${vsBun} | ${vsPnpm13} |`,
-      );
+      if (hasOptInLpm) {
+        const hoistedW = w('lpm-hoisted');
+        const globalW = w('lpm-global');
+        const hoistedVsBun = Number.isFinite(hoistedW) && Number.isFinite(bunW) && bunW > 0 ? `${(hoistedW / bunW).toFixed(2)}×` : 'n/a';
+        const globalVsBun = Number.isFinite(globalW) && Number.isFinite(bunW) && bunW > 0 ? `${(globalW / bunW).toFixed(2)}×` : 'n/a';
+        out.push(
+          `| ${col.label} | ${fmtW('lpm')}${deltaStr} | ${fmtW('lpm-hoisted')} | ${fmtW('lpm-global')} | ${fmtW('bun')} | ${fmtW('pnpm')} | ${vsBun} | ${hoistedVsBun} | ${globalVsBun} |`,
+        );
+      } else {
+        const pnpm13W = w('pnpm13');
+        const vsPnpm13 = Number.isFinite(lpmW) && Number.isFinite(pnpm13W) && pnpm13W > 0 ? `${(lpmW / pnpm13W).toFixed(2)}×` : 'n/a';
+        out.push(
+          `| ${col.label} | ${fmtW('lpm')}${deltaStr} | ${fmtW('lpm-stable')} | ${fmtW('bun')} | ${fmtW('pnpm')} | ${fmtW('pnpm13')} | ${fmtW('aube')} | ${vsBun} | ${vsPnpm13} |`,
+        );
+      }
     }
     out.push('');
   }
